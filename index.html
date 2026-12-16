@@ -674,6 +674,9 @@
       .hero-avatar img, .avatar-initials { width: 132px; height: 132px; top: 8px; left: 8px; border-width: 6px; }
     }
 
+    #today .section-header{flex-wrap:wrap;gap:10px}
+    #clockText{font-variant-numeric:tabular-nums}
+
     /* ─── DIVIDER ───────────────────────────────────────── */
     .list-divider {
       height: 1px;
@@ -683,7 +686,6 @@
     }
 
     /* ─── ADDITIONS: DYNAMIC LAYER ──────────────────────── */
-    .scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
     .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
     .js .reveal.in{opacity:1;transform:none}
     .caret{display:inline-block;width:2px;height:.85em;background:var(--text-grey200);margin-left:3px;animation:blink 1s steps(1) infinite}
@@ -750,6 +752,88 @@
       .stats-grid{grid-template-columns:repeat(2,1fr)}
       .wa-panel{right:8px;left:8px;bottom:8px;width:auto;max-width:none;height:calc(100dvh - 16px)}
     }
+    /* Assistant tabs + responsive Shayari Studio */
+    .assistant-tabs{display:flex;gap:7px;padding:9px 12px;background:var(--bg-300);border-bottom:1px solid var(--outline-300)}
+    .assistant-tab{flex:1;min-width:0;border:1px solid transparent;border-radius:9px;padding:10px 8px;background:transparent;color:var(--text-grey200);font:600 12px 'Inter',sans-serif;cursor:pointer;transition:.2s}
+    .assistant-tab i{margin-right:6px}
+    .assistant-tab.active{background:rgba(40,199,128,.12);border-color:rgba(40,199,128,.28);color:#a8edc8}
+    .assistant-view{display:none;flex:1;min-height:0;flex-direction:column}
+    .assistant-view.active{display:flex}
+    .shayari-view{overflow-y:auto;padding:16px;gap:9px;background:var(--bg-base)}
+    .shayari-intro{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+    .shayari-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#a8edc8;background:rgba(40,199,128,.13);border:1px solid rgba(40,199,128,.22);font-size:17px}
+    .shayari-intro strong{display:block;font-size:14px}.shayari-intro small{display:block;color:var(--text-grey200);font-size:11px;margin-top:3px}
+    .shayari-label{font-size:11px;font-weight:650;color:var(--text-grey200);margin-top:3px}
+    .shayari-select,.shayari-prompt{width:100%;max-width:100%;background:var(--bg-400);color:#fff;border:1px solid var(--outline-300);border-radius:9px;padding:10px 11px;font:13px 'Inter',sans-serif;outline:none}
+    .shayari-select:focus,.shayari-prompt:focus{border-color:var(--green)}.shayari-prompt{resize:vertical;min-height:72px;line-height:1.5}
+    .shayari-generate{width:100%;border:0;border-radius:9px;padding:12px;background:linear-gradient(110deg,#35d98b,#20ad68);color:#062819;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 7px 18px rgba(40,199,128,.16)}
+    .shayari-result{white-space:pre-wrap;min-height:116px;padding:14px;border-radius:11px;border:1px solid rgba(40,199,128,.2);background:linear-gradient(145deg,rgba(40,199,128,.09),rgba(255,255,255,.025));color:#eaf6ef;font-size:14px;line-height:1.9;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+    .shayari-result.has-text{display:block;text-align:left}.shayari-copy{align-self:flex-end;border:1px solid var(--outline-300);border-radius:8px;background:var(--bg-400);color:#e8eee9;padding:8px 12px;font:600 11px 'Inter',sans-serif;cursor:pointer}.shayari-copy:disabled{opacity:.4;cursor:not-allowed}.shayari-note{font-size:10px;color:var(--text-grey200);text-align:center;margin:0 0 2px}
+    /* Movie finder */
+    .movie-view{overflow-y:auto;padding:16px;gap:11px;background:var(--bg-base)}
+    .movie-search-row{display:flex;gap:8px;min-width:0}
+    .movie-search{flex:1;min-width:0;background:var(--bg-400);color:#fff;border:1px solid var(--outline-300);border-radius:9px;padding:11px 12px;font:13px 'Inter',sans-serif;outline:none}
+    .movie-search:focus,.movie-genre:focus{border-color:var(--green)}
+    .movie-action{border:0;border-radius:9px;padding:0 14px;background:linear-gradient(110deg,#35d98b,#20ad68);color:#062819;font:700 12px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+    .movie-genre{width:100%;background:var(--bg-400);color:#fff;border:1px solid var(--outline-300);border-radius:9px;padding:11px 12px;font:13px 'Inter',sans-serif;outline:none}
+    .movie-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .movie-shortcut{display:flex;align-items:center;gap:9px;min-width:0;padding:12px;border:1px solid var(--outline-300);border-radius:10px;background:var(--bg-300);color:#eaf6ef;text-align:left;font:600 12px 'Inter',sans-serif;cursor:pointer;transition:.2s}
+    .movie-shortcut:hover,.movie-shortcut:focus-visible{border-color:rgba(40,199,128,.55);background:rgba(40,199,128,.1);outline:none}
+    .movie-shortcut i{color:#8ceab7;font-size:15px;flex:none}
+    .movie-help{color:var(--text-grey200);font-size:10px;line-height:1.6}
+    .movie-results{display:none;padding:12px;border:1px solid rgba(40,199,128,.22);border-radius:10px;background:rgba(40,199,128,.07);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+    .movie-results.show{display:block}.movie-results a{color:#a8edc8;text-decoration:underline}
+    .assistant-tab{white-space:nowrap}
+    @media(max-width:480px){.movie-view{padding:13px}.movie-shortcuts{gap:7px}.movie-shortcut{padding:10px;font-size:11px}}
+    @media(max-width:360px){.assistant-tabs{gap:4px;padding:8px 7px}.assistant-tab{padding:9px 3px;font-size:10px}.assistant-tab i{margin-right:3px}.movie-search-row{flex-wrap:wrap}.movie-action{min-height:40px;flex:1}}
+    .wa-panel{width:min(420px,calc(100vw - 24px));height:min(680px,calc(100dvh - 112px));max-height:calc(100svh - 24px);}
+    .wa-panel,.wa-panel *{min-width:0}
+    .wa-body,.assistant-view{overscroll-behavior:contain}
+    .wa-foot input{min-width:0}
+    @media(max-width:480px){.wa-panel{height:calc(100dvh - 16px);height:calc(100svh - 16px);max-height:none}}
+    @media(max-width:480px){.wa-panel{right:8px;left:8px;bottom:8px;width:auto;max-width:none;height:calc(100dvh - 16px);height:calc(100svh - 16px);border-radius:16px}.shayari-view{padding:13px}.assistant-tab{font-size:11px;padding:10px 5px}}
+    @media(max-width:340px){.assistant-tab i{display:none}.shayari-result{font-size:13px}}
+
+    /* Premium assistant polish: clearer hierarchy, resilient sizing and touch targets */
+    .wa-panel{
+      width:min(410px,calc(100vw - 32px));height:min(650px,calc(100dvh - 112px));
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(160deg,#202522 0%,#171a18 55%,#151715 100%);
+      box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 0 1px rgba(40,199,128,.06);
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    }
+    .wa-head{padding:15px 17px;background:linear-gradient(120deg,rgba(40,199,128,.12),rgba(255,255,255,.025));}
+    .wa-head img{width:44px;height:44px;border:2px solid rgba(91,220,151,.55);box-shadow:0 0 0 4px rgba(40,199,128,.08)}
+    .wa-title{font-size:14px;letter-spacing:-.2px}.wa-status{font-size:11px}
+    .assistant-tabs{padding:9px 11px;background:rgba(18,22,19,.96);gap:6px}
+    .assistant-tab{min-height:42px;border-radius:10px;font-size:12px;letter-spacing:.05px}
+    .assistant-tab.active{background:linear-gradient(135deg,rgba(40,199,128,.2),rgba(40,199,128,.08));border-color:rgba(72,214,143,.38);color:#b9f5d2;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+    .assistant-view{min-width:0;min-height:0}
+    .wa-body{padding:17px 14px;gap:10px;scrollbar-width:thin;scrollbar-color:#46534a transparent}
+    .msg{max-width:min(88%,330px);padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.65}
+    .msg.bot{background:linear-gradient(145deg,#292f2b,#242925);border-color:rgba(255,255,255,.08);box-shadow:0 3px 12px rgba(0,0,0,.12)}
+    .msg.me{background:linear-gradient(135deg,rgba(40,199,128,.22),rgba(40,199,128,.11));border-color:rgba(40,199,128,.25)}
+    .wa-chip{color:#b7f0ce;border-color:rgba(40,199,128,.24);padding:8px 12px;min-height:34px}
+    .wa-foot{padding:12px 13px calc(12px + env(safe-area-inset-bottom));gap:9px;background:rgba(25,29,26,.98)}
+    .wa-foot input{height:44px;border-radius:12px;padding:0 14px;min-width:0;background:#202521}
+    .wa-foot button{width:44px;height:44px;border-radius:12px;flex:none}
+    .shayari-view,.movie-view{padding:17px;gap:11px;scrollbar-width:thin;scrollbar-color:#46534a transparent}
+    .shayari-intro{padding:4px 0 10px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:3px}
+    .shayari-mark{width:43px;height:43px;border-radius:14px;box-shadow:0 6px 20px rgba(40,199,128,.09)}
+    .shayari-select,.shayari-prompt,.movie-search,.movie-genre{min-height:43px;border-radius:11px;background:#202521;border-color:rgba(255,255,255,.1)}
+    .shayari-prompt{min-height:88px}.shayari-generate,.movie-action{min-height:44px;border-radius:11px}
+    .shayari-result{border-radius:14px;min-height:130px;background:radial-gradient(circle at 10% 0%,rgba(40,199,128,.14),transparent 58%),#1d241f;border-color:rgba(40,199,128,.2);line-height:1.95}
+    .movie-shortcut{min-height:54px;border-radius:12px;background:linear-gradient(145deg,#252c27,#202521);border-color:rgba(255,255,255,.08)}
+    .movie-results{border-radius:12px;padding:14px;background:rgba(40,199,128,.08)}
+    .wa-launcher{box-shadow:0 9px 30px rgba(0,0,0,.48),0 0 0 5px rgba(37,211,102,.08)}
+    .wa-close:focus-visible,.assistant-tab:focus-visible,.wa-foot button:focus-visible,.wa-launcher:focus-visible,.shayari-generate:focus-visible,.movie-action:focus-visible{outline:2px solid #79e6aa;outline-offset:3px}
+    @media(max-width:480px){
+      .wa-panel{right:0;left:0;bottom:0;width:100%;max-width:none;height:100dvh;height:100svh;max-height:100%;border-radius:18px 18px 0 0}
+      .wa-head{padding:13px 15px}.assistant-tabs{padding:8px 9px}.assistant-tab{padding:10px 5px;font-size:11px}
+      .shayari-view,.movie-view{padding:14px 13px calc(18px + env(safe-area-inset-bottom))}
+    }
+    @media(hover:none){.wa-launcher:hover{transform:none}.movie-shortcut:hover{background:var(--bg-300)}}
+
     @media (prefers-reduced-motion:reduce){
       .js .reveal{opacity:1;transform:none;transition:none}
       *{animation-duration:.01ms!important;scroll-behavior:auto!important}
@@ -819,8 +903,8 @@
     @media (prefers-reduced-motion:reduce){.track{animation:none!important}.tools-rows{overflow-x:auto}}
 
     /* ═══════════════════════════════════════════════════════
-       TODAY — DYNAMIC DARK DUAL-DATE STRIP
-       (Nepali BS + AD) + 12-hour live clock
+       TODAY — NEPALI PATRO DATE & EVENTS
+       (Nepali BS + AD)
        ═══════════════════════════════════════════════════════ */
     .today-card{
       position:relative;
@@ -883,34 +967,7 @@
     }
     .today-label i{font-size:13px;opacity:.9}
 
-    .today-clock{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:5px 11px;
-      border-radius:var(--radius-full);
-      background:rgba(0,0,0,.35);
-      border:1px solid rgba(40,199,128,.35);
-      font-family:'Inter Display',sans-serif;
-      font-size:13px;
-      font-weight:600;
-      letter-spacing:.4px;
-      color:#eafff5;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 18px rgba(40,199,128,.12);
-    }
-    .today-clock .pulse{
-      width:7px;height:7px;border-radius:50%;
-      background:var(--green);
-      box-shadow:0 0 0 3px rgba(40,199,128,.2);
-      animation:pulse-dot 1.6s ease-in-out infinite;
-    }
-    .today-clock .clock-val{
-      font-variant-numeric:tabular-nums;
-      min-width:62px;
-      text-align:right;
-    }
-
-    /* Two-date strip: Nepali BS + Gregorian AD */
+    /* Two-date strip: Nepali date + Gregorian date */
     .dual-date-row{
       display:grid;
       grid-template-columns:1.25fr 1fr;
@@ -978,6 +1035,26 @@
     .date-pill-note{font-size:11px;color:var(--text-grey200);margin-top:3px;letter-spacing:.2px;}
     .date-pill-ad .date-pill-value{font-size:17px;}
 
+    .today-events{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px}
+    .today-events ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .today-events li{background:#222;border:1px solid var(--outline-300);border-radius:10px;padding:9px 12px;font-size:13px;line-height:150%}
+    .ev-head{font-size:11px;font-weight:700;color:var(--text-grey200);letter-spacing:.6px;margin-top:4px}
+    #todayEvents li{border-color:rgba(40,199,128,.4)}
+
+    /* Single-line important-event ticker */
+    .event-ticker-wrap{position:relative;z-index:2;display:flex;align-items:center;gap:14px;min-width:0;padding:12px 14px;border:1px solid rgba(40,199,128,.2);border-radius:13px;background:linear-gradient(110deg,rgba(40,199,128,.105),rgba(255,255,255,.025) 55%,rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+    .event-ticker-label{display:flex;align-items:center;gap:8px;flex:none;color:#a8edc8;font-size:11px;font-weight:750;white-space:nowrap;letter-spacing:.15px}
+    .event-ticker-label i{font-size:13px;color:var(--green)}
+    .event-ticker{display:flex;align-items:center;gap:9px;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:rgba(40,199,128,.35) transparent;padding:2px 1px}
+    .event-ticker-item{display:inline-flex;align-items:center;gap:7px;flex:none;max-width:min(520px,75vw);padding:8px 11px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.045);color:#e9f0ec;text-decoration:none;font-size:12px;line-height:1.35;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+    .event-ticker-item:hover,.event-ticker-item:focus-visible{background:rgba(40,199,128,.14);border-color:rgba(40,199,128,.55);color:#fff;transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.22);outline:none}
+    .event-ticker-item .event-date{color:#aab7b0;font-size:10px;font-weight:700}
+    .event-ticker-item.is-today{background:linear-gradient(110deg,rgba(40,199,128,.22),rgba(40,199,128,.09));border-color:rgba(40,199,128,.55);color:#baf4d2}
+    .event-ticker-item.is-today .event-date{color:#8ceab7}
+    .event-ticker-item .today-tag{font-size:9px;font-weight:800;letter-spacing:.5px;color:#14251c;background:#7de5ad;border-radius:999px;padding:3px 6px}
+    .event-ticker-empty{color:var(--text-grey200);font-size:11px;white-space:nowrap}
+    @media(max-width:520px){.event-ticker-wrap{align-items:flex-start;flex-direction:column;gap:8px;padding:11px 12px}.event-ticker{width:100%;max-width:100%}.event-ticker-item{max-width:82vw}}
+
     /* hidden official widget (data source) */
     .patro-bridge{
       position:absolute;
@@ -988,6 +1065,9 @@
       left:-9999px;
       top:0;
     }
+
+    /* make the hidden attribute win over display:grid */
+    .patro-skeleton[hidden],.dual-date-row[hidden]{display:none}
 
     /* skeleton while the widget loads */
     .patro-skeleton{
@@ -1042,19 +1122,88 @@
 
     @media (max-width:420px){
       .today-card{padding:14px 10px;}
-      .today-clock{font-size:12px;padding:4px 9px;}
-      .today-clock .clock-val{min-width:56px;}
       .dual-date-row,.patro-skeleton{grid-template-columns:1.15fr 1fr;gap:6px;}
       .date-pill{padding:12px 7px 10px;}
       .date-pill-value{font-size:13px;}
       .date-pill-bs .date-pill-value{font-size:17px;}
       .date-pill-label{font-size:8px;letter-spacing:.8px;}
     }
+
+
+    /* Premium date panel refinement */
+    #today .section-card-inner{gap:20px}
+    #today .section-header{align-items:center;min-height:36px}
+    #today .section-label{font-size:19px;font-weight:600;letter-spacing:-.35px;color:#f4f7f5}
+    .live-clock{
+      min-height:34px;padding:7px 12px;gap:8px;
+      background:rgba(40,199,128,.075);
+      border:1px solid rgba(40,199,128,.2);
+      color:#d7e8df;font-size:11px;font-weight:600;
+      letter-spacing:.25px;white-space:nowrap;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    .live-clock .available-dot{width:6px;height:6px}
+    .today-card{
+      padding:20px;
+      gap:16px;
+      background:
+        radial-gradient(90% 110% at 0% 0%,rgba(40,199,128,.16),transparent 58%),
+        radial-gradient(70% 90% at 100% 100%,rgba(40,199,128,.055),transparent 65%),
+        linear-gradient(145deg,#292e2b 0%,#222624 48%,#1d211f 100%);
+      border-color:rgba(255,255,255,.105);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 16px 38px rgba(0,0,0,.32);
+    }
+    .today-head{justify-content:flex-start}
+    .today-label{
+      color:#9ce8c2;font-size:10px;letter-spacing:1.55px;
+      padding:7px 11px;border-radius:999px;
+      border:1px solid rgba(40,199,128,.2);
+      background:rgba(40,199,128,.085);
+    }
+    .today-label i{font-size:12px}
+    .dual-date-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+    .date-pill{
+      min-height:112px;padding:17px 14px 15px;gap:7px;
+      border-radius:14px;align-items:flex-start;text-align:left;
+      background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      border-color:rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    .date-pill-label{font-size:9px;letter-spacing:1.15px;color:#aab7b0}
+    .date-pill-value{font-size:18px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
+    .date-pill-note{font-size:11px;line-height:1.4;color:#aab7b0;margin-top:0}
+    .date-pill-bs{
+      min-height:112px;position:relative;isolation:isolate;overflow:hidden;
+      background:linear-gradient(135deg,rgba(40,199,128,.2),rgba(40,199,128,.075) 70%),#202a25;
+      border-color:rgba(75,220,151,.38);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 9px 24px rgba(0,0,0,.18);
+    }
+    .date-pill-bs::after{
+      content:none;
+    }
+    .date-pill-bs .date-pill-label{color:#a8edc8}
+    .date-pill-bs .date-pill-value{font-size:clamp(20px,4.2vw,25px);font-weight:700;color:#7de5ad;letter-spacing:0}
+    .date-pill-bs .date-pill-note{color:#c0d9cb}
+    .date-pill-ad .date-pill-value{font-size:19px;font-weight:650;color:#f2f5f3}
+    .patro-credit{text-align:right;padding-right:2px;font-size:10px;opacity:.65}
+    @media(max-width:520px){
+      #today .section-card-inner{gap:16px}
+      .today-card{padding:16px 14px}
+      .dual-date-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:9px}
+      .date-pill{min-height:104px;padding:14px 11px}
+      .date-pill-bs .date-pill-value{font-size:clamp(18px,5vw,22px)}
+    }
+    @media(max-width:360px){
+      #today .section-header{align-items:flex-start}
+      .live-clock{font-size:10px;padding:6px 9px}
+      .dual-date-row{grid-template-columns:1fr}
+      .date-pill{min-height:88px}
+    }
+
   </style>
 </head>
 
 <body>
-<div class="scroll-progress" id="scrollProgress"></div>
 <audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
@@ -1145,21 +1294,17 @@
       </div>
     </section>
 
-    <!-- ── TODAY — DYNAMIC DARK DUAL-DATE STRIP ── -->
+    <!-- ── TODAY — NEPALI PATRO DATE & EVENTS ── -->
     <section class="section-card" id="today">
       <div class="section-card-inner">
         <div class="section-header">
           <div class="section-label"><div class="role-dot"></div> Today</div>
-          <div class="live-clock"><div class="available-dot"></div><span id="clockText">Dharan</span></div>
+          <div class="live-clock"><div class="available-dot"></div><span id="clockText">Loading time…</span></div>
         </div>
 
         <div class="today-card">
           <div class="today-head">
-            <span class="today-label"><i class="fas fa-calendar-day"></i> आज · Today</span>
-            <span class="today-clock">
-              <span class="pulse"></span>
-              <span class="clock-val" id="liveClock">--:--:--</span>
-            </span>
+            <span class="today-label"><i class="fas fa-calendar-day"></i> Today <span lang="ne">· आज</span></span>
           </div>
 
           <!-- Nepali Patro-inspired date panel -->
@@ -1179,6 +1324,11 @@
               <span class="date-pill-value" id="adDate">—</span>
               <span class="date-pill-note">Dharan, Nepal</span>
             </div>
+          </div>
+
+          <div class="event-ticker-wrap" aria-label="Important upcoming events">
+            <div class="event-ticker-label"><i class="fas fa-calendar-star"></i><span>आगामी महत्वपूर्ण कार्यक्रम</span></div>
+            <div id="eventTicker" class="event-ticker" aria-live="polite"></div>
           </div>
 
           <!-- hidden official Nepali Patro day-sm widget (data source) -->
@@ -1420,6 +1570,21 @@
           <div class="competency-chip"><i class="fas fa-film"></i> Motion Graphics</div>
           <div class="competency-chip"><i class="fas fa-palette"></i> Visual Design</div>
           <div class="competency-chip"><i class="fas fa-vector-square"></i> Wireframing</div>
+          <div class="competency-chip"><i class="fas fa-bullhorn"></i> Social Media Strategy</div>
+          <div class="competency-chip"><i class="fas fa-calendar-check"></i> Content Planning & Calendars</div>
+          <div class="competency-chip"><i class="fas fa-pen-fancy"></i> Marketing Copywriting</div>
+          <div class="competency-chip"><i class="fas fa-bullseye"></i> Campaign Planning</div>
+          <div class="competency-chip"><i class="fas fa-clapperboard"></i> Video Storytelling</div>
+          <div class="competency-chip"><i class="fas fa-film"></i> A-Roll & B-Roll Editing</div>
+          <div class="competency-chip"><i class="fas fa-scissors"></i> J-Cuts & L-Cuts</div>
+          <div class="competency-chip"><i class="fas fa-wave-square"></i> Audio & Sound Design</div>
+          <div class="competency-chip"><i class="fas fa-sliders"></i> Color Correction</div>
+          <div class="competency-chip"><i class="fas fa-wand-magic-sparkles"></i> AI-Assisted Content Creation</div>
+          <div class="competency-chip"><i class="fas fa-chalkboard-user"></i> Teaching & Mentoring</div>
+          <div class="competency-chip"><i class="fas fa-book-open"></i> Course & Syllabus Development</div>
+          <div class="competency-chip"><i class="fas fa-people-group"></i> Internship Coordination</div>
+          <div class="competency-chip"><i class="fas fa-list-check"></i> Team & Project Coordination</div>
+          <div class="competency-chip"><i class="fas fa-photo-film"></i> YouTube Content Management</div>
         </div>
         <div class="tools-block" id="tools">
           <div class="tools-head">
@@ -1606,7 +1771,7 @@
 
     <!-- ── FOOTER ── -->
     <div class="footer-card">
-      <p class="footer-line">© 2026 Nishchal Shrestha</p>
+      <p class="footer-line">© 2027 Nishchal Shrestha</p>
     </div>
 
   </div><!-- /main-card -->
@@ -1621,11 +1786,46 @@
     <div><div class="wa-title">Nishchal's Assistant</div><div class="wa-status"><span class="available-dot"></span><span id="waStatus">Online</span></div></div>
     <button class="wa-close" id="waClose" aria-label="Close chat"><i class="fas fa-xmark"></i></button>
   </div>
-  <div class="wa-body" id="waBody" aria-live="polite"></div>
-  <form class="wa-foot" id="waForm">
+  <div class="assistant-tabs" role="tablist" aria-label="Assistant tools">
+    <button class="assistant-tab active" id="chatTab" type="button" role="tab" aria-selected="true"><i class="fas fa-comments"></i> Chat</button>
+    <button class="assistant-tab" id="shayariTab" type="button" role="tab" aria-selected="false"><i class="fas fa-feather-pointed"></i> Shayari</button>
+    <button class="assistant-tab" id="movieTab" type="button" role="tab" aria-selected="false"><i class="fas fa-film"></i> Movies</button>
+  </div>
+  <div class="assistant-view active" id="chatView">
+    <div class="wa-body" id="waBody" aria-live="polite"></div>
+    <form class="wa-foot" id="waForm">
     <input id="waInput" placeholder="Type a message…" autocomplete="off" maxlength="300" aria-label="Message">
-    <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
-  </form>
+      <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+  <section class="assistant-view shayari-view" id="shayariView" aria-label="Shayari Studio">
+    <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-feather-pointed"></i></span><div><strong>Shayari Studio</strong><small>Express what words cannot.</small></div></div>
+    <label class="shayari-label" for="shayariLanguage">Language</label>
+    <select id="shayariLanguage" class="shayari-select"><option value="ne">नेपाली · Nepali</option><option value="hi">हिन्दी · Hindi</option><option value="en">English</option></select>
+    <label class="shayari-label" for="shayariMood">Mood / Style</label>
+    <select id="shayariMood" class="shayari-select"><option value="love">Love &amp; Romance</option><option value="sad">Sad &amp; Heart-touching</option><option value="life">Life &amp; Motivation</option><option value="friendship">Friendship</option><option value="attitude">Attitude</option><option value="hope">Hope &amp; Dreams</option></select>
+    <label class="shayari-label" for="shayariPrompt">What should it be about?</label>
+    <textarea id="shayariPrompt" class="shayari-prompt" rows="3" maxlength="240" placeholder="E.g. अधुरो प्रेम, आमाको माया, long-distance love…"></textarea>
+    <button type="button" class="shayari-generate" id="shayariGenerate"><i class="fas fa-wand-magic-sparkles"></i> Create Shayari</button>
+    <div class="shayari-result" id="shayariResult" aria-live="polite"><span>Your shayari will appear here…</span></div>
+    <button type="button" class="shayari-copy" id="shayariCopy" disabled><i class="far fa-copy"></i> Copy Shayari</button>
+    <p class="shayari-note">Instant creative drafts · Choose a language, mood and topic.</p>
+  </section>
+  <section class="assistant-view movie-view" id="movieView" aria-label="Movie Finder">
+    <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-film"></i></span><div><strong>Movie Finder</strong><small>Explore new releases, classics and films by genre.</small></div></div>
+    <label class="shayari-label" for="movieQuery">Search by movie name, actor or keyword</label>
+    <div class="movie-search-row"><input id="movieQuery" class="movie-search" type="search" maxlength="100" placeholder="e.g. latest Nepali movies, Interstellar…"><button type="button" class="movie-action" id="movieSearchBtn"><i class="fas fa-search"></i> Search</button></div>
+    <label class="shayari-label" for="movieGenre">Explore by genre</label>
+    <select id="movieGenre" class="movie-genre"><option value="action">Action & Adventure</option><option value="comedy">Comedy</option><option value="drama">Drama</option><option value="romance">Romance</option><option value="thriller">Thriller & Mystery</option><option value="horror">Horror</option><option value="science fiction">Sci-Fi & Fantasy</option><option value="animation">Animation</option><option value="documentary">Documentary</option><option value="nepali">Nepali cinema</option><option value="hindi">Hindi cinema</option><option value="korean">Korean cinema</option></select>
+    <div class="movie-shortcuts">
+      <button class="movie-shortcut" type="button" data-movie="latest movies released this week 2026"><i class="fas fa-calendar-star"></i><span>Latest releases</span></button>
+      <button class="movie-shortcut" type="button" data-movie="upcoming movies 2026 release dates"><i class="fas fa-clock"></i><span>Coming soon</span></button>
+      <button class="movie-shortcut" type="button" data-movie="best highly rated movies of all time"><i class="fas fa-trophy"></i><span>Top-rated movies</span></button>
+      <button class="movie-shortcut" type="button" data-movie="best movies on Netflix and streaming platforms"><i class="fas fa-tv"></i><span>What to watch</span></button>
+    </div>
+    <div class="movie-results" id="movieResults" aria-live="polite"></div>
+    <p class="movie-help">Movie searches open current results on the web, so release dates and availability can stay up to date. This portfolio does not claim to provide live movie data or AI-generated reviews.</p>
+  </section>
 </div>
 
 <script>
@@ -1769,13 +1969,6 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   const hourFmt = new Intl.DateTimeFormat('en-US', { ...kt, hour: 'numeric', hour12: false });
   const isOnline = () => { const h = +hourFmt.format(new Date()) % 24; return h >= 9 && h < 21; };
 
-  /* scroll progress */
-  const bar = $('#scrollProgress');
-  addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
-  }, { passive: true });
-
   /* reveal on scroll */
   const targets = $$('.section-card, .footer-card');
   if ('IntersectionObserver' in window) {
@@ -1800,39 +1993,40 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
     })();
   }
 
-  /* live Dharan clock (small, in section header) */
+  /* live clock in the visitor's own time zone */
   const clock = $('#clockText');
-  const updateClock = () => { clock.textContent = 'Dharan · ' + timeFmt.format(new Date()) + ' NPT'; };
-  updateClock(); setInterval(updateClock, 20000);
+  const place = 'Nepal';
+  const localFmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+    hour: 'numeric', minute: '2-digit', second: '2-digit', hourCycle: 'h12'
+  });
+  let drift = 0;  /* correction if the visitor's device clock is wrong */
+  const updateClock = () => { clock.textContent = place + ' · ' + localFmt.format(new Date(Date.now() + drift)); };
+  updateClock(); setInterval(updateClock, 1000);
+  fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(r => {
+    const server = Date.parse(r.headers.get('date'));
+    const diff = server + (+r.headers.get('age') || 0) * 1000 - Date.now();
+    if (server && Math.abs(diff) > 5000) drift = diff;
+  }).catch(() => {});
 
   /* ══════════════════════════════════════════════════
      TODAY — NEPALI PATRO-INSPIRED DATE PANEL
-     - live clock in 12-hour AM/PM format (Nepal time)
      - official Nepali Patro day widget used as the BS data source
      - Nepali BS date + Gregorian date; no English BS duplicate
      - local fallback keeps the date panel populated
   ══════════════════════════════════════════════════ */
-  const liveClockEl = $('#liveClock');
   const skel        = $('#patroSkeleton');
   const dualRow     = $('#dualDateRow');
   const bsNp        = $('#bsDateNp');
   const adEl        = $('#adDate');
   const widget      = $('#np_widget_wiz1');
 
-  /* 12-hour clock with AM/PM in Nepal time */
-  const clock12 = new Intl.DateTimeFormat('en-US', {
-    ...kt, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
-  });
-  const tickClock = () => { if (liveClockEl) liveClockEl.textContent = clock12.format(new Date()); };
-  tickClock();
-  setInterval(tickClock, 1000);
-
   /* AD date in English */
-  const now = new Date();
-  const adStr = new Intl.DateTimeFormat('en-US', {
+  let now = new Date();
+  let adStr = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kathmandu', month: 'short', day: 'numeric', year: 'numeric'
   }).format(now);
-  const weekdayStr = new Intl.DateTimeFormat('en-US', {
+  let weekdayStr = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kathmandu', weekday: 'long'
   }).format(now);
 
@@ -1840,12 +2034,26 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   const BS_NP = ['बैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फाल्गुन','चैत'];
   const BS_EN_PARSE = ['Baisakh','Jestha','Asar','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
 
-  /* local BS fallback (approximate) */
+  /* local BS calculation: month lengths for BS 2082–2089 (1 Baisakh 2082 = 14 April 2025) */
+  const BS_DAYS = [
+    [30,32,31,32,31,30,30,30,29,30,30,30], [31,31,32,31,31,30,30,30,29,30,30,30],
+    [31,31,32,31,31,30,30,30,29,30,30,30], [31,32,31,32,30,31,30,30,29,30,30,30],
+    [30,32,31,32,31,30,30,30,29,30,30,30], [31,31,32,31,31,31,30,30,29,30,30,30],
+    [30,31,32,32,30,31,30,30,29,30,30,30], [30,32,31,32,31,30,30,30,29,30,30,30]
+  ];
+  const npNum = n => String(n).replace(/\d/g, c => '०१२३४५६७८९'[c]);
   function bsFallback() {
-    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-    const bsYear = (m > 3) ? y + 56 : y + 57;
-    const idx = (m + 8) % 12;
-    return { np: BS_NP[idx] + ' ' + d + ', ' + bsYear };
+    /* today's calendar date in Nepal, whatever the visitor's time zone */
+    const [y, m, d] = new Intl.DateTimeFormat('en-CA', { ...kt, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .format(now).split('-').map(Number);
+    let left = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2025, 3, 14)) / 864e5);
+    for (let i = 0; left >= 0 && i < BS_DAYS.length; i++) {
+      for (let j = 0; j < 12; j++) {
+        if (left < BS_DAYS[i][j]) return { np: BS_NP[j] + ' ' + npNum(left + 1) + ', ' + npNum(2082 + i), y: 2082 + i, m: j + 1, d: left + 1 };
+        left -= BS_DAYS[i][j];
+      }
+    }
+    return { np: '—' };  /* outside the table */
   }
 
   /* try to parse BS date from the hidden official widget */
@@ -1899,6 +2107,73 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   /* render immediately with fallback so the strip is never empty */
   renderDual(null);
 
+  /* Events by BS year-month, then day. Add new months here. */
+  /* Only major national, cultural and widely observed occasions are shown. */
+  const EVENTS = {
+    '2083-9': {
+      9: 'उधौली · योमरी पुन्हि · धान्य पूर्णिमा · ज्यापु दिवस',
+      10: 'क्रिसमस डे',
+      15: 'तमु ल्होसार',
+      24: 'तोल ल्होसार',
+      27: 'पृथ्वी जयन्ती · राष्ट्रिय एकता दिवस'
+    }
+  };
+  function renderEvents(t) {
+    const ticker = $('#eventTicker');
+    if (!ticker || !t || !t.y || !t.m || !t.d) return;
+    ticker.innerHTML = '';
+    const monthEvents = EVENTS[t.y + '-' + t.m] || {};
+    const entries = [];
+    if (monthEvents[t.d]) entries.push({ day:t.d, title:monthEvents[t.d], today:true });
+    Object.keys(monthEvents).map(Number).filter(day => day > t.d).sort((a,b) => a-b).slice(0,3)
+      .forEach(day => entries.push({ day, title:monthEvents[day], today:false }));
+    if (!entries.length) {
+      const empty = document.createElement('span');
+      empty.className = 'event-ticker-empty';
+      empty.textContent = 'हाललाई नजिकका महत्वपूर्ण कार्यक्रम छैनन्।';
+      ticker.appendChild(empty);
+      return;
+    }
+    entries.forEach(event => {
+      const link = document.createElement('a');
+      link.className = 'event-ticker-item' + (event.today ? ' is-today' : '');
+      link.href = 'https://nepalipatro.com.np/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = 'Nepali Patro मा कार्यक्रम हेर्नुहोस्';
+      const date = document.createElement('span');
+      date.className = 'event-date';
+      date.textContent = BS_NP[t.m - 1] + ' ' + npNum(event.day);
+      link.appendChild(date);
+      if (event.today) {
+        const tag = document.createElement('span');
+        tag.className = 'today-tag';
+        tag.textContent = 'आज';
+        link.appendChild(tag);
+      }
+      const name = document.createElement('span');
+      name.textContent = event.title;
+      link.appendChild(name);
+      ticker.appendChild(link);
+    });
+  }
+  renderEvents(bsFallback());
+
+  /* Keep the date accurate if the page remains open across Nepal midnight. */
+  let renderedNepalDay = new Intl.DateTimeFormat('en-CA', { ...kt, year:'numeric', month:'2-digit', day:'2-digit' }).format(now);
+  setInterval(() => {
+    const current = new Date();
+    const currentDay = new Intl.DateTimeFormat('en-CA', { ...kt, year:'numeric', month:'2-digit', day:'2-digit' }).format(current);
+    if (currentDay !== renderedNepalDay) {
+      now = current;
+      renderedNepalDay = currentDay;
+      adStr = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Kathmandu', month:'short', day:'numeric', year:'numeric' }).format(now);
+      weekdayStr = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Kathmandu', weekday:'long' }).format(now);
+      renderDual(scrapeBs());
+      renderEvents(bsFallback());
+    }
+  }, 30000);
+
   /* wait for the official widget, then update with the real BS date */
   let patroDone = false;
   const patroObserver = new MutationObserver(() => {
@@ -1906,6 +2181,8 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
     if (bs) {
       patroDone = true;
       renderDual(bs);
+      const fallback = bsFallback();
+      renderEvents({ ...fallback, ...bs });
       patroObserver.disconnect();
     }
   });
@@ -2081,6 +2358,90 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   };
   $('#waForm').addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); input.value = ''; handleText(v); });
 
+  /* Assistant view switcher */
+  const assistantTabs = {
+    chat: $('#chatTab'), shayari: $('#shayariTab'), movie: $('#movieTab')
+  };
+  const assistantViews = {
+    chat: $('#chatView'), shayari: $('#shayariView'), movie: $('#movieView')
+  };
+  const switchAssistantView = which => {
+    Object.entries(assistantTabs).forEach(([key, tab]) => {
+      const active = key === which;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    Object.entries(assistantViews).forEach(([key, view]) => view.classList.toggle('active', key === which));
+  };
+  Object.entries(assistantTabs).forEach(([key, tab]) => tab.addEventListener('click', () => switchAssistantView(key)));
+
+  /* Movie Finder uses live web-search result pages rather than fabricated movie data. */
+  const movieQuery = $('#movieQuery'), movieResults = $('#movieResults');
+  function searchMovies(query) {
+    const clean = String(query || '').trim();
+    if (!clean) { movieQuery.focus(); movieResults.classList.remove('show'); return; }
+    const googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent(clean + ' movies');
+    const imdbUrl = 'https://www.imdb.com/find/?q=' + encodeURIComponent(clean);
+    movieResults.innerHTML = 'Explore results for <strong></strong><br><a class="movie-google" target="_blank" rel="noopener noreferrer">Search the web</a> · <a class="movie-imdb" target="_blank" rel="noopener noreferrer">Find on IMDb</a>';
+    movieResults.querySelector('strong').textContent = clean;
+    movieResults.querySelector('.movie-google').href = googleUrl;
+    movieResults.querySelector('.movie-imdb').href = imdbUrl;
+    movieResults.classList.add('show');
+    window.open(googleUrl, '_blank', 'noopener');
+  }
+  $('#movieSearchBtn').addEventListener('click', () => searchMovies(movieQuery.value));
+  movieQuery.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); searchMovies(movieQuery.value); } });
+  $('#movieGenre').addEventListener('change', event => { movieQuery.value = event.target.value + ' movies'; });
+  document.querySelectorAll('[data-movie]').forEach(button => button.addEventListener('click', () => {
+    movieQuery.value = button.dataset.movie;
+    searchMovies(button.dataset.movie);
+  }));
+
+  /* Lightweight on-device creative shayari composer. It does not send prompts to a third party. */
+  const shayariPools = {
+    ne:{
+      love:['तिम्रो मुस्कानमा मेरो बिहान भेटिन्छ, तिम्रै सम्झनामा हरेक साँझ बित्छ।','माया शब्दले मात्र कहाँ बयान हुन्छ र, तिमी नजिक हुँदा संसार नै आफ्नो हुन्छ।','दूरीले बाटो रोक्ला, मनको यात्रा रोक्दैन; साँचो माया समयसँगै कहिल्यै थाक्दैन।'],
+      sad:['हाँसो ओठमा राखेर पीडा लुकाएँ, सबैलाई आफ्नै ठानेँ, अन्त्यमा आफैँलाई गुमाएँ।','सम्झनाहरू पनि कति अचम्मका हुँदा रहेछन्, टाढा गएकालाई झन् नजिक ल्याउँदा रहेछन्।','बिर्सन खोज्दा झन् याद आउँछौ, मौनताभित्र पनि तिमी नै सुनिन्छौ।'],
+      life:['बाटो कठिन छ भन्दैमा पाइला रोकिँदैन, सपना साँचो भए संघर्ष कहिल्यै झुक्दैन।','आजको पसिनाले भोलिको कथा लेख्छ, हार नमान्ने मनले नै इतिहास देख्छ।','आफ्नो उज्यालो आफैँ बन्न सिक, अँध्यारोले पनि बाटो दिन्छ एक दिन।'],
+      friendship:['साथ धेरैले दिन्छन्, साथ निभाउने कम हुन्छन्; साँचो साथी त ती हुन्, जो मौनतामा पनि बुझ्छन्।','हाँसो बाँड्दा खुसी दोब्बर हुन्छ, दुःख बाँड्दा बोझ आधा हुन्छ।'],
+      attitude:['म आफ्नो बाटो आफैँ बनाउँछु, भीडको आवाज होइन, लक्ष्यको आवाज सुन्छु।','झुक्नु संस्कार हो, हार मान्नु होइन; मेरो मौनता कमजोरीको प्रमाण होइन।'],
+      hope:['रात जति लामो भए पनि बिहान आउँछ, धैर्य राख्ने मनमा नयाँ सपना छाउँछ।','आज अधुरो छ भने के भयो, भोलि पूरा गर्ने हिम्मत त बाँकी छ।']
+    },
+    hi:{
+      love:['तेरी मुस्कान से मेरी सुबह सजती है, तेरी यादों में हर शाम ढलती है।','मोहब्बत लफ़्ज़ों की मोहताज नहीं होती, सच्ची हो तो ख़ामोशी भी बहुत कुछ कहती है।','फ़ासले चाहे जितने भी हों दरमियाँ, दिल का रास्ता हमेशा तुम तक जाता है।'],
+      sad:['चेहरे पर हँसी रखकर दर्द छुपाते रहे, जिसे अपना समझा उसी से दूर जाते रहे।','भूलने की कोशिश में याद और गहरी हुई, तेरे बिना हर खुशी अधूरी हुई।','कुछ बातें दिल में ही रह जाती हैं, कुछ यादें उम्र भर सताती हैं।'],
+      life:['गिरकर संभलना ही असली उड़ान है, हौसलों के आगे हर मुश्किल आसान है।','मंज़िल उन्हीं को मिलती है जो चलते रहते हैं, तूफ़ानों में भी अपने सपने पलते रहते हैं।'],
+      friendship:['दोस्ती नाम नहीं बस साथ निभाने का, ये हुनर है बिना कहे हाल जान जाने का।','हँसी में जो साथ हो वो यार कहलाता है, दर्द में जो पास हो वो ख़ास कहलाता है।'],
+      attitude:['हम अपनी पहचान खुद बनाते हैं, भीड़ में नहीं, अपने उसूलों में नज़र आते हैं।','खामोशी को कमजोरी मत समझना, वक्त आने पर जवाब भी कमाल देते हैं।'],
+      hope:['अँधेरों से कह दो थोड़ा सब्र करें, हमारे ख़्वाब अभी रोशनी का सफ़र करें।','हर ठहराव के बाद नई राह मिलती है, उम्मीद रखने वालों को सुबह मिलती है।']
+    },
+    en:{
+      love:['In every quiet moment, my thoughts find you; some hearts speak in ways words never do.','Distance can measure miles, never the space between two hearts that choose to stay.','You are not just a page in my story; you are the feeling behind every line.'],
+      sad:['I learned to smile while carrying rain, some goodbyes leave echoes that outlive pain.','The hardest words are those we never say; they stay in the heart and quietly fade the day.','Some memories do not ask to stay; they simply become part of every day.'],
+      life:['Small steps still move you forward; even the slowest sunrise defeats the night.','Your story is not over at a difficult page; keep writing, your courage can change the ending.'],
+      friendship:['A real friend hears the silence between your words and stays when the world moves on.','Some people make ordinary moments feel like memories worth keeping.'],
+      attitude:['I do not follow every noise; I build my path and let my work speak.','Quiet confidence, clear purpose; I owe my journey to no one but my effort.'],
+      hope:['Even the longest night makes room for dawn; keep a little faith and carry on.','A dream is a light you can hold before the world can see it.']
+    }
+  };
+  const shayariGenerate = $('#shayariGenerate'), shayariResult = $('#shayariResult'), shayariCopy = $('#shayariCopy');
+  let latestShayari = '';
+  shayariGenerate.addEventListener('click', () => {
+    const lang = $('#shayariLanguage').value, mood = $('#shayariMood').value, topic = $('#shayariPrompt').value.trim();
+    const pool = shayariPools[lang][mood];
+    const line = pool[Math.floor(Math.random() * pool.length)];
+    const topicLead = topic ? (lang === 'ne' ? '“' + topic + '” — ' : lang === 'hi' ? '“' + topic + '” — ' : '“' + topic + '” — ') : '';
+    latestShayari = topicLead + line;
+    shayariResult.textContent = latestShayari; shayariResult.classList.add('has-text'); shayariCopy.disabled = false;
+  });
+  shayariCopy.addEventListener('click', async () => {
+    if (!latestShayari) return;
+    try { await navigator.clipboard.writeText(latestShayari); shayariCopy.innerHTML = '<i class="fas fa-check"></i> Copied'; }
+    catch (e) { shayariCopy.textContent = 'Select and copy the text'; }
+    setTimeout(() => shayariCopy.innerHTML = '<i class="far fa-copy"></i> Copy Shayari', 1600);
+  });
+
   const refreshStatus = () => { statusEl.textContent = isOnline() ? 'Online · replies in minutes' : 'Away · replies when back'; };
   refreshStatus();
 
@@ -2139,7 +2500,7 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
 (function () {
   const RAW = `Video|Premiere Pro|adobepremierepro|9999FF
 Video|After Effects|adobeaftereffects|9999FF
-Video|DaVinci Resolve|davinciresolve|FFFFFF
+Video|DaVinci Resolve (Interface Reference)|davinciresolve|FFFFFF
 Video|Final Cut Pro|finalcutpro|FFFFFF
 Video|CapCut|capcut|FFFFFF
 Video|Blender|blender|E87D0D
@@ -2158,6 +2519,7 @@ Design|InDesign|adobeindesign|FF3366
 Design|Adobe XD|adobexd|FF61F6
 Design|Figma|figma|F24E1E
 Design|Canva|canva|00C4CC
+Design|Pixabay|pixabay|2EC66D
 Design|Affinity Designer|affinitydesigner|1B72BE
 Design|Affinity Photo|affinityphoto|7E4DD2
 Design|Sketch|sketch|F7B500
@@ -2176,6 +2538,7 @@ Design|Storybook|storybook|FF4785
 AI|ChatGPT|openai|74AA9C
 AI|Claude|claude|D97757
 AI|Gemini|googlegemini|8E75B2
+AI|HeyGen|heygen|6C5CE7
 AI|Midjourney|midjourney|FFFFFF
 AI|Perplexity|perplexity|22B8CD
 AI|DeepSeek|deepseek|4D6BFE
