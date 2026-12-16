@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nishchal Shrestha</title>
+  <meta name="theme-color" content="#161616">
+  <link rel="icon" href="favicon.ico">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="description" content="Nishchal Shrestha – UI/UX Designer, Web Developer & Creative Technologist from Dharan, Nepal">
   <meta name="keywords" content="Nishchal Shrestha, UI UX Designer, Web Developer, Portfolio Nepal, Graphic Designer">
   <meta name="author" content="Nishchal Shrestha">
@@ -678,14 +681,383 @@
       margin: 0 -24px;
       opacity: .5;
     }
+
+    /* ─── ADDITIONS: DYNAMIC LAYER ──────────────────────── */
+    .scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
+    .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .js .reveal.in{opacity:1;transform:none}
+    .caret{display:inline-block;width:2px;height:.85em;background:var(--text-grey200);margin-left:3px;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .live-clock{display:flex;align-items:center;gap:8px;background:var(--bg-500);border:1px solid var(--outline-300);border-radius:var(--radius-full);padding:6px 12px;font-size:12px;font-weight:600;color:var(--text-grey100);letter-spacing:.3px}
+    .patro-wrap{background:var(--bg-400);border:1px solid var(--outline-200);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow-x:auto}
+    .patro-skeleton{font-size:13px;color:var(--text-grey200);display:flex;align-items:center;gap:8px;padding:24px 0;animation:pulse-dot 1.6s ease-in-out infinite}
+    .patro-skeleton a{color:var(--green);text-decoration:underline}
+    .patro-credit{font-size:11px;color:var(--text-grey200);opacity:.7}
+    .patro-credit a{text-decoration:underline}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .stat{background:var(--bg-400);border:1px solid var(--outline-200);border-radius:var(--radius-md);padding:16px 8px;text-align:center}
+    .stat-num{font-family:'Inter Display',sans-serif;font-size:28px;font-weight:600}
+    .stat-label{font-size:11.5px;color:var(--text-grey200);margin-top:2px}
+    .project-item,.product-item,.exp-item,.edu-item,.cert-item,.stat{position:relative;overflow:hidden}
+    .project-item::before,.product-item::before,.exp-item::before,.edu-item::before,.cert-item::before,.stat::before{content:'';position:absolute;inset:0;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+    .project-item:hover::before,.product-item:hover::before,.exp-item:hover::before,.edu-item:hover::before,.cert-item:hover::before,.stat:hover::before{opacity:1}
+    .filter-bar{display:flex;gap:6px;flex-wrap:wrap}
+    .filter-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-full);padding:4px 12px;font:600 12px 'Inter',sans-serif;color:var(--text-grey200);cursor:pointer;transition:all .2s}
+    .filter-pill:hover{color:#fff}
+    .filter-pill.active{background:var(--green-bg);border-color:rgba(40,199,128,.35);color:var(--green-text)}
+    .competency-chip.off{display:none}
+    .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+    .eq i{width:3px;height:100%;background:currentColor;border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+    .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+    @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+    .cta-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .social-btn.wa:hover{background:#25D366;border-color:#25D366}
+
+    /* ─── WHATSAPP ASSISTANT ────────────────────────────── */
+    .wa-launcher{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;border:0;font-size:28px;cursor:pointer;z-index:90;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+    .wa-launcher:hover{transform:scale(1.08)}
+    .wa-launcher .x,.wa-launcher.is-open .w{display:none}
+    .wa-launcher.is-open .x{display:block;font-size:22px}
+    .wa-launcher .badge{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid var(--bg-base);display:none}
+    .wa-launcher.ping .badge{display:block;animation:pulse-dot 1.4s infinite}
+    .wa-teaser{position:fixed;right:88px;bottom:30px;z-index:90;background:var(--bg-300);border:1px solid var(--outline-200);border-radius:var(--radius-md);box-shadow:var(--card-shadow),0 8px 24px rgba(0,0,0,.4);padding:10px 8px 10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;opacity:0;transform:translateX(12px);pointer-events:none;transition:all .3s;cursor:pointer;max-width:calc(100vw - 104px)}
+    .wa-teaser.show{opacity:1;transform:none;pointer-events:auto}
+    .wa-teaser button{background:none;border:0;color:var(--text-grey200);font-size:18px;cursor:pointer;line-height:1}
+    .wa-panel{position:fixed;right:20px;bottom:88px;width:360px;max-width:calc(100vw - 16px);height:min(540px,calc(100dvh - 112px));background:var(--bg-300);border:1.27px solid var(--outline-300);border-radius:var(--radius-lg);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;z-index:95;opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .25s}
+    .wa-panel.open{opacity:1;transform:none;pointer-events:auto}
+    .wa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-400);border-bottom:1px solid var(--outline-300)}
+    .wa-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--bg-500)}
+    .wa-title{font-weight:600;font-size:14px}
+    .wa-status{font-size:12px;color:var(--text-grey200);display:flex;align-items:center;gap:6px;margin-top:2px}
+    .wa-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:var(--bg-500);color:#fff;cursor:pointer}
+    .wa-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg-base)}
+    .msg{max-width:84%;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.55;animation:fadeUp .3s ease;word-wrap:break-word}
+    .msg.bot{background:var(--bg-400);border:1px solid var(--outline-200);border-top-left-radius:4px;align-self:flex-start}
+    .msg.me{background:rgba(40,199,128,.16);border:1px solid rgba(40,199,128,.3);border-top-right-radius:4px;align-self:flex-end}
+    .msg a{color:var(--green);text-decoration:underline}
+    .typing{display:flex;gap:4px;padding:12px 14px}
+    .typing i{width:6px;height:6px;border-radius:50%;background:var(--text-grey200);animation:pulse-dot 1s infinite}
+    .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    .wa-chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;animation:fadeUp .3s ease}
+    .wa-chip{background:rgba(40,199,128,.08);border:1px solid rgba(40,199,128,.25);border-radius:var(--radius-full);padding:6px 12px;font:500 12.5px 'Inter',sans-serif;color:var(--green-text);cursor:pointer;transition:background .2s,transform .15s}
+    .wa-chip:hover{background:rgba(40,199,128,.18);transform:translateY(-1px)}
+    .wa-send{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;text-decoration:none!important;font-weight:600;border-radius:var(--radius-sm);padding:9px 14px;margin-top:8px}
+    .wa-foot{display:flex;gap:8px;padding:12px;background:var(--bg-300);border-top:1px solid var(--outline-300)}
+    .wa-foot input{flex:1;height:40px;background:var(--bg-400);border:1px solid var(--outline-200);border-radius:var(--radius-sm);color:#fff;padding:0 12px;font:inherit;outline:0;transition:border-color .2s}
+    .wa-foot input:focus{border-color:var(--green)}
+    .wa-foot button{width:40px;height:40px;border-radius:var(--radius-sm);border:0;background:var(--green);color:#052e1a;cursor:pointer}
+    @media (max-width:480px){
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .wa-panel{right:8px;left:8px;bottom:8px;width:auto;max-width:none;height:calc(100dvh - 16px)}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .js .reveal{opacity:1;transform:none;transition:none}
+      *{animation-duration:.01ms!important;scroll-behavior:auto!important}
+    }
+
+    /* Code IT link */
+    .codeit-link{color:inherit;font-weight:600;background:linear-gradient(var(--green),var(--green)) 0 100%/0 1.5px no-repeat;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:1px;transition:background-size .3s ease,color .2s,border-color .2s}
+    .codeit-link::after{content:'\2197';display:inline-block;font-size:.8em;margin-left:2px;opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}
+    .codeit-link:hover,.codeit-link:focus-visible{color:var(--green);background-size:100% 1.5px;border-bottom-color:transparent}
+    .codeit-link:hover::after,.codeit-link:focus-visible::after{opacity:1;transform:none}
+
+    /* ─── MUSIC PLAYER ──────────────────────────────────── */
+    .music-pop{position:absolute;top:calc(100% + 8px);right:0;width:min(320px,100%);border-radius:var(--radius-md);padding:14px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .22s,transform .22s;overflow:hidden}
+    .music-pop.open{opacity:1;transform:none;pointer-events:auto}
+    .mp-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+    .mp-art{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1a0d2e,#3b1f5c);display:flex;align-items:center;justify-content:center;color:#c084fc;flex-shrink:0}
+    .mp-title{font-weight:600;font-size:14px}.mp-sub{font-size:12px;color:var(--text-grey200)}
+    .mp-play{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;transition:transform .15s}
+    .mp-play:hover{transform:scale(1.08)}
+    .music-pop input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
+    .mp-time{font-size:11px;color:var(--text-grey200);min-width:74px;text-align:right}
+    .mp-vol{display:flex;align-items:center;gap:10px;color:var(--text-grey200);font-size:13px;position:relative;z-index:1}
+
+
+    /* ─── PREMIUM POLISH (solid, no glass) ──────────────── */
+    .music-pop{background:var(--bg-300);border:1px solid var(--outline-200);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .section-label{font-size:13px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-grey100)}
+    .section-label .role-dot{background:var(--green);box-shadow:0 0 0 3px rgba(40,199,128,.16),0 0 12px rgba(40,199,128,.7)}
+    .project-item,.exp-item,.edu-item,.cert-item,.product-item{background:linear-gradient(145deg,#303030,#292929);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s}
+    .project-item:hover,.product-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 30px rgba(0,0,0,.4)}
+    .exp-item:hover,.edu-item:hover,.cert-item:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2);box-shadow:inset 3px 0 0 var(--green),0 12px 28px rgba(0,0,0,.36)}
+    .project-logo,.exp-icon,.edu-icon,.cert-icon,.brand-logo{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.35)}
+    .project-name{font-size:19px}.exp-title,.edu-title,.cert-title{font-size:15px}
+    .competency-chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:var(--text-grey100)}
+    .competency-chip i{color:var(--green);opacity:1}
+    .competency-chip:hover{background:rgba(40,199,128,.14);border-color:rgba(40,199,128,.45);color:#fff;box-shadow:0 8px 20px rgba(40,199,128,.16)}
+    .cta-title{font-size:clamp(30px,8vw,42px);letter-spacing:-.5px;background:linear-gradient(180deg,#fff 30%,#8a9a93);-webkit-background-clip:text;background-clip:text;color:transparent}
+    #contact{background:radial-gradient(500px circle at 50% 0,rgba(40,199,128,.14),transparent 70%),rgba(247,247,250,.06)}
+    .cta-actions .btn-secondary:last-child{background:linear-gradient(135deg,#2be08a,#1fa85f);border-color:transparent;color:#04281a;box-shadow:0 10px 26px rgba(40,199,128,.3)}
+    .cta-actions .btn-secondary:last-child i{color:#04281a!important}
+    .social-btn:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 10px 22px rgba(0,0,0,.4)}
+    .nav-indicator{background:rgba(247,247,247,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+    @keyframes itemIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+    .reveal.in .project-item,.reveal.in .exp-item,.reveal.in .edu-item,.reveal.in .cert-item,.reveal.in .product-item{animation:itemIn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+
+    /* ─── TOOLS MARQUEE ─────────────────────────────────── */
+    .tools-block{display:flex;flex-direction:column;gap:16px;padding-top:22px;border-top:1px solid var(--outline-200)}
+    .tools-head{display:flex;flex-direction:column;gap:12px}
+    .tools-title{font-family:'Inter Display',sans-serif;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px}
+    .tools-count{font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--green-text);background:var(--green-bg);border-radius:var(--radius-full);padding:3px 9px}
+    .tools-rows{display:flex;flex-direction:column;gap:12px;margin:0 -24px;padding:10px 0 14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);animation:fadeUp .5s ease}
+    .marquee{overflow:visible}
+    .track{display:flex;gap:12px;width:max-content;animation:marq var(--dur,40s) linear infinite}
+    .marquee.rev .track{animation-direction:reverse}
+    .marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+    @keyframes marq{to{transform:translateX(-25%)}}
+    .tool{width:58px;height:58px;flex:none;border-radius:15px;background:linear-gradient(145deg,#303030,#282828);border:1px solid var(--outline-200);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;outline:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .28s}
+    .tool img{width:28px;height:28px;object-fit:contain;transition:transform .28s}
+    .tool .mono{font:700 14px 'Inter Display',sans-serif;color:var(--c)}
+    .tool:hover,.tool:focus-visible{transform:translateY(-7px) scale(1.15);border-color:var(--c);box-shadow:0 14px 26px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.12)}
+    .tool:hover img{transform:scale(1.1)}
+    .tool-tip{position:fixed;z-index:300;pointer-events:none;background:#101010;border:1px solid var(--outline-200);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,-100%) translateY(4px);transition:opacity .15s,transform .15s}
+    .tool-tip small{display:block;margin-top:1px;font-size:10.5px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;color:var(--text-grey200)}
+    .tool-tip.show{opacity:1;transform:translate(-50%,-100%)}
+    @media (max-width:600px){.tools-rows{margin:0 -16px}}
+    @media (max-width:420px){.nav-links{gap:0}.nav-link{width:31px;height:31px}.nav-indicator,.nav-hover-indicator{width:31px;height:31px}.nav-link i{font-size:13px}.hire-btn{padding:0 10px}.hire-btn .plus-icon{display:none}}
+    @media (prefers-reduced-motion:reduce){.track{animation:none!important}.tools-rows{overflow-x:auto}}
+
+    /* ═══════════════════════════════════════════════════════
+       TODAY — DYNAMIC DARK DUAL-DATE STRIP
+       (Nepali BS + AD) + 12-hour live clock
+       ═══════════════════════════════════════════════════════ */
+    .today-card{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(40,199,128,.14), transparent 60%),
+        linear-gradient(160deg,#303030,#262626 55%,#202020);
+      border:1px solid var(--outline-200);
+      border-radius:var(--radius-md);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.4);
+      padding:18px 16px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      transition:border-color .3s,box-shadow .3s,transform .3s;
+    }
+    .today-card::before{
+      content:'';
+      position:absolute;
+      top:0;left:0;right:0;
+      height:2px;
+      background:linear-gradient(90deg,transparent 4%,var(--green) 50%,transparent 96%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .today-card::after{
+      content:'';
+      position:absolute;
+      inset:-1px;
+      border-radius:inherit;
+      background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(40,199,128,.12),transparent 70%);
+      opacity:0;
+      transition:opacity .3s;
+      pointer-events:none;
+    }
+    .today-card:hover{
+      border-color:rgba(40,199,128,.4);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 42px rgba(0,0,0,.45),0 0 0 1px rgba(40,199,128,.12);
+      transform:translateY(-1px);
+    }
+    .today-card:hover::after{opacity:1}
+
+    .today-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      position:relative;
+      z-index:1;
+    }
+    .today-label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      color:var(--green-text);
+    }
+    .today-label i{font-size:13px;opacity:.9}
+
+    .today-clock{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:5px 11px;
+      border-radius:var(--radius-full);
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(40,199,128,.35);
+      font-family:'Inter Display',sans-serif;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:.4px;
+      color:#eafff5;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 18px rgba(40,199,128,.12);
+    }
+    .today-clock .pulse{
+      width:7px;height:7px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 0 3px rgba(40,199,128,.2);
+      animation:pulse-dot 1.6s ease-in-out infinite;
+    }
+    .today-clock .clock-val{
+      font-variant-numeric:tabular-nums;
+      min-width:62px;
+      text-align:right;
+    }
+
+    /* Two-date strip: Nepali BS + Gregorian AD */
+    .dual-date-row{
+      display:grid;
+      grid-template-columns:1.25fr 1fr;
+      gap:10px;
+      position:relative;
+      z-index:1;
+    }
+    .date-pill{
+      background:linear-gradient(160deg,#262626,#1c1c1c);
+      border:1px solid var(--outline-300);
+      border-radius:12px;
+      padding:15px 10px 13px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:3px;
+      text-align:center;
+      min-width:0;
+      transition:border-color .25s,transform .25s,box-shadow .25s;
+      position:relative;
+      overflow:hidden;
+    }
+    .date-pill::before{
+      content:'';
+      position:absolute;
+      top:0;left:10px;right:10px;
+      height:1px;
+      background:rgba(255,255,255,.07);
+      pointer-events:none;
+    }
+    .date-pill:hover{
+      transform:translateY(-2px);
+      border-color:rgba(40,199,128,.35);
+      box-shadow:0 8px 18px rgba(0,0,0,.35);
+    }
+    .date-pill-label{
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:1.1px;
+      text-transform:uppercase;
+      color:var(--text-grey200);
+    }
+    .date-pill-value{
+      font-family:'Inter Display',sans-serif;
+      font-size:15px;
+      font-weight:600;
+      color:var(--text-white);
+      line-height:1.15;
+      letter-spacing:-.2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:100%;
+    }
+    /* primary BS pill (Nepali) */
+    .date-pill-bs{
+      background:linear-gradient(145deg,rgba(40,199,128,.22),rgba(40,199,128,.055));
+      border-color:rgba(40,199,128,.48);
+      box-shadow:inset 0 0 0 1px rgba(40,199,128,.08),0 8px 24px rgba(0,0,0,.22);
+      min-height:104px;
+    }
+    .date-pill-bs .date-pill-value{color:var(--green);font-size:clamp(18px,4vw,23px);letter-spacing:0;}
+    .date-pill-bs .date-pill-label{color:rgba(40,199,128,.9);}
+    .date-pill-note{font-size:11px;color:var(--text-grey200);margin-top:3px;letter-spacing:.2px;}
+    .date-pill-ad .date-pill-value{font-size:17px;}
+
+    /* hidden official widget (data source) */
+    .patro-bridge{
+      position:absolute;
+      width:1px;height:1px;
+      overflow:hidden;
+      opacity:0;
+      pointer-events:none;
+      left:-9999px;
+      top:0;
+    }
+
+    /* skeleton while the widget loads */
+    .patro-skeleton{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.15fr 1fr 1fr;
+      gap:8px;
+    }
+    .patro-skeleton .skel-cell{
+      height:54px;
+      border-radius:10px;
+      background:var(--bg-500);
+      animation:pulse-dot 1.4s ease-in-out infinite;
+    }
+    .patro-skeleton .skel-cell:nth-child(2){animation-delay:.1s}
+    .patro-skeleton .skel-cell:nth-child(3){animation-delay:.2s}
+
+    .patro-error{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding:16px 12px;
+      text-align:center;
+      font-size:12.5px;
+      line-height:160%;
+      color:var(--text-grey200);
+    }
+    .patro-error i{font-size:18px;color:var(--green);opacity:.8}
+    .patro-error a{
+      color:var(--green);
+      font-weight:600;
+      text-decoration:none;
+      border-bottom:1px dashed rgba(40,199,128,.4);
+      padding-bottom:2px;
+    }
+    .patro-error a:hover{border-bottom-color:transparent;opacity:.85}
+
+    .patro-credit{
+      position:relative;
+      z-index:1;
+      font-size:10.5px;
+      color:var(--text-grey200);
+      opacity:.55;
+      letter-spacing:.3px;
+      text-align:center;
+    }
+    .patro-credit a{text-decoration:underline}
+
+    @media (max-width:420px){
+      .today-card{padding:14px 10px;}
+      .today-clock{font-size:12px;padding:4px 9px;}
+      .today-clock .clock-val{min-width:56px;}
+      .dual-date-row,.patro-skeleton{grid-template-columns:1.15fr 1fr;gap:6px;}
+      .date-pill{padding:12px 7px 10px;}
+      .date-pill-value{font-size:13px;}
+      .date-pill-bs .date-pill-value{font-size:17px;}
+      .date-pill-label{font-size:8px;letter-spacing:.8px;}
+    }
   </style>
 </head>
 
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
 <audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
-
-<body>
 
 <!-- ── NAV ── -->
 <div class="nav-wrapper">
@@ -710,7 +1082,15 @@
         <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.67" stroke="currentColor" stroke-width="2"/><path d="M16 9.67C14.34 9.67 13 11.01 13 12.67C13 14.32 14.34 15.67 16 15.67C17.66 15.67 19 14.32 19 12.67C19 11.01 17.66 9.67 16 9.67ZM16 19C13.01 19 10.39 20.43 8.81 22.59C8.48 23.04 7.86 23.13 7.41 22.81C6.96 22.48 6.87 21.86 7.19 21.41C9.14 18.74 12.37 17 16 17C19.63 17 22.86 18.74 24.81 21.41C25.13 21.86 25.04 22.48 24.59 22.81C24.14 23.13 23.52 23.04 23.19 22.59C21.61 20.43 18.99 19 16 19Z" fill="currentColor"/></svg>
       </a>
 
-      <a href="javascript:void(0)" id="musicToggle" class="nav-link" data-tooltip="Music" onclick="toggleMusic()">
+      <a href="#tools" class="nav-link" data-section="tools" data-tooltip="Tools">
+        <i class="fas fa-toolbox"></i>
+      </a>
+
+      <a href="#contact" class="nav-link" data-section="contact" data-tooltip="Contact">
+        <i class="fas fa-envelope"></i>
+      </a>
+
+      <a href="javascript:void(0)" id="musicToggle" class="nav-link" data-tooltip="Music" onclick="togglePlayer(event)">
         <i class="fas fa-music"></i>
       </a>
     </div>
@@ -722,6 +1102,15 @@
       </a>
     </div>
   </nav>
+  <div class="music-pop" id="musicPop" role="dialog" aria-label="Music player">
+    <div class="mp-row">
+      <div class="mp-art"><i class="fas fa-music"></i></div>
+      <div><div class="mp-title">Background Music</div><div class="mp-sub">Press play &amp; keep scrolling</div></div>
+      <button class="mp-play" id="mpPlay" aria-label="Play or pause"><i class="fas fa-play"></i></button>
+    </div>
+    <div class="mp-row"><input type="range" id="mpSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="mp-time" id="mpTime">0:00 / 0:00</span></div>
+    <div class="mp-vol"><i class="fas fa-volume-low"></i><input type="range" id="mpVol" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+  </div>
 </div>
 
 <!-- ── PAGE ── -->
@@ -733,7 +1122,7 @@
       <div class="hero-top-row">
         <div class="role-badge">
           <div class="role-dot"></div>
-          CREATIVE DESIGNER
+          <span id="roleText">CREATIVE DESIGNER</span><span class="caret"></span>
         </div>
         <a href="mailto:nshresthaofficial@gmail.com" class="available-badge">
           <div class="available-dot"></div>
@@ -744,7 +1133,7 @@
         <div class="hero-left">
           <div class="hero-text">
             <h1 class="hero-name">I'm Nishchal Shrestha</h1>
-            <p class="hero-desc">UI/UX Designer & Web Developer from Dharan, Nepal. Currently working at Code&nbsp;IT.</p>
+            <p class="hero-desc">UI/UX Designer & Web Developer from Dharan, Nepal. Currently working at <a href="https://codeit.com.np/" target="_blank" rel="noopener" class="codeit-link" title="Visit codeit.com.np">Code&nbsp;IT</a>.</p>
           </div>
           <div class="hero-buttons"></div>
         </div>
@@ -753,6 +1142,54 @@
                onerror="this.style.display='none'; document.querySelector('.avatar-initials').style.display='flex';">
           <div class="avatar-initials">NS</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ── TODAY — DYNAMIC DARK DUAL-DATE STRIP ── -->
+    <section class="section-card" id="today">
+      <div class="section-card-inner">
+        <div class="section-header">
+          <div class="section-label"><div class="role-dot"></div> Today</div>
+          <div class="live-clock"><div class="available-dot"></div><span id="clockText">Dharan</span></div>
+        </div>
+
+        <div class="today-card">
+          <div class="today-head">
+            <span class="today-label"><i class="fas fa-calendar-day"></i> आज · Today</span>
+            <span class="today-clock">
+              <span class="pulse"></span>
+              <span class="clock-val" id="liveClock">--:--:--</span>
+            </span>
+          </div>
+
+          <!-- Nepali Patro-inspired date panel -->
+          <div class="patro-skeleton" id="patroSkeleton">
+            <div class="skel-cell"></div>
+            <div class="skel-cell"></div>
+          </div>
+
+          <div class="dual-date-row" id="dualDateRow" hidden>
+            <div class="date-pill date-pill-bs">
+              <span class="date-pill-label">नेपाली मिति · विक्रम संवत्</span>
+              <span class="date-pill-value" id="bsDateNp">—</span>
+              <span class="date-pill-note" id="bsWeekday">आजको मिति</span>
+            </div>
+            <div class="date-pill date-pill-ad">
+              <span class="date-pill-label">Gregorian Date</span>
+              <span class="date-pill-value" id="adDate">—</span>
+              <span class="date-pill-note">Dharan, Nepal</span>
+            </div>
+          </div>
+
+          <!-- hidden official Nepali Patro day-sm widget (data source) -->
+          <div class="patro-bridge" aria-hidden="true">
+            <div id="np_widget_wiz1" widget="day-sm" style="width: 300px;"></div>
+          </div>
+          <script async src="https://nepalipatro.com.np/np-widgets/nepalipatro.js" id="wiz1"></script>
+
+          <div class="patro-credit">Calendar by <a href="https://www.nepalipatro.com.np" target="_blank" rel="noopener">Nepali Patro</a></div>
+        </div>
+
       </div>
     </section>
 
@@ -845,7 +1282,7 @@
             </div>
             <div class="exp-info">
               <div class="exp-title">Marketing Manager / Video Editor / Tutor</div>
-              <div class="exp-company">CODE IT, Dharan</div>
+              <div class="exp-company"><a href="https://codeit.com.np/" target="_blank" rel="noopener" class="codeit-link" title="Visit codeit.com.np">CODE IT</a>, Dharan</div>
               <div class="exp-desc-text">Content strategy, storytelling, visual campaigns, and helping students master design tools.</div>
             </div>
             <div class="exp-period">Dec 2025 – Present</div>
@@ -869,7 +1306,7 @@
             </div>
             <div class="exp-info">
               <div class="exp-title">UI/UX Design Intern</div>
-              <div class="exp-company">CODE IT, Dharan</div>
+              <div class="exp-company"><a href="https://codeit.com.np/" target="_blank" rel="noopener" class="codeit-link" title="Visit codeit.com.np">CODE IT</a>, Dharan</div>
               <div class="exp-desc-text">Real-world user research, high-fidelity prototyping, design systems with Figma.</div>
             </div>
             <div class="exp-period">Mar – May 2025</div>
@@ -910,66 +1347,6 @@
             </div>
             <div class="exp-period">Dec 2022 – Mar 2023</div>
           </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ── DIGITAL PRESENCE ── -->
-    <section class="section-card" id="products">
-      <div class="section-card-inner">
-        <div class="section-header">
-          <div class="section-label"><div class="role-dot"></div> Digital Presence</div>
-        </div>
-        <div class="product-list">
-
-          <a href="https://github.com/sthanishchal" target="_blank" class="product-item">
-            <div class="brand-logo" style="background:#161b22; border-color:#30363d;">
-              <i class="fab fa-github" style="color:#e6edf3; font-size:22px;"></i>
-            </div>
-            <div class="product-info">
-              <div class="product-name">GitHub</div>
-              <div class="product-sub">sthanishchal</div>
-            </div>
-            <div class="product-tag">Code Repos</div>
-            <svg class="arrow-icon" viewBox="0 0 16 14" fill="none"><path d="M9.58 1.37L15.14 7M15.14 7L9.58 12.62M1.24 7L15.14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-
-          <a href="https://www.behance.net/nishchashresth" target="_blank" class="product-item">
-            <div class="brand-logo" style="background:#0057ff; border-color:#1a6bff;">
-              <i class="fab fa-behance" style="color:#fff; font-size:20px;"></i>
-            </div>
-            <div class="product-info">
-              <div class="product-name">Behance</div>
-              <div class="product-sub">nishchashresth</div>
-            </div>
-            <div class="product-tag">Design Work</div>
-            <svg class="arrow-icon" viewBox="0 0 16 14" fill="none"><path d="M9.58 1.37L15.14 7M15.14 7L9.58 12.62M1.24 7L15.14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-
-          <a href="https://www.youtube.com/@sthanishchalTV" target="_blank" class="product-item">
-            <div class="brand-logo" style="background:#FF0000; border-color:#ff3333;">
-              <i class="fab fa-youtube" style="color:#fff; font-size:20px;"></i>
-            </div>
-            <div class="product-info">
-              <div class="product-name">YouTube</div>
-              <div class="product-sub">@sthanishchalTV</div>
-            </div>
-            <div class="product-tag">Since 2017</div>
-            <svg class="arrow-icon" viewBox="0 0 16 14" fill="none"><path d="M9.58 1.37L15.14 7M15.14 7L9.58 12.62M1.24 7L15.14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-
-          <a href="https://www.linkedin.com/in/sthanishchal/" target="_blank" class="product-item">
-            <div class="brand-logo" style="background:#0A66C2; border-color:#1976d2;">
-              <i class="fab fa-linkedin-in" style="color:#fff; font-size:20px;"></i>
-            </div>
-            <div class="product-info">
-              <div class="product-name">LinkedIn</div>
-              <div class="product-sub">sthanishchal</div>
-            </div>
-            <div class="product-tag">Professional</div>
-            <svg class="arrow-icon" viewBox="0 0 16 14" fill="none"><path d="M9.58 1.37L15.14 7M15.14 7L9.58 12.62M1.24 7L15.14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
 
         </div>
       </div>
@@ -1043,6 +1420,13 @@
           <div class="competency-chip"><i class="fas fa-film"></i> Motion Graphics</div>
           <div class="competency-chip"><i class="fas fa-palette"></i> Visual Design</div>
           <div class="competency-chip"><i class="fas fa-vector-square"></i> Wireframing</div>
+        </div>
+        <div class="tools-block" id="tools">
+          <div class="tools-head">
+            <div class="tools-title"><i class="fas fa-toolbox" style="color:var(--green)"></i> Tools &amp; Software <span class="tools-count" id="toolsCount"></span></div>
+            <div class="filter-bar" id="toolFilters"></div>
+          </div>
+          <div class="tools-rows" id="toolRows"></div>
         </div>
       </div>
     </section>
@@ -1129,7 +1513,7 @@
             </div>
             <div class="cert-info">
               <div class="cert-title">UI/UX Design Internship Certificate</div>
-              <div class="cert-issuer">CodeIT, Dharan</div>
+              <div class="cert-issuer"><a href="https://codeit.com.np/" target="_blank" rel="noopener" class="codeit-link" title="Visit codeit.com.np">CodeIT</a>, Dharan</div>
               <div class="cert-desc">User-centered design, wireframing, usability testing, real project workflows.</div>
             </div>
             <div class="cert-date">2025</div>
@@ -1140,8 +1524,8 @@
               <i class="fas fa-code" style="color:#34d399;"></i>
             </div>
             <div class="cert-info">
-              <div class="cert-title">Web Design & Development Certificate</div>
-              <div class="cert-issuer">CodeIT, Dharan</div>
+              <div class="cert-title">Web Design &amp; Development Certificate</div>
+              <div class="cert-issuer"><a href="https://codeit.com.np/" target="_blank" rel="noopener" class="codeit-link" title="Visit codeit.com.np">CodeIT</a>, Dharan</div>
               <div class="cert-desc">HTML, CSS, JavaScript, responsive web design and frontend fundamentals.</div>
             </div>
             <div class="cert-date">2025</div>
@@ -1152,16 +1536,21 @@
     </section>
 
     <!-- ── CTA ── -->
-    <section class="section-card">
+    <section class="section-card" id="contact">
       <div class="cta-card">
         <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
           <h2 class="cta-title">Let's work together.</h2>
           <p class="cta-desc">Designing brands & digital experiences from Dharan, Nepal</p>
         </div>
-        <button class="btn-secondary" id="copyEmailBtn" onclick="copyEmail()">
-          <i class="fas fa-copy" style="opacity:.6; font-size:13px;"></i>
-          Copy Email
-        </button>
+        <div class="cta-actions">
+          <button class="btn-secondary" id="copyEmailBtn" onclick="copyEmail()">
+            <i class="fas fa-copy" style="opacity:.6; font-size:13px;"></i>
+            Copy Email
+          </button>
+          <button class="btn-secondary" onclick="openChat()">
+            <i class="fab fa-whatsapp" style="color:#25D366;font-size:15px"></i> Chat on WhatsApp
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1173,7 +1562,7 @@
           <a href="https://www.facebook.com/sthanishchalTV" target="_blank" class="social-btn fb" data-tooltip="Facebook">
             <i class="fab fa-facebook-f"></i>
           </a>
-          <a href="https://www.instagram.com/sthanishchal/" target="_blank" class="social-btn ig" data-tooltip="Instagram">
+          <a href="https://www.instagram.com/sthanishchal_/" target="_blank" class="social-btn ig" data-tooltip="Instagram">
             <i class="fab fa-instagram"></i>
           </a>
           <a href="https://www.linkedin.com/in/sthanishchal/" target="_blank" class="social-btn li" data-tooltip="LinkedIn">
@@ -1185,6 +1574,7 @@
           <a href="https://www.behance.net/nishchashresth" target="_blank" class="social-btn be" data-tooltip="Behance">
             <i class="fab fa-behance"></i>
           </a>
+          <a href="javascript:void(0)" onclick="openChat()" class="social-btn wa" data-tooltip="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           <a href="https://discord.gg/aWMQwEMnp7" target="_blank" class="social-btn dc" data-tooltip="Discord">
             <i class="fab fa-discord"></i>
           </a>
@@ -1222,6 +1612,22 @@
   </div><!-- /main-card -->
 </div><!-- /page-wrapper -->
 
+<!-- ── WHATSAPP ASSISTANT ── -->
+<button class="wa-launcher" id="waLauncher" aria-label="Chat on WhatsApp" aria-expanded="false"><i class="fab fa-whatsapp w"></i><i class="fas fa-xmark x"></i><span class="badge"></span></button>
+<div class="wa-teaser" id="waTeaser"><span>👋 Have a project in mind? Let's chat!</span><button id="waTeaserX" aria-label="Dismiss">×</button></div>
+<div class="wa-panel" id="waPanel" role="dialog" aria-label="Chat with Nishchal">
+  <div class="wa-head">
+    <img src="profile.png" alt="">
+    <div><div class="wa-title">Nishchal's Assistant</div><div class="wa-status"><span class="available-dot"></span><span id="waStatus">Online</span></div></div>
+    <button class="wa-close" id="waClose" aria-label="Close chat"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="wa-body" id="waBody" aria-live="polite"></div>
+  <form class="wa-foot" id="waForm">
+    <input id="waInput" placeholder="Type a message…" autocomplete="off" maxlength="300" aria-label="Message">
+    <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+  </form>
+</div>
+
 <script>
 /* ══════════════════════════════════════════════════
    NAV — fully self-contained
@@ -1245,7 +1651,6 @@
     moveIndicator(link);
   }
 
-  /* initial position — wait for layout */
   function initIndicator() {
     const active = navLinksEl.querySelector('.nav-link.active');
     if (active) moveIndicator(active);
@@ -1254,20 +1659,30 @@
   window.addEventListener('load', initIndicator);
   setTimeout(initIndicator, 200);
 
-  /* click */
+  function pageTop(el) { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  const OFFSET = 96;
+  const sectionIds = ['hero','projects','experience','about','tools','contact'];
+  let locked = false, lockTimer;
+
+  function release(ms) { clearTimeout(lockTimer); lockTimer = setTimeout(() => { locked = false; spy(); }, ms); }
+
+  function goTo(id, smooth) {
+    const el = document.getElementById(id); if (!el) return;
+    const top = id === 'hero' ? 0 : Math.max(pageTop(el) - OFFSET, 0);
+    window.scrollTo({ top, behavior: smooth === false ? 'auto' : 'smooth' });
+  }
+
   sectionLinks.forEach(link => {
     link.addEventListener('click', function (e) {
       e.preventDefault();
+      const id = this.dataset.section;
+      locked = true; release(900);
       activateLink(this);
-      const target = document.getElementById(this.dataset.section);
-      if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 90;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      history.replaceState(null, '', id === 'hero' ? location.pathname + location.search : '#' + id);
+      goTo(id);
     });
   });
 
-  /* hover ghost */
   allLinks.forEach(link => {
     link.addEventListener('mouseenter', function () {
       hoverInd.style.left    = linkLeft(this) + 'px';
@@ -1276,23 +1691,31 @@
   });
   navLinksEl.addEventListener('mouseleave', () => { hoverInd.style.opacity = '0'; });
 
-  /* scroll spy */
-  const sectionIds = ['hero','projects','experience','about'];
+  function spy() {
+    if (locked) return;
+    let current = 'hero';
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY + OFFSET + 24 >= pageTop(el)) current = id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+    const matched = navLinksEl.querySelector('.nav-link[data-section="' + current + '"]');
+    if (matched && !matched.classList.contains('active')) activateLink(matched);
+  }
   let ticking = false;
   window.addEventListener('scroll', function () {
+    if (locked) release(140);
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () {
-      let current = 'hero';
-      sectionIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) current = id;
-      });
-      const matched = navLinksEl.querySelector(`.nav-link[data-section="${current}"]`);
-      if (matched && !matched.classList.contains('active')) activateLink(matched);
-      ticking = false;
-    });
+    requestAnimationFrame(function () { spy(); ticking = false; });
   }, { passive: true });
+  window.addEventListener('resize', () => { initIndicator(); spy(); });
+
+  window.addEventListener('load', () => {
+    const id = location.hash.slice(1);
+    if (sectionIds.includes(id)) { locked = true; release(300); goTo(id, false); activateLink(navLinksEl.querySelector('[data-section="' + id + '"]')); }
+    else spy();
+  });
 })();
 
 /* ══════════════════════════════════════════════════
@@ -1304,13 +1727,14 @@
   let playing = false;
   window.toggleMusic = function () {
     if (playing) {
-      music.pause();
+      music.pause(); playing = false;
       btn.innerHTML = '<i class="fas fa-music"></i>';
     } else {
-      music.play().catch(() => {});
-      btn.innerHTML = '<i class="fas fa-pause"></i>';
+      music.play().then(() => {
+        playing = true;
+        btn.innerHTML = '<span class="eq"><i></i><i></i><i></i></span>';
+      }).catch(() => {});
     }
-    playing = !playing;
   };
 })();
 
@@ -1325,6 +1749,566 @@ function copyEmail() {
     setTimeout(() => { btn.innerHTML = prev; }, 2200);
   }).catch(() => {});
 }
+</script>
+<script>
+/* ══════════════════════════════════════════════════
+   CONFIG
+══════════════════════════════════════════════════ */
+const WHATSAPP_NUMBER = '9779842147350';   /* +977 984-2147350 */
+const WHATSAPP_DISPLAY = '+977 984-2147350';
+
+/* ══════════════════════════════════════════════════
+   DYNAMIC LAYER
+══════════════════════════════════════════════════ */
+(function () {
+  const $  = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kt = { timeZone: 'Asia/Kathmandu' };
+  const timeFmt = new Intl.DateTimeFormat('en-US', { ...kt, hour: 'numeric', minute: '2-digit', hour12: true });
+  const hourFmt = new Intl.DateTimeFormat('en-US', { ...kt, hour: 'numeric', hour12: false });
+  const isOnline = () => { const h = +hourFmt.format(new Date()) % 24; return h >= 9 && h < 21; };
+
+  /* scroll progress */
+  const bar = $('#scrollProgress');
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+  }, { passive: true });
+
+  /* reveal on scroll */
+  const targets = $$('.section-card, .footer-card');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .06 });
+    targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
+  }
+
+  /* rotating role typewriter */
+  const roleEl = $('#roleText');
+  const roles = ['CREATIVE DESIGNER', 'UI/UX DESIGNER', 'WEB DEVELOPER', 'CONTENT CREATOR', 'VIDEO EDITOR'];
+  if (!reduce) {
+    let i = 0, j = roles[0].length, del = true;
+    (function tick() {
+      del ? j-- : j++;
+      roleEl.textContent = roles[i].slice(0, j);
+      let d = del ? 40 : 80;
+      if (del && j === 0) { del = false; i = (i + 1) % roles.length; d = 300; }
+      else if (!del && j === roles[i].length) { del = true; d = 2000; }
+      setTimeout(tick, d);
+    })();
+  }
+
+  /* live Dharan clock (small, in section header) */
+  const clock = $('#clockText');
+  const updateClock = () => { clock.textContent = 'Dharan · ' + timeFmt.format(new Date()) + ' NPT'; };
+  updateClock(); setInterval(updateClock, 20000);
+
+  /* ══════════════════════════════════════════════════
+     TODAY — NEPALI PATRO-INSPIRED DATE PANEL
+     - live clock in 12-hour AM/PM format (Nepal time)
+     - official Nepali Patro day widget used as the BS data source
+     - Nepali BS date + Gregorian date; no English BS duplicate
+     - local fallback keeps the date panel populated
+  ══════════════════════════════════════════════════ */
+  const liveClockEl = $('#liveClock');
+  const skel        = $('#patroSkeleton');
+  const dualRow     = $('#dualDateRow');
+  const bsNp        = $('#bsDateNp');
+  const adEl        = $('#adDate');
+  const widget      = $('#np_widget_wiz1');
+
+  /* 12-hour clock with AM/PM in Nepal time */
+  const clock12 = new Intl.DateTimeFormat('en-US', {
+    ...kt, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+  });
+  const tickClock = () => { if (liveClockEl) liveClockEl.textContent = clock12.format(new Date()); };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* AD date in English */
+  const now = new Date();
+  const adStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu', month: 'short', day: 'numeric', year: 'numeric'
+  }).format(now);
+  const weekdayStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kathmandu', weekday: 'long'
+  }).format(now);
+
+  /* BS month names */
+  const BS_NP = ['बैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फाल्गुन','चैत'];
+  const BS_EN_PARSE = ['Baisakh','Jestha','Asar','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+
+  /* local BS fallback (approximate) */
+  function bsFallback() {
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const bsYear = (m > 3) ? y + 56 : y + 57;
+    const idx = (m + 8) % 12;
+    return { np: BS_NP[idx] + ' ' + d + ', ' + bsYear };
+  }
+
+  /* try to parse BS date from the hidden official widget */
+  function scrapeBs() {
+    if (!widget) return null;
+    const txt = (widget.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!txt) return null;
+
+    /* 2082-09-16 / 2082/09/16 */
+    const m1 = txt.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (m1) {
+      const y = +m1[1], mo = Math.max(1, Math.min(12, +m1[2])), d = +m1[3];
+      const idx = mo - 1;
+      return { np: BS_NP[idx] + ' ' + d + ', ' + y };
+    }
+    /* English month-name formats are intentionally not displayed as a second BS date. */
+    /* Accept month-name output from the official widget, but render only Nepali script. */
+    const m2 = txt.match(/([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})/);
+    if (m2) {
+      const idx = BS_EN_PARSE.findIndex(x => x.toLowerCase() === m2[1].toLowerCase());
+      if (idx >= 0) return { np: BS_NP[idx] + ' ' + m2[2] + ', ' + m2[3] };
+    }
+    const m3 = txt.match(/(\d{4})\s+([A-Za-z]+)\s+(\d{1,2})/);
+    if (m3) {
+      const idx = BS_EN_PARSE.findIndex(x => x.toLowerCase() === m3[2].toLowerCase());
+      if (idx >= 0) return { np: BS_NP[idx] + ' ' + m3[3] + ', ' + m3[1] };
+    }
+    /* Devanagari digits: २०८२ माघ १ */
+    const dev = txt.match(/[०-९]+/g);
+    if (dev && dev.length >= 3) {
+      const conv = dev.map(s => s.replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c)));
+      const y = +conv[0], mo = +conv[1], d = +conv[2];
+      if (y > 2000 && mo >= 1 && mo <= 12) {
+        const idx = mo - 1;
+        return { np: BS_NP[idx] + ' ' + d + ', ' + y };
+      }
+    }
+    return null;
+  }
+
+  function renderDual(bs) {
+    const fb = bsFallback();
+    bsNp.textContent = (bs && bs.np) || fb.np;
+    adEl.textContent = adStr;
+    const weekdayEl = $('#bsWeekday');
+    if (weekdayEl) weekdayEl.textContent = 'आज · ' + weekdayStr;
+    if (skel) skel.hidden = true;
+    if (dualRow) dualRow.hidden = false;
+  }
+
+  /* render immediately with fallback so the strip is never empty */
+  renderDual(null);
+
+  /* wait for the official widget, then update with the real BS date */
+  let patroDone = false;
+  const patroObserver = new MutationObserver(() => {
+    const bs = scrapeBs();
+    if (bs) {
+      patroDone = true;
+      renderDual(bs);
+      patroObserver.disconnect();
+    }
+  });
+  if (widget) patroObserver.observe(widget, { childList: true, subtree: true, characterData: true });
+
+  /* if the widget never parses in 6s, keep the local fallback */
+  setTimeout(() => { if (!patroDone) patroObserver.disconnect(); }, 6000);
+
+  /* cursor spotlight on cards */
+  const SPOT = '.project-item,.product-item,.exp-item,.edu-item,.cert-item,.stat,.today-card';
+  document.addEventListener('mousemove', e => {
+    const t = e.target.closest && e.target.closest(SPOT);
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', e.clientX - r.left + 'px');
+    t.style.setProperty('--my', e.clientY - r.top + 'px');
+  }, { passive: true });
+
+  /* skills filter */
+  const groups = {
+    design: ['UI/UX Strategy','User Research','Prototyping','Design Systems','Interaction Design','Creative Problem Solving','Information Architecture','Visual Design','Wireframing'],
+    dev:    ['Frontend Development','Responsive Design','Accessibility (a11y)','Performance Optimization','API Integration'],
+    media:  ['Brand Marketing','Video Editing','Motion Graphics'],
+    ai:     ['AI / ML Basics','Cloud (AWS / Firebase)','Prompt Engineering']
+  };
+  const catOf = {};
+  Object.entries(groups).forEach(([k, arr]) => arr.forEach(n => catOf[n] = k));
+  const chips = $$('.competency-chip');
+  chips.forEach(c => c.dataset.cat = catOf[c.textContent.trim()] || 'design');
+  const fb = document.createElement('div');
+  fb.className = 'filter-bar';
+  fb.innerHTML = [['design','Design'],['dev','Development'],['media','Media'],['ai','AI & Cloud']]
+    .map((p, i) => '<button class="filter-pill' + (i ? '' : ' active') + '" data-f="' + p[0] + '">' + p[1] + '</button>').join('');
+  $('.competency-list').before(fb);
+  fb.addEventListener('click', e => {
+    const b = e.target.closest('.filter-pill'); if (!b) return;
+    fb.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+    chips.forEach(c => c.classList.toggle('off', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
+  });
+  fb.querySelector('.filter-pill').click();
+
+  /* ═══════════ WHATSAPP ASSISTANT ═══════════ */
+  const panel = $('#waPanel'), body = $('#waBody'), input = $('#waInput'),
+        launcher = $('#waLauncher'), teaser = $('#waTeaser'), statusEl = $('#waStatus');
+  const SITE = 'nishchalshrestha.com.np';
+  const S = { step: 'menu', name: '', topic: '', details: '', pending: '' };
+  let busy = false, started = false;
+  try { S.name = localStorage.getItem('ns_name') || ''; } catch (e) {}
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const toEnd = () => { body.scrollTop = body.scrollHeight; };
+  const add = (html, cls) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; body.appendChild(d); toEnd(); return d; };
+  const clearChips = () => $$('.wa-chips').forEach(c => c.remove());
+  const say = async html => {
+    const t = add('<span class="typing"><i></i><i></i><i></i></span>', 'bot typing-wrap');
+    await sleep(Math.min(450 + html.length * 6, 1300));
+    t.remove(); return add(html, 'bot');
+  };
+  const chipsFor = list => {
+    const wrap = document.createElement('div'); wrap.className = 'wa-chips';
+    list.forEach(([label, fn]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wa-chip'; b.textContent = label;
+      b.onclick = () => { if (busy) return; clearChips(); add(esc(label), 'me'); run(fn); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap); toEnd();
+  };
+  const run = async fn => { busy = true; try { await fn(); } finally { busy = false; } };
+
+  const waLink = (text) =>
+    'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text || '');
+  const defaultWaText = () =>
+    'Hi Nishchal! I\'m ' + (S.name || 'a visitor') + '. I\'d like to talk about a project. (via ' + SITE + ')';
+
+  /* ── "Talk to a real person" — opens WhatsApp with prefilled text ── */
+  const talkToHuman = async () => {
+    await say('Sure — you can reach Nishchal directly on WhatsApp or call him.');
+    const m = add(
+      '<b>' + WHATSAPP_DISPLAY + '</b>' +
+      '<br><a class="wa-send" href="' + waLink(defaultWaText()) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>' +
+      '<br><a class="wa-send" style="background:var(--bg-500);color:#fff!important;" href="tel:+9779842147350"><i class="fas fa-phone"></i> Call ' + WHATSAPP_DISPLAY + '</a>',
+      'bot'
+    );
+    toEnd();
+    back();
+  };
+
+  const back = () => chipsFor([
+    ['💼 Start a project', startProject],
+    ['📞 Talk to a real person', talkToHuman],
+    ['⬅ Main menu', () => menu()]
+  ]);
+
+  const menu = async first => {
+    S.step = 'menu';
+    await say(first ? 'Hi 👋 I\'m Nishchal\'s assistant. Ask me anything, or I can connect you straight to him on WhatsApp.' : 'What else can I help you with?');
+    chipsFor([
+      ['💼 Start a project', startProject],
+      ['🎨 Services', services],
+      ['👤 About Nishchal', about],
+      ['🎬 Work & YouTube', work],
+      ['🟢 Availability', avail],
+      ['📞 Talk to a real person', talkToHuman]
+    ]);
+  };
+  const services = async () => { await say('Here\'s what Nishchal can help with:<br>• UI/UX &amp; product design<br>• Web &amp; frontend development<br>• Branding &amp; graphic design<br>• Video editing &amp; motion graphics<br>• AI/ML basics'); back(); };
+  const about = async () => { await say('Nishchal is a UI/UX designer &amp; web developer from Dharan, Nepal, currently at <a href="https://codeit.com.np/" target="_blank" rel="noopener">Code IT</a>. He has been creating on YouTube since 2017.'); back(); };
+  const work = async () => { await say('See his work here:<br>• <a href="https://www.behance.net/nishchashresth" target="_blank" rel="noopener">Behance</a> — design<br>• <a href="https://github.com/sthanishchal" target="_blank" rel="noopener">GitHub</a> — code<br>• <a href="https://www.youtube.com/@sthanishchalTV" target="_blank" rel="noopener">YouTube</a> — videos'); back(); };
+  const avail = async () => {
+    await say('Nishchal is <b>available for work</b> 🟢<br>It\'s ' + timeFmt.format(new Date()) + ' in Dharan (NPT) — ' + (isOnline() ? 'he\'s likely online right now.' : 'he\'s probably away, but will reply when he\'s back.'));
+    back();
+  };
+  const startProject = async () => {
+    if (S.name) return askTopic(true);
+    S.step = 'name'; await say('Great! First, what\'s your name?'); input.focus();
+  };
+  const askTopic = async returning => {
+    S.step = 'topic';
+    await say((returning ? 'Welcome back, ' : 'Nice to meet you, ') + esc(S.name) + '! What do you need help with?');
+    chipsFor(['UI/UX design', 'Website / development', 'Branding & graphics', 'Video editing', 'Something else'].map(t => [t, () => setTopic(t)]));
+  };
+  const setTopic = async t => {
+    S.topic = t;
+    if (S.details) return finish();
+    S.step = 'details';
+    await say('Got it. Tell me a bit more — goals, timeline or budget. Or skip if you\'d rather explain on WhatsApp.');
+    chipsFor([['Skip', finish], ['📞 Talk to a real person', talkToHuman]]);
+  };
+  const finish = async () => {
+    S.step = 'done';
+    const text = 'Hi Nishchal! I\'m ' + S.name + '. I\'m interested in ' + S.topic + '.' + (S.details ? ' ' + S.details : '') + ' (via ' + SITE + ')';
+    const m = await say('All set, ' + esc(S.name) + '! Tap below to send this to Nishchal on WhatsApp.');
+    m.insertAdjacentHTML('beforeend',
+      '<br><a class="wa-send" href="' + waLink(text) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Send on WhatsApp</a>' +
+      '<br><a class="wa-send" style="background:var(--bg-500);color:#fff!important;" href="tel:+9779842147350"><i class="fas fa-phone"></i> Or call ' + WHATSAPP_DISPLAY + '</a>');
+    S.details = ''; toEnd();
+    chipsFor([['✏️ Start over', () => { S.topic = ''; return askTopic(true); }], ['⬅ Main menu', () => menu()]]);
+  };
+
+  const intents = [
+    [/^(hi|hello|hey|namaste|yo)\b/i, () => menu(true)],
+    [/thank/i, async () => { await say('Anytime! 🙌'); back(); }],
+    [/price|cost|rate|quote|budget|charge/i, async () => { await say('Pricing depends on the scope, so Nishchal quotes per project. Share a few details and he\'ll get back to you.'); back(); }],
+    [/avail|free|online|where|location|dharan|nepal|time/i, avail],
+    [/service|offer|design|develop|website|edit|logo|brand/i, services],
+    [/who|about|background|nishchal/i, about],
+    [/youtube|video|channel|portfolio|work|behance|github|project/i, work],
+    [/real|human|person|call|phone|number|talk|direct/i, talkToHuman],
+    [/hire|whatsapp|contact|message|help/i, startProject]
+  ];
+  const handleText = text => {
+    if (busy || !text) return;
+    clearChips(); add(esc(text), 'me');
+    run(async () => {
+      if (S.step === 'name') {
+        S.name = text.slice(0, 40);
+        try { localStorage.setItem('ns_name', S.name); } catch (e) {}
+        return askTopic();
+      }
+      if (S.step === 'topic') return setTopic(text);
+      if (S.step === 'details') { S.details = text.slice(0, 500); return finish(); }
+      const hit = intents.find(([re]) => re.test(text));
+      if (hit) return hit[1]();
+      S.pending = text;
+      await say('I\'m not sure I can answer that one — but Nishchal can! Want me to pass it on via WhatsApp, or would you rather talk to him directly?');
+      chipsFor([
+        ['Yes, send it', () => { S.details = S.pending; return startProject(); }],
+        ['📞 Talk to a real person', talkToHuman],
+        ['⬅ Main menu', () => menu()]
+      ]);
+    });
+  };
+  $('#waForm').addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); input.value = ''; handleText(v); });
+
+  const refreshStatus = () => { statusEl.textContent = isOnline() ? 'Online · replies in minutes' : 'Away · replies when back'; };
+  refreshStatus();
+
+  window.openChat = function () {
+    panel.classList.add('open'); launcher.classList.add('is-open'); launcher.classList.remove('ping');
+    launcher.setAttribute('aria-expanded', 'true'); teaser.classList.remove('show');
+    try { sessionStorage.setItem('waSeen', '1'); } catch (e) {}
+    if (!started) { started = true; run(() => menu(true)); }
+    setTimeout(() => input.focus({ preventScroll: true }), 300);
+  };
+  const closeChat = () => { panel.classList.remove('open'); launcher.classList.remove('is-open'); launcher.setAttribute('aria-expanded', 'false'); };
+  launcher.onclick = () => panel.classList.contains('open') ? closeChat() : openChat();
+  $('#waClose').onclick = closeChat;
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeChat(); });
+  teaser.onclick = openChat;
+  $('#waTeaserX').onclick = e => { e.stopPropagation(); teaser.classList.remove('show'); try { sessionStorage.setItem('waSeen', '1'); } catch (er) {} };
+
+  /* gentle nudge after a few seconds, once per session */
+  let seen = false; try { seen = !!sessionStorage.getItem('waSeen'); } catch (e) {}
+  if (!seen) {
+    setTimeout(() => { if (!panel.classList.contains('open')) { launcher.classList.add('ping'); teaser.classList.add('show'); } }, 6000);
+    setTimeout(() => teaser.classList.remove('show'), 18000);
+  }
+})();
+</script>
+
+<script>
+(function () {
+  const a = document.getElementById('bgMusic'), pop = document.getElementById('musicPop'),
+        pb = document.getElementById('mpPlay'), seek = document.getElementById('mpSeek'),
+        vol = document.getElementById('mpVol'), tc = document.getElementById('mpTime');
+  const f = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+  window.togglePlayer = e => { e && e.stopPropagation(); pop.classList.toggle('open'); };
+  document.addEventListener('click', e => { if (!pop.contains(e.target)) pop.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('open'); });
+  pb.onclick = () => toggleMusic();
+  a.addEventListener('play',  () => pb.innerHTML = '<i class="fas fa-pause"></i>');
+  a.addEventListener('pause', () => pb.innerHTML = '<i class="fas fa-play"></i>');
+  const tick = () => { if (a.duration) seek.value = a.currentTime / a.duration * 1000; tc.textContent = f(a.currentTime) + ' / ' + f(a.duration); };
+  a.addEventListener('timeupdate', tick); a.addEventListener('loadedmetadata', tick);
+  seek.oninput = () => { if (a.duration) a.currentTime = seek.value / 1000 * a.duration; };
+  vol.oninput = () => { a.volume = vol.value; };
+})();
+</script>
+
+<script>
+(function () {
+  /* stagger index for list entrance */
+  document.querySelectorAll('.project-list,.exp-list,.edu-list,.cert-list,.product-list')
+    .forEach(l => [...l.children].forEach((c, i) => c.style.setProperty('--i', i)));
+})();
+</script>
+
+<script>
+/* ══════════ TOOLS MARQUEE ══════════ */
+(function () {
+  const RAW = `Video|Premiere Pro|adobepremierepro|9999FF
+Video|After Effects|adobeaftereffects|9999FF
+Video|DaVinci Resolve|davinciresolve|FFFFFF
+Video|Final Cut Pro|finalcutpro|FFFFFF
+Video|CapCut|capcut|FFFFFF
+Video|Blender|blender|E87D0D
+Video|Cinema 4D|cinema4d|5A7DFF
+Video|OBS Studio|obsstudio|FFFFFF
+Video|Audition|adobeaudition|00E4BB
+Video|Audacity|audacity|2F6BFF
+Video|Unity|unity|FFFFFF
+Video|Unreal Engine|unrealengine|FFFFFF
+Video|Vimeo|vimeo|1AB7EA
+Video|YouTube Studio|youtube|FF0000
+Design|Photoshop|adobephotoshop|31A8FF
+Design|Illustrator|adobeillustrator|FF9A00
+Design|Lightroom|adobelightroom|31A8FF
+Design|InDesign|adobeindesign|FF3366
+Design|Adobe XD|adobexd|FF61F6
+Design|Figma|figma|F24E1E
+Design|Canva|canva|00C4CC
+Design|Affinity Designer|affinitydesigner|1B72BE
+Design|Affinity Photo|affinityphoto|7E4DD2
+Design|Sketch|sketch|F7B500
+Design|Framer|framer|0099FF
+Design|GIMP|gimp|FFFFFF
+Design|Inkscape|inkscape|FFFFFF
+Design|Krita|krita|3BABFF
+Design|Penpot|penpot|31EFB8
+Design|Miro|miro|FFD02F
+Design|Behance|behance|1769FF
+Design|Dribbble|dribbble|EA4C89
+Design|Google Fonts|googlefonts|FFFFFF
+Design|LottieFiles|lottiefiles|00DDB3
+Design|Webflow|webflow|146EF5
+Design|Storybook|storybook|FF4785
+AI|ChatGPT|openai|74AA9C
+AI|Claude|claude|D97757
+AI|Gemini|googlegemini|8E75B2
+AI|Midjourney|midjourney|FFFFFF
+AI|Perplexity|perplexity|22B8CD
+AI|DeepSeek|deepseek|4D6BFE
+AI|Hugging Face|huggingface|FFD21E
+AI|GitHub Copilot|githubcopilot|FFFFFF
+AI|Cursor|cursor|FFFFFF
+AI|ElevenLabs|elevenlabs|FFFFFF
+AI|Ollama|ollama|FFFFFF
+AI|LangChain|langchain|7FD6C0
+AI|TensorFlow|tensorflow|FF6F00
+AI|PyTorch|pytorch|EE4C2C
+AI|Keras|keras|D00000
+AI|scikit-learn|scikitlearn|F7931E
+AI|OpenCV|opencv|5C3EE8
+AI|Jupyter|jupyter|F37626
+AI|Kaggle|kaggle|20BEFF
+AI|Google Colab|googlecolab|F9AB00
+AI|Pandas|pandas|FFFFFF
+AI|NumPy|numpy|4DABCF
+Code|HTML5|html5|E34F26
+Code|CSS3|css3|1572B6
+Code|JavaScript|javascript|F7DF1E
+Code|TypeScript|typescript|3178C6
+Code|React|react|61DAFB
+Code|Next.js|nextdotjs|FFFFFF
+Code|Vue.js|vuedotjs|4FC08D
+Code|Tailwind CSS|tailwindcss|06B6D4
+Code|Bootstrap|bootstrap|7952B3
+Code|Sass|sass|CC6699
+Code|Node.js|nodedotjs|5FA04E
+Code|Express|express|FFFFFF
+Code|Python|python|3776AB
+Code|PHP|php|777BB4
+Code|Laravel|laravel|FF2D20
+Code|C++|cplusplus|00599C
+Code|Flutter|flutter|02569B
+Code|MySQL|mysql|4479A1
+Code|PostgreSQL|postgresql|4169E1
+Code|MongoDB|mongodb|47A248
+Code|Firebase|firebase|FFCA28
+Code|Supabase|supabase|3FCF8E
+Code|AWS|amazonwebservices|FF9900
+Code|Docker|docker|2496ED
+Code|Git|git|F05032
+Code|GitHub|github|FFFFFF
+Code|GitLab|gitlab|FC6D26
+Code|VS Code|visualstudiocode|007ACC
+Code|Android Studio|androidstudio|3DDC84
+Code|Postman|postman|FF6C37
+Code|Vercel|vercel|FFFFFF
+Code|Netlify|netlify|00C7B7
+Code|Cloudflare|cloudflare|F38020
+Code|WordPress|wordpress|21759B
+Code|npm|npm|CB3837
+Code|Vite|vite|646CFF
+Code|Linux|linux|FCC624
+Code|Ubuntu|ubuntu|E95420
+Work|Notion|notion|FFFFFF
+Work|Slack|slack|E01E5A
+Work|Trello|trello|0052CC
+Work|Jira|jira|0052CC
+Work|Asana|asana|F06A6A
+Work|Linear|linear|5E6AD2
+Work|Airtable|airtable|18BFFF
+Work|Obsidian|obsidian|7C3AED
+Work|Google Analytics|googleanalytics|E37400
+Work|Meta Business|meta|0467DF
+Work|Mailchimp|mailchimp|FFE01B
+Work|Zapier|zapier|FF4F00
+Work|Shopify|shopify|7AB55C
+Work|Stripe|stripe|635BFF
+Work|Semrush|semrush|FF642D
+Work|Discord|discord|5865F2
+Work|WhatsApp|whatsapp|25D366
+Work|Telegram|telegram|26A5E4
+Work|Zoom|zoom|0B5CFF
+Work|Google Drive|googledrive|4285F4
+Work|Gmail|gmail|EA4335`;
+  const CATS = { Video: 'Video & Audio', Design: 'Photo & Design', AI: 'AI & Data', Code: 'Code & Dev', Work: 'Marketing & Workflow' };
+  const tools = RAW.trim().split('\n').map(l => { const [c, n, s, h] = l.split('|'); return { c, n, s, h }; });
+  const rowsEl = document.getElementById('toolRows'), bar = document.getElementById('toolFilters');
+  document.getElementById('toolsCount').textContent = tools.length + '+ tools';
+
+  const tile = t => '<div class="tool" tabindex="0" role="img" aria-label="' + t.n + '" data-n="' + t.n + '" data-c="' + CATS[t.c] + '" style="--c:#' + t.h + '">' +
+    '<img loading="lazy" alt="' + t.n + '" src="https://cdn.simpleicons.org/' + t.s + '/' + t.h + '"></div>';
+
+  function render(key) {
+    const list = key === 'all' ? tools : tools.filter(t => t.c === key);
+    const n = list.length, rows = n <= 16 ? 1 : n <= 40 ? 2 : Math.ceil(n / 22), size = Math.ceil(n / rows);
+    let html = '';
+    for (let r = 0; r < rows; r++) {
+      let base = list.slice(r * size, (r + 1) * size);
+      while (base.length && base.length < 10) base = base.concat(base);
+      const one = base.map(tile).join('');
+      html += '<div class="marquee' + (r % 2 ? ' rev' : '') + '"><div class="track" style="--dur:' + Math.round(base.length * 2.8) + 's">' + one + one + one + one + '</div></div>';
+    }
+    rowsEl.innerHTML = html;
+  }
+
+  const keys = Object.entries(CATS);
+  bar.innerHTML = keys.map((k, i) => '<button class="filter-pill' + (i ? '' : ' active') + '" data-k="' + k[0] + '">' + k[1] + '</button>').join('');
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.filter-pill'); if (!b) return;
+    bar.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+    render(b.dataset.k);
+  });
+  render('Video');
+
+  rowsEl.addEventListener('error', e => {
+    if (e.target.tagName !== 'IMG') return;
+    const m = document.createElement('span'); m.className = 'mono';
+    m.textContent = e.target.alt.replace(/[^A-Za-z0-9+ ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    e.target.replaceWith(m);
+  }, true);
+
+  const tip = document.createElement('div'); tip.className = 'tool-tip'; document.body.appendChild(tip);
+  let hideT;
+  function show(el) {
+    clearTimeout(hideT);
+    tip.innerHTML = el.dataset.n + '<small>' + el.dataset.c + '</small>';
+    const r = el.getBoundingClientRect();
+    tip.style.left = Math.min(Math.max(r.left + r.width / 2, 80), innerWidth - 80) + 'px';
+    tip.style.top = (r.top - 12) + 'px';
+    tip.classList.add('show');
+  }
+  const hide = () => tip.classList.remove('show');
+  rowsEl.addEventListener('pointerover', e => { const t = e.target.closest('.tool'); if (t) show(t); });
+  rowsEl.addEventListener('pointerout', e => { if (e.target.closest('.tool')) hide(); });
+  rowsEl.addEventListener('focusin', e => { const t = e.target.closest('.tool'); if (t) show(t); });
+  rowsEl.addEventListener('focusout', hide);
+  rowsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { const t = e.target.closest('.tool'); if (t) { show(t); hideT = setTimeout(hide, 1600); } } });
+  addEventListener('scroll', hide, { passive: true });
+})();
 </script>
 </body>
 </html>
