@@ -3238,5 +3238,93 @@ Work|Gmail|gmail|EA4335`;
 (function(){const c=document.querySelector('.main-card'),w=document.querySelector('.nav-wrapper');
 if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--card-w',c.offsetWidth+'px')).observe(c);})();
 </script>
+<style id="extras">
+.sv-bar{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sv-bar button,.sv-bar select,.cx-bar button{min-height:40px;border:1px solid var(--outline-200);border-radius:10px;background:var(--bg-400);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.sv-bar .sv-play{background:var(--green);color:#062819;border:0}
+.sv-bar button:disabled{opacity:.4;cursor:not-allowed}
+.sv-opts{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-grey200);flex-wrap:wrap}
+.sv-opts input[type=range]{flex:1;min-width:90px;accent-color:var(--green)}
+.sv-note{grid-column:1/-1;font-size:11px;color:var(--text-grey200)}
+.shayari-result.speaking{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg),0 0 28px rgba(40,199,128,.25)}
+.shayari-view>*{flex-shrink:0}
+.cx-bar{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;flex:none;border-top:1px solid var(--outline-300);scrollbar-width:none}
+.cx-bar button{flex:none;min-height:32px;font-weight:500}
+</style>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), synth=window.speechSynthesis;
+  const result=$('shayariResult'), copy=$('shayariCopy'), lang=$('shayariLanguage'), gen=$('shayariGenerate');
+
+  /* ── Shayari voice ── */
+  const box=document.createElement('div'); box.className='sv-bar';
+  box.innerHTML='<button type="button" class="sv-play" disabled>▶ Listen</button><button type="button" class="sv-share" disabled>Share</button>'+
+    '<div class="sv-opts"><label><input type="checkbox" class="sv-auto" checked> Auto-read</label><span>Speed</span><input type="range" class="sv-rate" min="0.6" max="1.3" step="0.1" value="0.85" aria-label="Reading speed"></div>'+
+    '<select class="sv-voice sv-note" aria-label="Shayari voice"></select><div class="sv-note sv-msg" aria-live="polite"></div>';
+  result.after(box);
+  const q=s=>box.querySelector(s), play=q('.sv-play'), share=q('.sv-share'), voice=q('.sv-voice'), msg=q('.sv-msg');
+  let text='', textLang='ne', current=null;
+  const voicesFor=l=>{const all=synth?synth.getVoices():[], find=c=>all.filter(v=>v.lang.toLowerCase().startsWith(c)); const own=find(l); return own.length?own:(l==='ne'?find('hi'):[]);};
+  const fill=()=>{const list=voicesFor(textLang); voice.innerHTML=''; voice.add(new Option('Default voice','')); list.forEach(v=>voice.add(new Option(v.name,v.name)));};
+  const stop=()=>{current=null; if(synth)synth.cancel(); play.textContent='▶ Listen'; result.classList.remove('speaking');};
+  function speak(){
+    if(!synth||!text)return;
+    stop();
+    const u=new SpeechSynthesisUtterance(text.replace(/[“”—]/g,', '));
+    const list=voicesFor(textLang), v=list.find(x=>x.name===voice.value)||list[0];
+    u.lang=v?v.lang:{ne:'ne-NP',hi:'hi-IN',en:'en-US'}[textLang]; if(v)u.voice=v;
+    u.rate=+q('.sv-rate').value;
+    msg.textContent=!v&&textLang!=='en'?'Your device may not have a voice for this language. Add one in its text-to-speech settings.':'';
+    current=u; play.textContent='■ Stop'; result.classList.add('speaking');
+    u.onend=u.onerror=()=>{if(current===u){current=null;play.textContent='▶ Listen';result.classList.remove('speaking');}};
+    synth.speak(u);
+  }
+  play.onclick=()=>current?stop():speak();
+  new MutationObserver(()=>{
+    text=result.textContent.trim(); textLang=lang.value;
+    play.disabled=!synth; share.disabled=false; fill();
+    if(q('.sv-auto').checked)speak();
+  }).observe(result,{childList:true});
+  if(synth)synth.addEventListener('voiceschanged',fill);
+  else msg.textContent='Voice reading is not supported in this browser.';
+  share.onclick=async()=>{
+    try{ if(navigator.share)await navigator.share({text}); else{await navigator.clipboard.writeText(text);msg.textContent='Copied, ready to paste.';} }catch(e){}
+  };
+  gen.addEventListener('click',()=>{gen.textContent='✨ Create another';});
+  ['chatTab','promptTab','waClose','waLauncher'].forEach(id=>$(id).addEventListener('click',stop));
+  addEventListener('keydown',e=>{if(e.key==='Escape')stop();});
+
+  /* ── Chat tools ── */
+  const body=$('waBody'), form=$('waForm'), input=$('waInput');
+  const add=(t,cls)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;d.style.whiteSpace='pre-line';body.appendChild(d);body.scrollTop=body.scrollHeight;return d;};
+  const np=o=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'Asia/Kathmandu'},o)).format(new Date());
+  const tools={
+    time:()=>add('Nepal time: '+np({hour:'numeric',minute:'2-digit'})+'\n'+np({weekday:'long',month:'long',day:'numeric',year:'numeric'})+'\n'+($('bsDateNp').textContent),'bot'),
+    email:()=>{const e='nshresthaofficial@gmail.com';const d=add('Email Nishchal: ','bot');const a=document.createElement('a');a.href='mailto:'+e;a.textContent=e;d.appendChild(a);},
+    socials:()=>{const d=add('Follow Nishchal:','bot');document.querySelectorAll('#follow a.fm-card').forEach(c=>{const a=document.createElement('a');a.href=c.href;a.target='_blank';a.rel='noopener';a.textContent=c.querySelector('strong').textContent;d.append('\n',a);});},
+    skills:()=>add('Skills:\n'+[...document.querySelectorAll('.sk-panel')].map(p=>'• '+p.querySelector('.sk-title').textContent+': '+[...p.querySelectorAll('.sk-node-t')].slice(0,3).map(n=>n.textContent).join(', ')).join('\n'),'bot'),
+    help:()=>add('Try typing:\n• time\n• email\n• socials\n• skills\n• a sum, like 1500*3+200\n• shayari','bot'),
+    shayari:()=>$('shayariTab').click(),
+    save:()=>{const t=[...body.querySelectorAll('.msg')].map(m=>(m.classList.contains('me')?'You: ':'Assistant: ')+m.innerText).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='chat.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},
+    clear:()=>{body.querySelectorAll('.msg').forEach(m=>m.remove());add('Chat cleared. Type help to see what I can do.','bot');}
+  };
+  const bar=document.createElement('div');bar.className='cx-bar';
+  [['time','🕒 Date & time'],['skills','⚡ Skills'],['socials','🔗 Socials'],['email','✉️ Email'],['shayari','🪶 Shayari'],['save','💾 Save chat'],['clear','🗑 Clear'],['help','❔ Help']].forEach(([k,label])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>tools[k]();bar.appendChild(b);
+  });
+  body.after(bar);
+  /* typed commands: whole message only, so names and project details pass through */
+  $('chatView').addEventListener('submit',e=>{
+    const v=input.value.trim(), k=v.toLowerCase();
+    const sum=/^[\d\s.()+\-*\/]{3,40}$/.test(v)&&/\d\s*[+\-*\/]\s*[\d(]/.test(v)&&!/^\+?[\d\s-]{7,}$/.test(v)&&!/\*\*|\/\//.test(v);
+    const cmd=['time','email','socials','skills','help','shayari'].includes(k);
+    if(!cmd&&!sum)return;
+    let answer;
+    if(sum){try{answer=Function('"use strict";return ('+v+')')();}catch(err){return;} if(!Number.isFinite(answer))return;}
+    e.preventDefault();e.stopPropagation();input.value='';add(v,'me');
+    if(sum)add(v+' = '+(+answer.toFixed(6)),'bot'); else tools[k]();
+  },true);
+})();
+</script>
 </body>
 </html>
