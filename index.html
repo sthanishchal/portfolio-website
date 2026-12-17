@@ -13,6 +13,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nishchal Shrestha – UI/UX Designer & Web Developer">
   <meta property="og:description" content="Designing brands & digital experiences from Dharan, Nepal.">
+  <meta property="og:url" content="https://www.nishchalshrestha.com.np/">
+  <meta property="og:image" content="https://www.nishchalshrestha.com.np/profile.png">
+  <meta name="twitter:image" content="https://www.nishchalshrestha.com.np/profile.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nishchal Shrestha – UI/UX Designer & Web Developer">
 
@@ -2147,18 +2150,14 @@
 (function () {
   const music = document.getElementById('bgMusic');
   const btn   = document.getElementById('musicToggle');
-  let playing = false;
+  const ico = btn.querySelector('.nav-ico');
+  const idle = ico.innerHTML;
   window.toggleMusic = function () {
-    if (playing) {
-      music.pause(); playing = false;
-      btn.querySelector('.nav-ico').innerHTML = '<i class="fas fa-music" aria-hidden="true"></i>';
-    } else {
-      music.play().then(() => {
-        playing = true;
-        btn.querySelector('.nav-ico').innerHTML = '<span class="eq"><i></i><i></i><i></i></span>';
-      }).catch(() => {});
-    }
+    if (music.paused) music.play().catch(() => {});
+    else music.pause();
   };
+  music.addEventListener('play',  () => { ico.innerHTML = '<span class="eq"><i></i><i></i><i></i></span>'; });
+  music.addEventListener('pause', () => { ico.innerHTML = idle; });
 })();
 
 /* ══════════════════════════════════════════════════
@@ -2290,19 +2289,19 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
     if (m1) {
       const y = +m1[1], mo = Math.max(1, Math.min(12, +m1[2])), d = +m1[3];
       const idx = mo - 1;
-      return { np: BS_NP[idx] + ' ' + d + ', ' + y };
+      if (y >= 2070) return { np: BS_NP[idx] + ' ' + npNum(d) + ', ' + npNum(y), y, m: mo, d };
     }
     /* English month-name formats are intentionally not displayed as a second BS date. */
     /* Accept month-name output from the official widget, but render only Nepali script. */
     const m2 = txt.match(/([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})/);
     if (m2) {
       const idx = BS_EN_PARSE.findIndex(x => x.toLowerCase() === m2[1].toLowerCase());
-      if (idx >= 0) return { np: BS_NP[idx] + ' ' + m2[2] + ', ' + m2[3] };
+      if (idx >= 0 && +m2[3] >= 2070) return { np: BS_NP[idx] + ' ' + npNum(m2[2]) + ', ' + npNum(m2[3]), y: +m2[3], m: idx + 1, d: +m2[2] };
     }
     const m3 = txt.match(/(\d{4})\s+([A-Za-z]+)\s+(\d{1,2})/);
     if (m3) {
       const idx = BS_EN_PARSE.findIndex(x => x.toLowerCase() === m3[2].toLowerCase());
-      if (idx >= 0) return { np: BS_NP[idx] + ' ' + m3[3] + ', ' + m3[1] };
+      if (idx >= 0 && +m3[1] >= 2070) return { np: BS_NP[idx] + ' ' + npNum(m3[3]) + ', ' + npNum(m3[1]), y: +m3[1], m: idx + 1, d: +m3[3] };
     }
     /* Devanagari digits: २०८२ माघ १ */
     const dev = txt.match(/[०-९]+/g);
@@ -2311,7 +2310,7 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
       const y = +conv[0], mo = +conv[1], d = +conv[2];
       if (y > 2000 && mo >= 1 && mo <= 12) {
         const idx = mo - 1;
-        return { np: BS_NP[idx] + ' ' + d + ', ' + y };
+        return { np: BS_NP[idx] + ' ' + npNum(d) + ', ' + npNum(y), y, m: mo, d };
       }
     }
     return null;
@@ -2611,7 +2610,8 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   const intents = [
     [/^(hi|hello|hey|namaste|yo)\b/i, () => menu(true)],
     [/thank/i, async () => { await say('Anytime! 🙌'); back(); }],
-    [/price|cost|rate|quote|budget|charge/i, async () => { await say('Pricing depends on the scope, so Nishchal quotes per project. Share a few details and he\'ll get back to you.'); back(); }],
+    [/\bhire\b|(start|new|have)\b.*\bproject/i, startProject],
+    [/price|cost|\brates?\b|quote|budget|charge/i, async () => { await say('Pricing depends on the scope, so Nishchal quotes per project. Share a few details and he\'ll get back to you.'); back(); }],
     [/avail|free|online|where|location|dharan|nepal|time/i, avail],
     [/service|offer|design|develop|website|edit|logo|brand/i, services],
     [/who|about|background|nishchal/i, about],
@@ -2997,7 +2997,7 @@ AI|Google Colab|googlecolab|F9AB00
 AI|Pandas|pandas|FFFFFF
 AI|NumPy|numpy|4DABCF
 Code|HTML5|html5|E34F26
-Code|CSS3|css3|1572B6
+Code|CSS3|css|1572B6
 Code|JavaScript|javascript|F7DF1E
 Code|TypeScript|typescript|3178C6
 Code|React|react|61DAFB
@@ -3116,6 +3116,8 @@ Work|Gmail|gmail|EA4335`;
 </script>
 <style id="upgrade">
 /* Follow Me */
+.fm-status{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--green-bg);color:var(--green);font:600 10px/1 ui-monospace,monospace;letter-spacing:1.1px}
+.fm-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
 .fm .fm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .fm .fm-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding:18px 8px 14px;text-align:center;font:inherit;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(145deg,#303030,#292929);border:1px solid var(--outline-200);border-radius:var(--radius-lg);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s,border-color .2s}
 .fm .fm-card::before,.fm .fm-card::after,.fm .fm-go{content:none;display:none}
