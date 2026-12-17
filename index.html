@@ -16,8 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nishchal Shrestha – UI/UX Designer & Web Developer">
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Display:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
   <style>
     /* ─── DESIGN TOKENS ─────────────────────────────────── */
@@ -205,7 +208,7 @@
       gap: 8px;
       color: var(--text-grey200);
       font-size: 20px;
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 400;
       letter-spacing: -.2px;
     }
@@ -258,14 +261,14 @@
     }
     .hero-text { display: flex; flex-direction: column; gap: 8px; }
     .hero-name {
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 36px;
       font-weight: 600;
       line-height: 1.2;
       color: var(--text-white);
     }
     .hero-desc {
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 18px;
       font-weight: 400;
       line-height: 170%;
@@ -307,7 +310,7 @@
       color: white;
       position: absolute;
       top: 9px; left: 9px;
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     /* ─── SECTION CARD ──────────────────────────────────── */
@@ -334,7 +337,7 @@
       gap: 8px;
       color: var(--text-grey200);
       font-size: 20px;
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
     .view-all-btn {
       height: 36px;
@@ -393,7 +396,7 @@
 
     .project-info { flex: 1; display: flex; flex-direction: column; gap: 5px; }
     .project-name {
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 18px;
       font-weight: 500;
       letter-spacing: -.2px;
@@ -452,7 +455,7 @@
 
     .product-info { flex: 1; }
     .product-name {
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       font-weight: 500;
       letter-spacing: -.1px;
@@ -532,23 +535,6 @@
       align-self: flex-start;
     }
 
-    /* ─── SKILLS ────────────────────────────────────────── */
-    .competency-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .competency-chip {
-      background: rgba(40,199,128,.08);
-      border: 1px solid rgba(40,199,128,.22);
-      border-radius: var(--radius-full);
-      padding: 6px 13px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--green-text);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background .2s, transform .15s;
-    }
-    .competency-chip:hover { background: rgba(40,199,128,.16); transform: translateY(-2px); }
-    .competency-chip i { font-size: 11px; opacity: .8; }
 
     /* ─── CTA ───────────────────────────────────────────── */
     .cta-card {
@@ -560,7 +546,7 @@
       gap: 20px;
     }
     .cta-title {
-      font-family: 'Inter Display', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: clamp(28px,7vw,36px);
       font-weight: 600;
       color: var(--text-white);
@@ -588,35 +574,6 @@
     }
     .btn-secondary:hover { opacity: .85; transform: scale(1.03); border-color: rgba(255,255,255,.25); }
 
-    /* ─── SOCIALS ───────────────────────────────────────── */
-    .socials-section { display: flex; flex-direction: column; gap: 20px; padding: 24px; }
-    .social-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-    .social-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-full);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: var(--text-white);
-      font-size: 16px;
-      border: 1px solid var(--outline-300);
-      transition: opacity .2s, transform .2s, background .2s, border-color .2s;
-    }
-    .social-btn:hover { opacity: 1; transform: scale(1.12); border-color: rgba(255,255,255,.25); }
-
-    /* Branded social hover colors */
-    .social-btn.fb:hover        { background: #1877F2; border-color: #1877F2; }
-    .social-btn.ig:hover        { background: linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); border-color: #ee2a7b; }
-    .social-btn.li:hover        { background: #0A66C2; border-color: #0A66C2; }
-    .social-btn.gh:hover        { background: #333; border-color: #555; }
-    .social-btn.be:hover        { background: #0057ff; border-color: #0057ff; }
-    .social-btn.dc:hover        { background: #5865F2; border-color: #5865F2; }
-    .social-btn.yt:hover        { background: #FF0000; border-color: #FF0000; }
-
-    /* All social icons start at a muted bg */
-    .social-btn { background: var(--bg-500); }
 
     /* ─── FOOTER ────────────────────────────────────────── */
     .footer-card {
@@ -698,7 +655,7 @@
     .patro-credit a{text-decoration:underline}
     .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
     .stat{background:var(--bg-400);border:1px solid var(--outline-200);border-radius:var(--radius-md);padding:16px 8px;text-align:center}
-    .stat-num{font-family:'Inter Display',sans-serif;font-size:28px;font-weight:600}
+    .stat-num{font-family:'Inter',sans-serif;font-size:28px;font-weight:600}
     .stat-label{font-size:11.5px;color:var(--text-grey200);margin-top:2px}
     .project-item,.product-item,.exp-item,.edu-item,.cert-item,.stat{position:relative;overflow:hidden}
     .project-item::before,.product-item::before,.exp-item::before,.edu-item::before,.cert-item::before,.stat::before{content:'';position:absolute;inset:0;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -707,13 +664,11 @@
     .filter-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-full);padding:4px 12px;font:600 12px 'Inter',sans-serif;color:var(--text-grey200);cursor:pointer;transition:all .2s}
     .filter-pill:hover{color:#fff}
     .filter-pill.active{background:var(--green-bg);border-color:rgba(40,199,128,.35);color:var(--green-text)}
-    .competency-chip.off{display:none}
     .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
     .eq i{width:3px;height:100%;background:currentColor;border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
     .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
     @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
     .cta-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-    .social-btn.wa:hover{background:#25D366;border-color:#25D366}
 
     /* ─── WHATSAPP ASSISTANT ────────────────────────────── */
     .wa-launcher{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;border:0;font-size:28px;cursor:pointer;z-index:90;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
@@ -769,23 +724,8 @@
     .shayari-generate{width:100%;border:0;border-radius:9px;padding:12px;background:linear-gradient(110deg,#35d98b,#20ad68);color:#062819;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 7px 18px rgba(40,199,128,.16)}
     .shayari-result{white-space:pre-wrap;min-height:116px;padding:14px;border-radius:11px;border:1px solid rgba(40,199,128,.2);background:linear-gradient(145deg,rgba(40,199,128,.09),rgba(255,255,255,.025));color:#eaf6ef;font-size:14px;line-height:1.9;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
     .shayari-result.has-text{display:block;text-align:left}.shayari-copy{align-self:flex-end;border:1px solid var(--outline-300);border-radius:8px;background:var(--bg-400);color:#e8eee9;padding:8px 12px;font:600 11px 'Inter',sans-serif;cursor:pointer}.shayari-copy:disabled{opacity:.4;cursor:not-allowed}.shayari-note{font-size:10px;color:var(--text-grey200);text-align:center;margin:0 0 2px}
-    /* Movie finder */
-    .movie-view{overflow-y:auto;padding:16px;gap:11px;background:var(--bg-base)}
-    .movie-search-row{display:flex;gap:8px;min-width:0}
-    .movie-search{flex:1;min-width:0;background:var(--bg-400);color:#fff;border:1px solid var(--outline-300);border-radius:9px;padding:11px 12px;font:13px 'Inter',sans-serif;outline:none}
-    .movie-search:focus,.movie-genre:focus{border-color:var(--green)}
-    .movie-action{border:0;border-radius:9px;padding:0 14px;background:linear-gradient(110deg,#35d98b,#20ad68);color:#062819;font:700 12px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
-    .movie-genre{width:100%;background:var(--bg-400);color:#fff;border:1px solid var(--outline-300);border-radius:9px;padding:11px 12px;font:13px 'Inter',sans-serif;outline:none}
-    .movie-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .movie-shortcut{display:flex;align-items:center;gap:9px;min-width:0;padding:12px;border:1px solid var(--outline-300);border-radius:10px;background:var(--bg-300);color:#eaf6ef;text-align:left;font:600 12px 'Inter',sans-serif;cursor:pointer;transition:.2s}
-    .movie-shortcut:hover,.movie-shortcut:focus-visible{border-color:rgba(40,199,128,.55);background:rgba(40,199,128,.1);outline:none}
-    .movie-shortcut i{color:#8ceab7;font-size:15px;flex:none}
-    .movie-help{color:var(--text-grey200);font-size:10px;line-height:1.6}
-    .movie-results{display:none;padding:12px;border:1px solid rgba(40,199,128,.22);border-radius:10px;background:rgba(40,199,128,.07);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
-    .movie-results.show{display:block}.movie-results a{color:#a8edc8;text-decoration:underline}
     .assistant-tab{white-space:nowrap}
-    @media(max-width:480px){.movie-view{padding:13px}.movie-shortcuts{gap:7px}.movie-shortcut{padding:10px;font-size:11px}}
-    @media(max-width:360px){.assistant-tabs{gap:4px;padding:8px 7px}.assistant-tab{padding:9px 3px;font-size:10px}.assistant-tab i{margin-right:3px}.movie-search-row{flex-wrap:wrap}.movie-action{min-height:40px;flex:1}}
+    @media(max-width:360px){.assistant-tabs{gap:4px;padding:8px 7px}.assistant-tab{padding:9px 3px;font-size:10px}.assistant-tab i{margin-right:3px}}
     .wa-panel{width:min(420px,calc(100vw - 24px));height:min(680px,calc(100dvh - 112px));max-height:calc(100svh - 24px);}
     .wa-panel,.wa-panel *{min-width:0}
     .wa-body,.assistant-view{overscroll-behavior:contain}
@@ -817,22 +757,20 @@
     .wa-foot{padding:12px 13px calc(12px + env(safe-area-inset-bottom));gap:9px;background:rgba(25,29,26,.98)}
     .wa-foot input{height:44px;border-radius:12px;padding:0 14px;min-width:0;background:#202521}
     .wa-foot button{width:44px;height:44px;border-radius:12px;flex:none}
-    .shayari-view,.movie-view{padding:17px;gap:11px;scrollbar-width:thin;scrollbar-color:#46534a transparent}
+    .shayari-view,.prompt-view{padding:17px;gap:11px;scrollbar-width:thin;scrollbar-color:#46534a transparent}
     .shayari-intro{padding:4px 0 10px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:3px}
     .shayari-mark{width:43px;height:43px;border-radius:14px;box-shadow:0 6px 20px rgba(40,199,128,.09)}
-    .shayari-select,.shayari-prompt,.movie-search,.movie-genre{min-height:43px;border-radius:11px;background:#202521;border-color:rgba(255,255,255,.1)}
-    .shayari-prompt{min-height:88px}.shayari-generate,.movie-action{min-height:44px;border-radius:11px}
+    .shayari-select,.shayari-prompt{min-height:43px;border-radius:11px;background:#202521;border-color:rgba(255,255,255,.1)}
+    .shayari-prompt{min-height:88px}.shayari-generate{min-height:44px;border-radius:11px}
     .shayari-result{border-radius:14px;min-height:130px;background:radial-gradient(circle at 10% 0%,rgba(40,199,128,.14),transparent 58%),#1d241f;border-color:rgba(40,199,128,.2);line-height:1.95}
-    .movie-shortcut{min-height:54px;border-radius:12px;background:linear-gradient(145deg,#252c27,#202521);border-color:rgba(255,255,255,.08)}
-    .movie-results{border-radius:12px;padding:14px;background:rgba(40,199,128,.08)}
     .wa-launcher{box-shadow:0 9px 30px rgba(0,0,0,.48),0 0 0 5px rgba(37,211,102,.08)}
-    .wa-close:focus-visible,.assistant-tab:focus-visible,.wa-foot button:focus-visible,.wa-launcher:focus-visible,.shayari-generate:focus-visible,.movie-action:focus-visible{outline:2px solid #79e6aa;outline-offset:3px}
+    .wa-close:focus-visible,.assistant-tab:focus-visible,.wa-foot button:focus-visible,.wa-launcher:focus-visible,.shayari-generate:focus-visible,.pm-gen:focus-visible,.pm-copy:focus-visible,.pm-cat:focus-visible{outline:2px solid #79e6aa;outline-offset:3px}
     @media(max-width:480px){
       .wa-panel{right:0;left:0;bottom:0;width:100%;max-width:none;height:100dvh;height:100svh;max-height:100%;border-radius:18px 18px 0 0}
       .wa-head{padding:13px 15px}.assistant-tabs{padding:8px 9px}.assistant-tab{padding:10px 5px;font-size:11px}
-      .shayari-view,.movie-view{padding:14px 13px calc(18px + env(safe-area-inset-bottom))}
+      .shayari-view,.prompt-view{padding:14px 13px calc(18px + env(safe-area-inset-bottom))}
     }
-    @media(hover:none){.wa-launcher:hover{transform:none}.movie-shortcut:hover{background:var(--bg-300)}}
+    @media(hover:none){.wa-launcher:hover{transform:none}}
 
     @media (prefers-reduced-motion:reduce){
       .js .reveal{opacity:1;transform:none;transition:none}
@@ -867,14 +805,10 @@
     .exp-item:hover,.edu-item:hover,.cert-item:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2);box-shadow:inset 3px 0 0 var(--green),0 12px 28px rgba(0,0,0,.36)}
     .project-logo,.exp-icon,.edu-icon,.cert-icon,.brand-logo{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.35)}
     .project-name{font-size:19px}.exp-title,.edu-title,.cert-title{font-size:15px}
-    .competency-chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:var(--text-grey100)}
-    .competency-chip i{color:var(--green);opacity:1}
-    .competency-chip:hover{background:rgba(40,199,128,.14);border-color:rgba(40,199,128,.45);color:#fff;box-shadow:0 8px 20px rgba(40,199,128,.16)}
     .cta-title{font-size:clamp(30px,8vw,42px);letter-spacing:-.5px;background:linear-gradient(180deg,#fff 30%,#8a9a93);-webkit-background-clip:text;background-clip:text;color:transparent}
     #contact{background:radial-gradient(500px circle at 50% 0,rgba(40,199,128,.14),transparent 70%),rgba(247,247,250,.06)}
     .cta-actions .btn-secondary:last-child{background:linear-gradient(135deg,#2be08a,#1fa85f);border-color:transparent;color:#04281a;box-shadow:0 10px 26px rgba(40,199,128,.3)}
     .cta-actions .btn-secondary:last-child i{color:#04281a!important}
-    .social-btn:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 10px 22px rgba(0,0,0,.4)}
     .nav-indicator{background:rgba(247,247,247,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
     @keyframes itemIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
     .reveal.in .project-item,.reveal.in .exp-item,.reveal.in .edu-item,.reveal.in .cert-item,.reveal.in .product-item{animation:itemIn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
@@ -882,17 +816,17 @@
     /* ─── TOOLS MARQUEE ─────────────────────────────────── */
     .tools-block{display:flex;flex-direction:column;gap:16px;padding-top:22px;border-top:1px solid var(--outline-200)}
     .tools-head{display:flex;flex-direction:column;gap:12px}
-    .tools-title{font-family:'Inter Display',sans-serif;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px}
+    .tools-title{font-family:'Inter',sans-serif;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px}
     .tools-count{font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--green-text);background:var(--green-bg);border-radius:var(--radius-full);padding:3px 9px}
     .tools-rows{display:flex;flex-direction:column;gap:12px;margin:0 -24px;padding:10px 0 14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);animation:fadeUp .5s ease}
     .marquee{overflow:visible}
     .track{display:flex;gap:12px;width:max-content;animation:marq var(--dur,40s) linear infinite}
     .marquee.rev .track{animation-direction:reverse}
     .marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
-    @keyframes marq{to{transform:translateX(-25%)}}
+    @keyframes marq{to{transform:translateX(-50%)}}
     .tool{width:58px;height:58px;flex:none;border-radius:15px;background:linear-gradient(145deg,#303030,#282828);border:1px solid var(--outline-200);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;outline:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .28s}
     .tool img{width:28px;height:28px;object-fit:contain;transition:transform .28s}
-    .tool .mono{font:700 14px 'Inter Display',sans-serif;color:var(--c)}
+    .tool .mono{font:700 14px 'Inter',sans-serif;color:var(--c)}
     .tool:hover,.tool:focus-visible{transform:translateY(-7px) scale(1.15);border-color:var(--c);box-shadow:0 14px 26px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.12)}
     .tool:hover img{transform:scale(1.1)}
     .tool-tip{position:fixed;z-index:300;pointer-events:none;background:#101010;border:1px solid var(--outline-200);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,-100%) translateY(4px);transition:opacity .15s,transform .15s}
@@ -1012,7 +946,7 @@
       color:var(--text-grey200);
     }
     .date-pill-value{
-      font-family:'Inter Display',sans-serif;
+      font-family:'Inter',sans-serif;
       font-size:15px;
       font-weight:600;
       color:var(--text-white);
@@ -1200,54 +1134,217 @@
       .date-pill{min-height:88px}
     }
 
+    /* ═══════════════════════════════════════════════════════
+       PROMPT MAKER
+       ═══════════════════════════════════════════════════════ */
+    .prompt-view{overflow-y:auto;background:var(--bg-base);gap:10px;-webkit-overflow-scrolling:touch}
+    .pm-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .pm-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:58px;padding:9px 4px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#202521;color:var(--text-grey100);font:600 11px 'Inter',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+    .pm-cat i{font-size:16px;color:#8ceab7}
+    .pm-cat.active{background:linear-gradient(135deg,rgba(40,199,128,.22),rgba(40,199,128,.08));border-color:rgba(72,214,143,.55);color:#e2fbee}
+    .pm-ex{display:flex;flex-wrap:wrap;gap:6px}
+    .pm-chip{border:1px dashed rgba(40,199,128,.35);border-radius:999px;background:transparent;color:#a8edc8;padding:6px 11px;font:500 11.5px/1.3 'Inter',sans-serif;cursor:pointer;text-align:left;max-width:100%;-webkit-tap-highlight-color:transparent}
+    .pm-chip:active{background:rgba(40,199,128,.12)}
+    .pm-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pm-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .pm-field:last-child:nth-child(odd){grid-column:1/-1}
+    .pm-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:#1a1e1b;border:1px solid rgba(255,255,255,.07)}
+    .pm-lvl{border:0;border-radius:9px;padding:10px 4px;background:transparent;color:var(--text-grey200);font:600 12px 'Inter',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .pm-lvl.active{background:rgba(40,199,128,.2);color:#c9f7dc}
+    .pm-outhead{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
+    .pm-count{font-size:10.5px;color:var(--text-grey200)}
+    .pm-out{white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px;max-height:320px;overflow-y:auto;padding:14px;border-radius:14px;border:1px solid rgba(40,199,128,.22);background:radial-gradient(circle at 10% 0%,rgba(40,199,128,.12),transparent 58%),#1b221d;color:#eaf6ef;font:12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-user-select:text;user-select:text}
+    .pm-out span{color:var(--text-grey200);font:13px 'Inter',sans-serif}
+    .pm-out.has-text{display:block;text-align:left}
+    .pm-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .pm-copy,.pm-remix{border:0;border-radius:12px;min-height:46px;font:700 13px 'Inter',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+    .pm-copy{background:linear-gradient(110deg,#35d98b,#20ad68);color:#062819;padding:0 14px}
+    .pm-copy.done{background:#7de5ad}
+    .pm-remix{padding:0 16px;background:#202521;color:#d5f8e4;border:1px solid rgba(255,255,255,.1)}
+    .pm-copy:disabled,.pm-remix:disabled{opacity:.45;cursor:not-allowed}
+
+    /* ═══════════════════════════════════════════════════════
+       EVENT DETAIL CARD (hover on desktop, tap on mobile)
+       ═══════════════════════════════════════════════════════ */
+    .event-ticker-item{appearance:none;-webkit-appearance:none;font-family:inherit;font-weight:500;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+    .event-ticker-item[aria-expanded="true"]{background:rgba(40,199,128,.16);border-color:rgba(40,199,128,.6);color:#fff}
+    .event-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .event-ticker-item .ev-i{font-size:11px;opacity:.55;flex:none}
+    .event-hint{margin-left:auto;font-size:10.5px;color:var(--text-grey200);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+    .event-hint i{font-size:11px;color:var(--green)}
+    .event-ticker-wrap{flex-wrap:wrap}
+    .event-ticker{flex:1 1 100%;order:3}
+    .event-pop{position:fixed;left:0;top:0;z-index:310;width:min(330px,calc(100vw - 24px));padding:14px 15px 12px;background:#141714;border:1px solid rgba(72,214,143,.4);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.6);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
+    .event-pop.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s}
+    .ep-head{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8ceab7;margin-bottom:8px}
+    .ep-row+.ep-row{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+    .ep-row strong{display:block;font-size:14px;color:#fff;margin-bottom:3px}
+    .ep-row p{font-size:12.5px;line-height:1.6;color:var(--text-grey100)}
+    .ep-link{display:inline-block;margin-top:11px;font-size:11.5px;font-weight:600;color:var(--green);border-bottom:1px dashed rgba(40,199,128,.45)}
+    @media(max-width:520px){.event-hint{margin-left:0;white-space:normal}.event-ticker{flex:none}}
+
+    /* ═══════════════════════════════════════════════════════
+       PERFORMANCE — smoother scrolling on Firefox / Android
+       ═══════════════════════════════════════════════════════ */
+    /* the page card used to keep a transform forever (fill-mode: forwards), turning the whole page into one huge layer */
+    .main-card{animation:mainIn .5s ease}
+    @keyframes mainIn{from{opacity:0}}
+    /* hidden chat panel must not be painted (it had a live backdrop blur) */
+    .wa-panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:#181b19;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+    .wa-panel.open{visibility:visible;transition:opacity .25s,transform .25s}
+    .wa-teaser{visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+    .wa-teaser.show{visibility:visible;transition:opacity .3s,transform .3s}
+    /* marquee: no animated mask (very slow in Firefox) — use static edge fades on touch devices */
+    .tools-rows{-webkit-mask-image:none;mask-image:none;position:relative;contain:paint}
+    .tools-rows::before,.tools-rows::after{content:'';position:absolute;top:0;bottom:0;width:9%;z-index:3;pointer-events:none}
+    .tools-rows::before{left:0;background:linear-gradient(90deg,#2e2e2e,rgba(46,46,46,0))}
+    .tools-rows::after{right:0;background:linear-gradient(270deg,#2e2e2e,rgba(46,46,46,0))}
+    @media (hover:hover) and (pointer:fine){
+      .tools-rows{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+      .tools-rows::before,.tools-rows::after{display:none}
+    }
+    .track{will-change:transform;backface-visibility:hidden}
+    .tools-rows.paused .track{animation-play-state:paused}
+    .live-clock{font-variant-numeric:tabular-nums}
+    /* touch screens: no sticky hover lifts, lighter shadows */
+    @media (hover:none){
+      .project-item:hover,.product-item:hover,.exp-item:hover,.edu-item:hover,.cert-item:hover,.today-card:hover,.date-pill:hover{transform:none;box-shadow:none}
+      .today-card::after,.project-item::before,.product-item::before,.exp-item::before,.edu-item::before,.cert-item::before,.stat::before{display:none}
+      .today-card,.date-pill-bs{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+      .project-item,.exp-item,.edu-item,.cert-item,.product-item{transition:border-color .25s}
+    }
+    @media (prefers-reduced-motion:reduce){.main-card{animation:none}}
+
+    /* ═══════════════════════════════════════════════════════
+       SKILLS — FUTURISTIC CONSOLE
+       ═══════════════════════════════════════════════════════ */
+    .sk-status{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.07);color:#9be3ff;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.1px;white-space:nowrap}
+    .sk-pulse{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18),0 0 10px #38bdf8}
+    .sk-kicker{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.6px;color:var(--c,#8ceab7);opacity:.9}
+
+    .sk-console{position:relative;display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.09);
+      background:
+        linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/24px 24px,
+        linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/24px 24px,
+        radial-gradient(120% 80% at 0% 0%,rgba(56,189,248,.09),transparent 55%),
+        linear-gradient(165deg,#1b1f1d,#141715);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .sk-console::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,#28c780,transparent);opacity:.8}
+    .sk-corner{position:absolute;width:14px;height:14px;pointer-events:none;border:2px solid rgba(56,189,248,.55)}
+    .sk-corner.tl{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:18px}
+    .sk-corner.br{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:18px}
+
+    .sk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .sk-tab{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px 10px 9px;text-align:left;cursor:pointer;color:var(--text-grey100);
+      border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.03);font-family:'Inter',sans-serif;
+      transition:border-color .2s,background .2s,color .2s;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none}
+    .sk-tab-top{display:flex;align-items:center;justify-content:space-between}
+    .sk-tab-ic{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;font-size:12px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+    .sk-tab-n{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text-grey200)}
+    .sk-tab-name{font-size:12px;font-weight:600;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sk-bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+    .sk-bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+    .sk-tab.active{background:rgba(255,255,255,.07);color:#fff;border-color:color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 5%,transparent));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent),0 6px 18px -8px var(--c)}
+    .sk-tab.active .sk-tab-n{color:var(--c)}
+    .sk-tab:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+    @media (hover:hover){.sk-tab:not(.active):hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);color:#fff}}
+
+    .sk-panel[hidden]{display:none}
+    .sk-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 14px;margin-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.12)}
+    .sk-panel-txt{min-width:0;display:flex;flex-direction:column;gap:6px}
+    .sk-title{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.1;color:#fff}
+    .sk-desc{font-size:12.5px;line-height:1.55;color:var(--text-grey200);max-width:34ch}
+    .sk-ring{position:relative;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+      background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.09) 0)}
+    .sk-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#171a18}
+    .sk-ring span{position:relative;font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--c)}
+
+    .sk-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+    .sk-node{background:#1c201e;position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 11px;border-radius:12px;overflow:hidden;
+      border:1px solid rgba(255,255,255,.1);border:1px solid color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.06));
+      background:linear-gradient(145deg,color-mix(in srgb,var(--c) 9%,#1f2321),#191c1a);
+      animation:skIn .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*40ms)}
+    .sk-node::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--c);opacity:.75}
+    .sk-node-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font-size:13px;color:var(--c);
+      background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
+    .sk-node-t{min-width:0;font-size:12.5px;font-weight:600;line-height:1.3;color:#e9efec;overflow-wrap:anywhere}
+    @keyframes skIn{from{opacity:0;transform:translateY(8px)}}
+    @media (hover:hover){.sk-node{transition:border-color .2s,transform .2s}.sk-node:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 65%,transparent)}}
+
+    /* toolchain block restyled to match */
+    .sk .tools-block{border-top:0;padding-top:2px;gap:14px}
+    .sk .tools-block::before{content:'';height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+    .sk .tools-title{flex-wrap:wrap;gap:8px 10px;font-size:17px}
+    .sk .tools-title .sk-kicker{flex-basis:100%;color:#9be3ff;margin-bottom:-2px}
+    .sk .tools-count{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.8px;color:#9be3ff;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28)}
+    .sk .tools-head .filter-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}
+    .sk .tools-head .filter-bar::-webkit-scrollbar{display:none}
+    .sk .filter-pill{flex:none;white-space:nowrap;padding:7px 13px;font-size:11.5px;border-radius:10px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);-webkit-tap-highlight-color:transparent}
+    .sk .filter-pill.active{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:#c4eeff}
+
+    @media (max-width:420px){
+      .sk-console{padding:11px;gap:12px}
+      .sk-tabs{gap:6px}.sk-tab{padding:9px 8px 8px}.sk-tab-name{font-size:11px}
+      .sk-title{font-size:19px}.sk-ring{width:50px;height:50px}.sk-ring span{font-size:13px}
+      .sk-status{font-size:9px;padding:6px 9px;letter-spacing:.8px}
+    }
+    @media (max-width:340px){.sk-status{display:none}}
+    @media (prefers-reduced-motion:reduce){.sk-node{animation:none}}
+
   </style>
 </head>
 
 <body>
-<audio id="bgMusic" loop>
+<audio id="bgMusic" loop preload="none">
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <!-- ── NAV ── -->
 <div class="nav-wrapper">
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="nav-links" id="navLinks">
       <div class="nav-hover-indicator" id="navHoverIndicator"></div>
       <div class="nav-indicator"       id="navIndicator"></div>
 
-      <a href="#hero"       class="nav-link active" data-section="hero"       data-tooltip="Home">
-        <svg viewBox="0 0 32 32" fill="none"><path d="M13.5 6.4l.58.82M15.35 5.35l-.24-.97M18.47 6.4l-.58.82M16.65 5.35l.24-.97M8.12 25.7l.45-.89M6.96 24.54l.89-.45M25.04 24.54l-.89-.45M23.88 25.7l-.45-.89M25.22 11.91l.96-.28M23.54 10.01l.58-.82M24.76 11.02l.78-.62M6.78 11.91l-.96-.28M8.47 10.01l-.58-.82M7.24 11.02l-.78-.62M13.33 20.33C12.78 20.33 12.33 20.78 12.33 21.33 12.33 21.89 12.78 22.33 13.33 22.33ZM18.67 22.33C19.22 22.33 19.67 21.89 19.67 21.33 19.67 20.78 19.22 20.33 18.67 20.33ZM24.33 13.49L24.33 21.73 26.33 21.73 26.33 13.49ZM21.07 25L10.93 25 10.93 27 21.07 27ZM7.67 21.73L7.67 13.49 5.67 13.49 5.67 21.73ZM9.04 10.83L14.11 7.23 12.95 5.6 7.89 9.2ZM17.89 7.23L22.96 10.83 24.11 9.2 19.05 5.6ZM13.33 22.33L18.67 22.33 18.67 20.33 13.33 20.33Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="#hero" class="nav-link active" data-section="hero" data-tooltip="Home" aria-label="Home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M13.5 6.4l.58.82M15.35 5.35l-.24-.97M18.47 6.4l-.58.82M16.65 5.35l.24-.97M8.12 25.7l.45-.89M6.96 24.54l.89-.45M25.04 24.54l-.89-.45M23.88 25.7l-.45-.89M25.22 11.91l.96-.28M23.54 10.01l.58-.82M24.76 11.02l.78-.62M6.78 11.91l-.96-.28M8.47 10.01l-.58-.82M7.24 11.02l-.78-.62M13.33 20.33C12.78 20.33 12.33 20.78 12.33 21.33 12.33 21.89 12.78 22.33 13.33 22.33ZM18.67 22.33C19.22 22.33 19.67 21.89 19.67 21.33 19.67 20.78 19.22 20.33 18.67 20.33ZM24.33 13.49L24.33 21.73 26.33 21.73 26.33 13.49ZM21.07 25L10.93 25 10.93 27 21.07 27ZM7.67 21.73L7.67 13.49 5.67 13.49 5.67 21.73ZM9.04 10.83L14.11 7.23 12.95 5.6 7.89 9.2ZM17.89 7.23L22.96 10.83 24.11 9.2 19.05 5.6ZM13.33 22.33L18.67 22.33 18.67 20.33 13.33 20.33Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-label">Home</span>
       </a>
 
-      <a href="#projects"   class="nav-link" data-section="projects"   data-tooltip="Projects">
-        <svg viewBox="0 0 32 32" fill="none"><rect x="4.33" y="5.67" width="23.33" height="18.67" rx="1.67" stroke="currentColor" stroke-width="2"/><line x1="5.67" y1="13.33" x2="27.67" y2="13.33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8.67" cy="10" r="1" fill="currentColor"/><circle cx="11.33" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/></svg>
+      <a href="#projects" class="nav-link" data-section="projects" data-tooltip="Projects" aria-label="Projects">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4.33" y="5.67" width="23.33" height="18.67" rx="1.67" stroke="currentColor" stroke-width="2"/><line x1="5.67" y1="13.33" x2="27.67" y2="13.33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8.67" cy="10" r="1" fill="currentColor"/><circle cx="11.33" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/></svg>
+        <span class="nav-label">Work</span>
       </a>
 
-      <a href="#experience" class="nav-link" data-section="experience" data-tooltip="Experience">
-        <svg viewBox="0 0 32 32" fill="none"><path d="M7.32 13.62C7.51 12.12 8.78 11 10.29 11H21.7C23.21 11 24.49 12.12 24.68 13.62L26.04 24.29C26.15 25.14 25.88 26 25.31 26.65C24.74 27.3 23.92 27.67 23.06 27.67H8.94C8.08 27.67 7.26 27.3 6.69 26.65C6.12 26 5.85 25.14 5.96 24.29L7.32 13.62Z" stroke="currentColor" stroke-width="2"/><path d="M12 14.67C12.74 14.67 13.33 15.26 13.33 16V16.01C13.33 16.75 12.74 17.35 12 17.35C11.26 17.35 10.67 16.75 10.67 16.01V16C10.67 15.26 11.26 14.67 12 14.67ZM20 14.67C20.74 14.67 21.33 15.26 21.33 16V16.01C21.33 16.75 20.74 17.35 20 17.35C19.26 17.35 18.67 16.75 18.67 16.01V16C18.67 15.26 19.26 14.67 20 14.67ZM16 6.41C14.41 6.41 13.08 7.74 13.08 9.44V10.67H10.92V9.44C10.92 6.6 13.17 4.25 16 4.25C18.83 4.25 21.08 6.6 21.08 9.44V10.67H18.92V9.44C18.92 7.74 17.59 6.41 16 6.41Z" fill="currentColor"/></svg>
+      <a href="#experience" class="nav-link" data-section="experience" data-tooltip="Experience" aria-label="Experience">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7.32 13.62C7.51 12.12 8.78 11 10.29 11H21.7C23.21 11 24.49 12.12 24.68 13.62L26.04 24.29C26.15 25.14 25.88 26 25.31 26.65C24.74 27.3 23.92 27.67 23.06 27.67H8.94C8.08 27.67 7.26 27.3 6.69 26.65C6.12 26 5.85 25.14 5.96 24.29L7.32 13.62Z" stroke="currentColor" stroke-width="2"/><path d="M12 14.67C12.74 14.67 13.33 15.26 13.33 16V16.01C13.33 16.75 12.74 17.35 12 17.35C11.26 17.35 10.67 16.75 10.67 16.01V16C10.67 15.26 11.26 14.67 12 14.67ZM20 14.67C20.74 14.67 21.33 15.26 21.33 16V16.01C21.33 16.75 20.74 17.35 20 17.35C19.26 17.35 18.67 16.75 18.67 16.01V16C18.67 15.26 19.26 14.67 20 14.67ZM16 6.41C14.41 6.41 13.08 7.74 13.08 9.44V10.67H10.92V9.44C10.92 6.6 13.17 4.25 16 4.25C18.83 4.25 21.08 6.6 21.08 9.44V10.67H18.92V9.44C18.92 7.74 17.59 6.41 16 6.41Z" fill="currentColor"/></svg>
+        <span class="nav-label">Journey</span>
       </a>
 
-      <a href="#about" class="nav-link" data-section="about" data-tooltip="About">
-        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.67" stroke="currentColor" stroke-width="2"/><path d="M16 9.67C14.34 9.67 13 11.01 13 12.67C13 14.32 14.34 15.67 16 15.67C17.66 15.67 19 14.32 19 12.67C19 11.01 17.66 9.67 16 9.67ZM16 19C13.01 19 10.39 20.43 8.81 22.59C8.48 23.04 7.86 23.13 7.41 22.81C6.96 22.48 6.87 21.86 7.19 21.41C9.14 18.74 12.37 17 16 17C19.63 17 22.86 18.74 24.81 21.41C25.13 21.86 25.04 22.48 24.59 22.81C24.14 23.13 23.52 23.04 23.19 22.59C21.61 20.43 18.99 19 16 19Z" fill="currentColor"/></svg>
+      <a href="#about" class="nav-link" data-section="about" data-tooltip="About" aria-label="About">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.67" stroke="currentColor" stroke-width="2"/><path d="M16 9.67C14.34 9.67 13 11.01 13 12.67C13 14.32 14.34 15.67 16 15.67C17.66 15.67 19 14.32 19 12.67C19 11.01 17.66 9.67 16 9.67ZM16 19C13.01 19 10.39 20.43 8.81 22.59C8.48 23.04 7.86 23.13 7.41 22.81C6.96 22.48 6.87 21.86 7.19 21.41C9.14 18.74 12.37 17 16 17C19.63 17 22.86 18.74 24.81 21.41C25.13 21.86 25.04 22.48 24.59 22.81C24.14 23.13 23.52 23.04 23.19 22.59C21.61 20.43 18.99 19 16 19Z" fill="currentColor"/></svg>
+        <span class="nav-label">About</span>
       </a>
 
-      <a href="#tools" class="nav-link" data-section="tools" data-tooltip="Tools">
-        <i class="fas fa-toolbox"></i>
+      <a href="#skills" class="nav-link" data-section="skills" data-tooltip="Skills" aria-label="Skills">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <span class="nav-label">Skills</span>
       </a>
 
-      <a href="#contact" class="nav-link" data-section="contact" data-tooltip="Contact">
-        <i class="fas fa-envelope"></i>
+      <a href="#contact" class="nav-link" data-section="contact" data-tooltip="Contact" aria-label="Contact">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span class="nav-label">Contact</span>
       </a>
 
-      <a href="javascript:void(0)" id="musicToggle" class="nav-link" data-tooltip="Music" onclick="togglePlayer(event)">
-        <i class="fas fa-music"></i>
+      <a href="javascript:void(0)" id="musicToggle" class="nav-link" data-tooltip="Music" aria-label="Music player" aria-haspopup="dialog" role="button" onclick="togglePlayer(event)">
+        <span class="nav-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <span class="nav-label">Music</span>
       </a>
     </div>
 
     <div class="nav-right">
-      <a href="mailto:nshresthaofficial@gmail.com" class="hire-btn">
-        <div class="plus-icon"></div>
-        Hire Me
+      <a href="mailto:nshresthaofficial@gmail.com" class="hire-btn" aria-label="Hire Me by email">
+        <div class="plus-icon"></div><span class="hire-text">Hire Me</span><svg class="hire-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
       </a>
     </div>
   </nav>
@@ -1287,7 +1384,7 @@
           <div class="hero-buttons"></div>
         </div>
         <div class="hero-avatar">
-          <img src="profile.png" alt="Nishchal Shrestha"
+          <img src="profile.png" alt="Nishchal Shrestha" decoding="async" fetchpriority="high"
                onerror="this.style.display='none'; document.querySelector('.avatar-initials').style.display='flex';">
           <div class="avatar-initials">NS</div>
         </div>
@@ -1327,7 +1424,8 @@
           </div>
 
           <div class="event-ticker-wrap" aria-label="Important upcoming events">
-            <div class="event-ticker-label"><i class="fas fa-calendar-star"></i><span>आगामी महत्वपूर्ण कार्यक्रम</span></div>
+            <div class="event-ticker-label"><i class="fas fa-calendar-days"></i><span>आगामी महत्वपूर्ण कार्यक्रम</span></div>
+            <span class="event-hint"><i class="fas fa-hand-pointer"></i> Tap or hover an event to see what it is</span>
             <div id="eventTicker" class="event-ticker" aria-live="polite"></div>
           </div>
 
@@ -1335,7 +1433,14 @@
           <div class="patro-bridge" aria-hidden="true">
             <div id="np_widget_wiz1" widget="day-sm" style="width: 300px;"></div>
           </div>
-          <script async src="https://nepalipatro.com.np/np-widgets/nepalipatro.js" id="wiz1"></script>
+          <script>
+          /* load the third-party widget only after the page is interactive, so it never blocks scrolling */
+          (function () {
+            function go() { var s = document.createElement('script'); s.src = 'https://nepalipatro.com.np/np-widgets/nepalipatro.js'; s.id = 'wiz1'; s.async = true; document.body.appendChild(s); }
+            function later() { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 2000); }
+            if (document.readyState === 'complete') later(); else addEventListener('load', later);
+          })();
+          </script>
 
           <div class="patro-credit">Calendar by <a href="https://www.nepalipatro.com.np" target="_blank" rel="noopener">Nepali Patro</a></div>
         </div>
@@ -1546,49 +1651,161 @@
     </section>
 
     <!-- ── SKILLS ── -->
-    <section class="section-card">
+    <section class="section-card sk" id="skills">
       <div class="section-card-inner">
-        <div class="section-label"><div class="role-dot"></div> Skills</div>
-        <div class="competency-list">
-          <div class="competency-chip"><i class="fas fa-paintbrush"></i> UI/UX Strategy</div>
-          <div class="competency-chip"><i class="fas fa-code"></i> Frontend Development</div>
-          <div class="competency-chip"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
-          <div class="competency-chip"><i class="fas fa-chart-line"></i> Brand Marketing</div>
-          <div class="competency-chip"><i class="fas fa-video"></i> Video Editing</div>
-          <div class="competency-chip"><i class="fas fa-robot"></i> AI / ML Basics</div>
-          <div class="competency-chip"><i class="fas fa-users"></i> User Research</div>
-          <div class="competency-chip"><i class="fas fa-pencil-ruler"></i> Prototyping</div>
-          <div class="competency-chip"><i class="fas fa-sitemap"></i> Design Systems</div>
-          <div class="competency-chip"><i class="fas fa-layer-group"></i> Interaction Design</div>
-          <div class="competency-chip"><i class="fas fa-lightbulb"></i> Creative Problem Solving</div>
-          <div class="competency-chip"><i class="fas fa-project-diagram"></i> Information Architecture</div>
-          <div class="competency-chip"><i class="fas fa-universal-access"></i> Accessibility (a11y)</div>
-          <div class="competency-chip"><i class="fas fa-tachometer-alt"></i> Performance Optimization</div>
-          <div class="competency-chip"><i class="fas fa-plug"></i> API Integration</div>
-          <div class="competency-chip"><i class="fas fa-cloud"></i> Cloud (AWS / Firebase)</div>
-          <div class="competency-chip"><i class="fas fa-brain"></i> Prompt Engineering</div>
-          <div class="competency-chip"><i class="fas fa-film"></i> Motion Graphics</div>
-          <div class="competency-chip"><i class="fas fa-palette"></i> Visual Design</div>
-          <div class="competency-chip"><i class="fas fa-vector-square"></i> Wireframing</div>
-          <div class="competency-chip"><i class="fas fa-bullhorn"></i> Social Media Strategy</div>
-          <div class="competency-chip"><i class="fas fa-calendar-check"></i> Content Planning & Calendars</div>
-          <div class="competency-chip"><i class="fas fa-pen-fancy"></i> Marketing Copywriting</div>
-          <div class="competency-chip"><i class="fas fa-bullseye"></i> Campaign Planning</div>
-          <div class="competency-chip"><i class="fas fa-clapperboard"></i> Video Storytelling</div>
-          <div class="competency-chip"><i class="fas fa-film"></i> A-Roll & B-Roll Editing</div>
-          <div class="competency-chip"><i class="fas fa-scissors"></i> J-Cuts & L-Cuts</div>
-          <div class="competency-chip"><i class="fas fa-wave-square"></i> Audio & Sound Design</div>
-          <div class="competency-chip"><i class="fas fa-sliders"></i> Color Correction</div>
-          <div class="competency-chip"><i class="fas fa-wand-magic-sparkles"></i> AI-Assisted Content Creation</div>
-          <div class="competency-chip"><i class="fas fa-chalkboard-user"></i> Teaching & Mentoring</div>
-          <div class="competency-chip"><i class="fas fa-book-open"></i> Course & Syllabus Development</div>
-          <div class="competency-chip"><i class="fas fa-people-group"></i> Internship Coordination</div>
-          <div class="competency-chip"><i class="fas fa-list-check"></i> Team & Project Coordination</div>
-          <div class="competency-chip"><i class="fas fa-photo-film"></i> YouTube Content Management</div>
+        <div class="section-header">
+          <div class="section-label"><div class="role-dot"></div> Skills</div>
+          <div class="sk-status"><span class="sk-pulse"></span>35 SKILLS · 6 DOMAINS</div>
         </div>
+
+        <div class="sk-console">
+          <span class="sk-corner tl"></span><span class="sk-corner br"></span>
+          <div class="sk-tabs" role="tablist" aria-label="Skill domains">
+          <button type="button" role="tab" class="sk-tab active" id="skt-design" aria-controls="skp-design" aria-selected="true" tabindex="0" data-k="design" style="--c:#28c780">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span><span class="sk-tab-n">09</span></span>
+            <span class="sk-tab-name">Design</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:26%"></i></span>
+          </button>
+<button type="button" role="tab" class="sk-tab" id="skt-dev" aria-controls="skp-dev" aria-selected="false" tabindex="-1" data-k="dev" style="--c:#38bdf8">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-code" aria-hidden="true"></i></span><span class="sk-tab-n">05</span></span>
+            <span class="sk-tab-name">Develop</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:14%"></i></span>
+          </button>
+<button type="button" role="tab" class="sk-tab" id="skt-media" aria-controls="skp-media" aria-selected="false" tabindex="-1" data-k="media" style="--c:#a78bfa">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-film" aria-hidden="true"></i></span><span class="sk-tab-n">08</span></span>
+            <span class="sk-tab-name">Media</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:23%"></i></span>
+          </button>
+<button type="button" role="tab" class="sk-tab" id="skt-marketing" aria-controls="skp-marketing" aria-selected="false" tabindex="-1" data-k="marketing" style="--c:#fbbf24">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><span class="sk-tab-n">05</span></span>
+            <span class="sk-tab-name">Marketing</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:14%"></i></span>
+          </button>
+<button type="button" role="tab" class="sk-tab" id="skt-ai" aria-controls="skp-ai" aria-selected="false" tabindex="-1" data-k="ai" style="--c:#f472b6">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-microchip" aria-hidden="true"></i></span><span class="sk-tab-n">04</span></span>
+            <span class="sk-tab-name">AI &amp; Cloud</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:11%"></i></span>
+          </button>
+<button type="button" role="tab" class="sk-tab" id="skt-lead" aria-controls="skp-lead" aria-selected="false" tabindex="-1" data-k="lead" style="--c:#2dd4bf">
+            <span class="sk-tab-top"><span class="sk-tab-ic"><i class="fas fa-people-group" aria-hidden="true"></i></span><span class="sk-tab-n">04</span></span>
+            <span class="sk-tab-name">Leadership</span>
+            <span class="sk-bar" aria-hidden="true"><i style="width:11%"></i></span>
+          </button>
+          </div>
+          <div class="sk-panels">
+        <div role="tabpanel" class="sk-panel active" id="skp-design" aria-labelledby="skt-design" style="--c:#28c780;--p:26">
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 01 / 06</span>
+              <h3 class="sk-title">Design</h3>
+              <p class="sk-desc">From research to polished interfaces: structure, flow and visual craft.</p>
+            </div>
+            <div class="sk-ring" aria-label="9 of 35 skills"><span>09</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-paintbrush" aria-hidden="true"></i></span><span class="sk-node-t">UI/UX Strategy</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-users" aria-hidden="true"></i></span><span class="sk-node-t">User Research</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-vector-square" aria-hidden="true"></i></span><span class="sk-node-t">Wireframing</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-pencil-ruler" aria-hidden="true"></i></span><span class="sk-node-t">Prototyping</span></li>
+            <li class="sk-node" style="--i:4"><span class="sk-node-ic"><i class="fas fa-project-diagram" aria-hidden="true"></i></span><span class="sk-node-t">Information Architecture</span></li>
+            <li class="sk-node" style="--i:5"><span class="sk-node-ic"><i class="fas fa-layer-group" aria-hidden="true"></i></span><span class="sk-node-t">Interaction Design</span></li>
+            <li class="sk-node" style="--i:6"><span class="sk-node-ic"><i class="fas fa-palette" aria-hidden="true"></i></span><span class="sk-node-t">Visual Design</span></li>
+            <li class="sk-node" style="--i:7"><span class="sk-node-ic"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="sk-node-t">Design Systems</span></li>
+            <li class="sk-node" style="--i:8"><span class="sk-node-ic"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><span class="sk-node-t">Creative Problem Solving</span></li>
+          </ul>
+        </div>
+<div role="tabpanel" class="sk-panel" id="skp-dev" aria-labelledby="skt-dev" style="--c:#38bdf8;--p:14" hidden>
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 02 / 06</span>
+              <h3 class="sk-title">Develop</h3>
+              <p class="sk-desc">Fast, accessible, responsive front-ends wired to real APIs.</p>
+            </div>
+            <div class="sk-ring" aria-label="5 of 35 skills"><span>05</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-code" aria-hidden="true"></i></span><span class="sk-node-t">Frontend Development</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span><span class="sk-node-t">Responsive Design</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-universal-access" aria-hidden="true"></i></span><span class="sk-node-t">Accessibility (a11y)</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-tachometer-alt" aria-hidden="true"></i></span><span class="sk-node-t">Performance Optimization</span></li>
+            <li class="sk-node" style="--i:4"><span class="sk-node-ic"><i class="fas fa-plug" aria-hidden="true"></i></span><span class="sk-node-t">API Integration</span></li>
+          </ul>
+        </div>
+<div role="tabpanel" class="sk-panel" id="skp-media" aria-labelledby="skt-media" style="--c:#a78bfa;--p:23" hidden>
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 03 / 06</span>
+              <h3 class="sk-title">Media</h3>
+              <p class="sk-desc">Stories shaped in the edit: cut, color, sound and motion.</p>
+            </div>
+            <div class="sk-ring" aria-label="8 of 35 skills"><span>08</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-video" aria-hidden="true"></i></span><span class="sk-node-t">Video Editing</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-clapperboard" aria-hidden="true"></i></span><span class="sk-node-t">Video Storytelling</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-film" aria-hidden="true"></i></span><span class="sk-node-t">A-Roll &amp; B-Roll Editing</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-scissors" aria-hidden="true"></i></span><span class="sk-node-t">J-Cuts &amp; L-Cuts</span></li>
+            <li class="sk-node" style="--i:4"><span class="sk-node-ic"><i class="fas fa-film" aria-hidden="true"></i></span><span class="sk-node-t">Motion Graphics</span></li>
+            <li class="sk-node" style="--i:5"><span class="sk-node-ic"><i class="fas fa-sliders" aria-hidden="true"></i></span><span class="sk-node-t">Color Correction</span></li>
+            <li class="sk-node" style="--i:6"><span class="sk-node-ic"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="sk-node-t">Audio &amp; Sound Design</span></li>
+            <li class="sk-node" style="--i:7"><span class="sk-node-ic"><i class="fas fa-photo-film" aria-hidden="true"></i></span><span class="sk-node-t">YouTube Content Management</span></li>
+          </ul>
+        </div>
+<div role="tabpanel" class="sk-panel" id="skp-marketing" aria-labelledby="skt-marketing" style="--c:#fbbf24;--p:14" hidden>
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 04 / 06</span>
+              <h3 class="sk-title">Marketing</h3>
+              <p class="sk-desc">Brand, content and campaigns planned around a clear goal.</p>
+            </div>
+            <div class="sk-ring" aria-label="5 of 35 skills"><span>05</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="sk-node-t">Brand Marketing</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><span class="sk-node-t">Social Media Strategy</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-calendar-check" aria-hidden="true"></i></span><span class="sk-node-t">Content Planning &amp; Calendars</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-pen-fancy" aria-hidden="true"></i></span><span class="sk-node-t">Marketing Copywriting</span></li>
+            <li class="sk-node" style="--i:4"><span class="sk-node-ic"><i class="fas fa-bullseye" aria-hidden="true"></i></span><span class="sk-node-t">Campaign Planning</span></li>
+          </ul>
+        </div>
+<div role="tabpanel" class="sk-panel" id="skp-ai" aria-labelledby="skt-ai" style="--c:#f472b6;--p:11" hidden>
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 05 / 06</span>
+              <h3 class="sk-title">AI &amp; Cloud</h3>
+              <p class="sk-desc">AI-assisted workflows and cloud basics, put to practical use.</p>
+            </div>
+            <div class="sk-ring" aria-label="4 of 35 skills"><span>04</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sk-node-t">AI / ML Basics</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-brain" aria-hidden="true"></i></span><span class="sk-node-t">Prompt Engineering</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><span class="sk-node-t">AI-Assisted Content Creation</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-cloud" aria-hidden="true"></i></span><span class="sk-node-t">Cloud (AWS / Firebase)</span></li>
+          </ul>
+        </div>
+<div role="tabpanel" class="sk-panel" id="skp-lead" aria-labelledby="skt-lead" style="--c:#2dd4bf;--p:11" hidden>
+          <div class="sk-panel-head">
+            <div class="sk-panel-txt">
+              <span class="sk-kicker">DOMAIN 06 / 06</span>
+              <h3 class="sk-title">Leadership</h3>
+              <p class="sk-desc">Teaching, mentoring and coordinating people and projects.</p>
+            </div>
+            <div class="sk-ring" aria-label="4 of 35 skills"><span>04</span></div>
+          </div>
+          <ul class="sk-grid">
+            <li class="sk-node" style="--i:0"><span class="sk-node-ic"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></span><span class="sk-node-t">Teaching &amp; Mentoring</span></li>
+            <li class="sk-node" style="--i:1"><span class="sk-node-ic"><i class="fas fa-book-open" aria-hidden="true"></i></span><span class="sk-node-t">Course &amp; Syllabus Development</span></li>
+            <li class="sk-node" style="--i:2"><span class="sk-node-ic"><i class="fas fa-people-group" aria-hidden="true"></i></span><span class="sk-node-t">Internship Coordination</span></li>
+            <li class="sk-node" style="--i:3"><span class="sk-node-ic"><i class="fas fa-list-check" aria-hidden="true"></i></span><span class="sk-node-t">Team &amp; Project Coordination</span></li>
+          </ul>
+        </div>
+          </div>
+        </div>
+
         <div class="tools-block" id="tools">
           <div class="tools-head">
-            <div class="tools-title"><i class="fas fa-toolbox" style="color:var(--green)"></i> Tools &amp; Software <span class="tools-count" id="toolsCount"></span></div>
+            <div class="tools-title"><span class="sk-kicker">TOOLCHAIN</span> Tools &amp; Software <span class="tools-count" id="toolsCount"></span></div>
             <div class="filter-bar" id="toolFilters"></div>
           </div>
           <div class="tools-rows" id="toolRows"></div>
@@ -1719,33 +1936,23 @@
       </div>
     </section>
 
-    <!-- ── SOCIALS ── -->
-    <section class="section-card">
-      <div class="socials-section">
-        <div class="section-label"><div class="role-dot"></div> Follow Me</div>
-        <div class="social-buttons">
-          <a href="https://www.facebook.com/sthanishchalTV" target="_blank" class="social-btn fb" data-tooltip="Facebook">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://www.instagram.com/sthanishchal_/" target="_blank" class="social-btn ig" data-tooltip="Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/sthanishchal/" target="_blank" class="social-btn li" data-tooltip="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/sthanishchal" target="_blank" class="social-btn gh" data-tooltip="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://www.behance.net/nishchashresth" target="_blank" class="social-btn be" data-tooltip="Behance">
-            <i class="fab fa-behance"></i>
-          </a>
-          <a href="javascript:void(0)" onclick="openChat()" class="social-btn wa" data-tooltip="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://discord.gg/aWMQwEMnp7" target="_blank" class="social-btn dc" data-tooltip="Discord">
-            <i class="fab fa-discord"></i>
-          </a>
-          <a href="https://www.youtube.com/@sthanishchalTV" target="_blank" class="social-btn yt" data-tooltip="YouTube">
-            <i class="fab fa-youtube"></i>
-          </a>
+    <!-- ── FOLLOW ME ── -->
+    <section class="section-card fm" id="follow">
+      <div class="section-card-inner">
+        <div class="section-header">
+          <div class="section-label"><div class="role-dot"></div> Follow Me</div>
+          <div class="fm-status"><span class="fm-dot"></span>08 CHANNELS</div>
+        </div>
+        <p class="fm-lead">Find me where I create, code and share. Pick a channel and say hi.</p>
+        <div class="fm-grid">
+          <a class="fm-card" href="https://www.youtube.com/@sthanishchalTV" target="_blank" rel="noopener noreferrer" style="--b:#ff2d2d;--b2:#ff6a4d;--i:0" aria-label="YouTube (@sthanishchalTV), opens in a new tab"><span class="fm-ic"><i class="fab fa-youtube" aria-hidden="true"></i></span><span class="fm-txt"><strong>YouTube</strong><small>@sthanishchalTV</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://www.instagram.com/sthanishchal_/" target="_blank" rel="noopener noreferrer" style="--b:#ee2a7b;--b2:#6228d7;--i:1" aria-label="Instagram (@sthanishchal_), opens in a new tab"><span class="fm-ic"><i class="fab fa-instagram" aria-hidden="true"></i></span><span class="fm-txt"><strong>Instagram</strong><small>@sthanishchal_</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://www.facebook.com/sthanishchalTV" target="_blank" rel="noopener noreferrer" style="--b:#1877f2;--b2:#4aa0ff;--i:2" aria-label="Facebook (sthanishchalTV), opens in a new tab"><span class="fm-ic"><i class="fab fa-facebook-f" aria-hidden="true"></i></span><span class="fm-txt"><strong>Facebook</strong><small>sthanishchalTV</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://www.linkedin.com/in/sthanishchal/" target="_blank" rel="noopener noreferrer" style="--b:#0a66c2;--b2:#2f8fe6;--i:3" aria-label="LinkedIn (in/sthanishchal), opens in a new tab"><span class="fm-ic"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span><span class="fm-txt"><strong>LinkedIn</strong><small>in/sthanishchal</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://github.com/sthanishchal" target="_blank" rel="noopener noreferrer" style="--b:#3a4047;--b2:#1c2024;--i:4" aria-label="GitHub (@sthanishchal), opens in a new tab"><span class="fm-ic"><i class="fab fa-github" aria-hidden="true"></i></span><span class="fm-txt"><strong>GitHub</strong><small>@sthanishchal</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://www.behance.net/nishchashresth" target="_blank" rel="noopener noreferrer" style="--b:#0057ff;--b2:#3d8bff;--i:5" aria-label="Behance (nishchashresth), opens in a new tab"><span class="fm-ic"><i class="fab fa-behance" aria-hidden="true"></i></span><span class="fm-txt"><strong>Behance</strong><small>nishchashresth</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <a class="fm-card" href="https://discord.gg/aWMQwEMnp7" target="_blank" rel="noopener noreferrer" style="--b:#5865f2;--b2:#8a94ff;--i:6" aria-label="Discord (Join the server), opens in a new tab"><span class="fm-ic"><i class="fab fa-discord" aria-hidden="true"></i></span><span class="fm-txt"><strong>Discord</strong><small>Join the server</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></a>
+          <button type="button" class="fm-card" onclick="openChat()" style="--b:#25d366;--b2:#12a150;--i:7" aria-label="Chat with Nishchal on WhatsApp"><span class="fm-ic"><i class="fab fa-whatsapp" aria-hidden="true"></i></span><span class="fm-txt"><strong>WhatsApp</strong><small>Chat with me</small></span><i class="fas fa-arrow-up-right-from-square fm-go" aria-hidden="true"></i></button>
         </div>
       </div>
     </section>
@@ -1782,14 +1989,14 @@
 <div class="wa-teaser" id="waTeaser"><span>👋 Have a project in mind? Let's chat!</span><button id="waTeaserX" aria-label="Dismiss">×</button></div>
 <div class="wa-panel" id="waPanel" role="dialog" aria-label="Chat with Nishchal">
   <div class="wa-head">
-    <img src="profile.png" alt="">
+    <img src="profile.png" alt="" loading="lazy" decoding="async">
     <div><div class="wa-title">Nishchal's Assistant</div><div class="wa-status"><span class="available-dot"></span><span id="waStatus">Online</span></div></div>
     <button class="wa-close" id="waClose" aria-label="Close chat"><i class="fas fa-xmark"></i></button>
   </div>
   <div class="assistant-tabs" role="tablist" aria-label="Assistant tools">
     <button class="assistant-tab active" id="chatTab" type="button" role="tab" aria-selected="true"><i class="fas fa-comments"></i> Chat</button>
     <button class="assistant-tab" id="shayariTab" type="button" role="tab" aria-selected="false"><i class="fas fa-feather-pointed"></i> Shayari</button>
-    <button class="assistant-tab" id="movieTab" type="button" role="tab" aria-selected="false"><i class="fas fa-film"></i> Movies</button>
+    <button class="assistant-tab" id="promptTab" type="button" role="tab" aria-selected="false"><i class="fas fa-wand-magic-sparkles"></i> Prompts</button>
   </div>
   <div class="assistant-view active" id="chatView">
     <div class="wa-body" id="waBody" aria-live="polite"></div>
@@ -1811,109 +2018,125 @@
     <button type="button" class="shayari-copy" id="shayariCopy" disabled><i class="far fa-copy"></i> Copy Shayari</button>
     <p class="shayari-note">Instant creative drafts · Choose a language, mood and topic.</p>
   </section>
-  <section class="assistant-view movie-view" id="movieView" aria-label="Movie Finder">
-    <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-film"></i></span><div><strong>Movie Finder</strong><small>Explore new releases, classics and films by genre.</small></div></div>
-    <label class="shayari-label" for="movieQuery">Search by movie name, actor or keyword</label>
-    <div class="movie-search-row"><input id="movieQuery" class="movie-search" type="search" maxlength="100" placeholder="e.g. latest Nepali movies, Interstellar…"><button type="button" class="movie-action" id="movieSearchBtn"><i class="fas fa-search"></i> Search</button></div>
-    <label class="shayari-label" for="movieGenre">Explore by genre</label>
-    <select id="movieGenre" class="movie-genre"><option value="action">Action & Adventure</option><option value="comedy">Comedy</option><option value="drama">Drama</option><option value="romance">Romance</option><option value="thriller">Thriller & Mystery</option><option value="horror">Horror</option><option value="science fiction">Sci-Fi & Fantasy</option><option value="animation">Animation</option><option value="documentary">Documentary</option><option value="nepali">Nepali cinema</option><option value="hindi">Hindi cinema</option><option value="korean">Korean cinema</option></select>
-    <div class="movie-shortcuts">
-      <button class="movie-shortcut" type="button" data-movie="latest movies released this week 2026"><i class="fas fa-calendar-star"></i><span>Latest releases</span></button>
-      <button class="movie-shortcut" type="button" data-movie="upcoming movies 2026 release dates"><i class="fas fa-clock"></i><span>Coming soon</span></button>
-      <button class="movie-shortcut" type="button" data-movie="best highly rated movies of all time"><i class="fas fa-trophy"></i><span>Top-rated movies</span></button>
-      <button class="movie-shortcut" type="button" data-movie="best movies on Netflix and streaming platforms"><i class="fas fa-tv"></i><span>What to watch</span></button>
+  <section class="assistant-view prompt-view" id="promptView" aria-label="Prompt Maker">
+    <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-wand-magic-sparkles"></i></span><div><strong>Prompt Maker</strong><small>Type what you need. Get a ready-to-use AI prompt.</small></div></div>
+    <div class="pm-cats" id="pmCats" role="group" aria-label="Prompt type"></div>
+    <label class="shayari-label" for="pmInput">What do you need?</label>
+    <textarea id="pmInput" class="shayari-prompt" rows="3" maxlength="600" placeholder=""></textarea>
+    <div class="pm-ex" id="pmEx"></div>
+    <div class="pm-fields" id="pmFields"></div>
+    <div class="pm-levels" id="pmLevels" role="group" aria-label="Detail level">
+      <button type="button" class="pm-lvl" data-l="0">Quick</button>
+      <button type="button" class="pm-lvl active" data-l="1">Detailed</button>
+      <button type="button" class="pm-lvl" data-l="2">Pro</button>
     </div>
-    <div class="movie-results" id="movieResults" aria-live="polite"></div>
-    <p class="movie-help">Movie searches open current results on the web, so release dates and availability can stay up to date. This portfolio does not claim to provide live movie data or AI-generated reviews.</p>
+    <div class="pm-outhead"><span class="shayari-label">Your prompt</span><span class="pm-count" id="pmCount"></span></div>
+    <div class="pm-out" id="pmOut" aria-live="polite"><span>Your prompt will appear here as you type…</span></div>
+    <div class="pm-actions">
+      <button type="button" class="pm-copy" id="pmCopy" disabled><i class="far fa-copy"></i> Copy prompt</button>
+      <button type="button" class="pm-remix" id="pmRemix" disabled aria-label="Remix prompt"><i class="fas fa-shuffle"></i> Remix</button>
+    </div>
+    <p class="shayari-note">Built on your device. Nothing you type is sent anywhere.</p>
   </section>
 </div>
 
 <script>
 /* ══════════════════════════════════════════════════
-   NAV — fully self-contained
+   NAV — dock on phones & tablets, top bar on desktop
 ══════════════════════════════════════════════════ */
 (function () {
-  const navLinksEl  = document.getElementById('navLinks');
-  const indicator   = document.getElementById('navIndicator');
-  const hoverInd    = document.getElementById('navHoverIndicator');
-  const allLinks    = navLinksEl.querySelectorAll('.nav-link');
-  const sectionLinks = navLinksEl.querySelectorAll('.nav-link[data-section]');
+  const linksEl = document.getElementById('navLinks');
+  const indicator = document.getElementById('navIndicator');
+  const hoverInd = document.getElementById('navHoverIndicator');
+  const allLinks = [...linksEl.querySelectorAll('.nav-link')];
+  const sectionLinks = allLinks.filter(l => l.dataset.section);
+  const dockMq = matchMedia('(max-width:1024px), (pointer:coarse)');
+  const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
+  const offset = () => dockMq.matches ? 14 : 96;      /* no top bar in dock mode */
+  let active = null, locked = false, lockTimer, tops = [], docH = 0, order = [];
 
-  function linkLeft(link) {
-    return link.getBoundingClientRect().left - navLinksEl.getBoundingClientRect().left;
+  /* ---- indicator: placed with transforms, sized from the real link box ---- */
+  function place(el, link, instant) {
+    if (!link) return;
+    if (instant) el.classList.add('no-anim');
+    el.style.width = link.offsetWidth + 'px';
+    el.style.height = link.offsetHeight + 'px';
+    el.style.transform = 'translate(' + link.offsetLeft + 'px,' + link.offsetTop + 'px)';
+    if (instant) { void el.offsetWidth; el.classList.remove('no-anim'); }
   }
-  function moveIndicator(link) {
-    indicator.style.left = linkLeft(link) + 'px';
-  }
-  function activateLink(link) {
-    allLinks.forEach(l => l.classList.remove('active'));
-    link.classList.add('active');
-    moveIndicator(link);
+  function setActive(link, instant) {
+    if (!link) return;
+    allLinks.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+    link.classList.add('active'); link.setAttribute('aria-current', 'true');
+    active = link; place(indicator, link, instant);
   }
 
-  function initIndicator() {
-    const active = navLinksEl.querySelector('.nav-link.active');
-    if (active) moveIndicator(active);
-  }
-  initIndicator();
-  window.addEventListener('load', initIndicator);
-  setTimeout(initIndicator, 200);
-
+  /* ---- section positions: measured only when layout changes, never while scrolling ---- */
   function pageTop(el) { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
-  const OFFSET = 96;
-  const sectionIds = ['hero','projects','experience','about','tools','contact'];
-  let locked = false, lockTimer;
+  function measure() {
+    order = sectionLinks.map(l => ({ id: l.dataset.section, link: l, top: (document.getElementById(l.dataset.section) || {}).offsetParent !== undefined ? pageTop(document.getElementById(l.dataset.section)) : null }))
+      .filter(o => o.top !== null).sort((a, b) => a.top - b.top);
+    docH = document.documentElement.scrollHeight;
+  }
+  function spy() {
+    if (locked || !order.length) return;
+    const y = window.scrollY + offset() + 24;
+    let cur = order[0];
+    order.forEach(o => { if (y >= o.top) cur = o; });
+    if (window.innerHeight + window.scrollY >= docH - 4) cur = order[order.length - 1];
+    if (cur.link !== active) setActive(cur.link);
+  }
 
-  function release(ms) { clearTimeout(lockTimer); lockTimer = setTimeout(() => { locked = false; spy(); }, ms); }
-
+  /* ---- navigation ---- */
   function goTo(id, smooth) {
     const el = document.getElementById(id); if (!el) return;
-    const top = id === 'hero' ? 0 : Math.max(pageTop(el) - OFFSET, 0);
-    window.scrollTo({ top, behavior: smooth === false ? 'auto' : 'smooth' });
+    const top = id === 'hero' ? 0 : Math.max(pageTop(el) - offset(), 0);
+    window.scrollTo({ top, behavior: (smooth === false || reduceMq.matches) ? 'auto' : 'smooth' });
   }
+  function lockFor(ms) { locked = true; clearTimeout(lockTimer); lockTimer = setTimeout(() => { locked = false; spy(); }, ms); }
+  sectionLinks.forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    const id = link.dataset.section;
+    lockFor(1400);                       /* safety; released earlier when scrolling stops */
+    setActive(link);
+    try { history.replaceState(null, '', id === 'hero' ? location.pathname + location.search : '#' + id); } catch (er) {}
+    goTo(id);
+  }));
+  window.siteGoTo = id => { const l = sectionLinks.find(x => x.dataset.section === id); if (l) l.click(); };
 
-  sectionLinks.forEach(link => {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      const id = this.dataset.section;
-      locked = true; release(900);
-      activateLink(this);
-      history.replaceState(null, '', id === 'hero' ? location.pathname + location.search : '#' + id);
-      goTo(id);
-    });
-  });
-
-  allLinks.forEach(link => {
-    link.addEventListener('mouseenter', function () {
-      hoverInd.style.left    = linkLeft(this) + 'px';
-      hoverInd.style.opacity = '1';
-    });
-  });
-  navLinksEl.addEventListener('mouseleave', () => { hoverInd.style.opacity = '0'; });
-
-  function spy() {
-    if (locked) return;
-    let current = 'hero';
-    sectionIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && window.scrollY + OFFSET + 24 >= pageTop(el)) current = id;
-    });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
-    const matched = navLinksEl.querySelector('.nav-link[data-section="' + current + '"]');
-    if (matched && !matched.classList.contains('active')) activateLink(matched);
-  }
   let ticking = false;
-  window.addEventListener('scroll', function () {
-    if (locked) release(140);
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { spy(); ticking = false; });
+  window.addEventListener('scroll', () => {
+    if (locked) lockFor(160);            /* still moving: unlock 160ms after the scroll settles */
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { spy(); ticking = false; });
   }, { passive: true });
-  window.addEventListener('resize', () => { initIndicator(); spy(); });
+  if ('onscrollend' in window) window.addEventListener('scrollend', () => { if (locked) lockFor(60); });
 
-  window.addEventListener('load', () => {
-    const id = location.hash.slice(1);
-    if (sectionIds.includes(id)) { locked = true; release(300); goTo(id, false); activateLink(navLinksEl.querySelector('[data-section="' + id + '"]')); }
+  /* ---- hover chip (mouse only) ---- */
+  allLinks.forEach(l => {
+    l.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || dockMq.matches) return; place(hoverInd, l, hoverInd.style.opacity !== '1'); hoverInd.style.opacity = '1'; });
+  });
+  linksEl.addEventListener('pointerleave', () => { hoverInd.style.opacity = '0'; });
+
+  /* ---- keep everything aligned when layout changes ---- */
+  function relayout() { measure(); place(indicator, active, true); spy(); }
+  addEventListener('resize', relayout);
+  addEventListener('orientationchange', () => setTimeout(relayout, 250));
+  if (dockMq.addEventListener) dockMq.addEventListener('change', relayout);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => { measure(); place(indicator, active, true); }).observe(document.querySelector('.main-card'));
+    new ResizeObserver(() => place(indicator, active, true)).observe(linksEl);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+  /* ---- start ---- */
+  setActive(sectionLinks[0], true); measure();
+  addEventListener('load', () => {
+    relayout();
+    let id = location.hash.slice(1); if (id === 'tools') id = 'skills';
+    const target = sectionLinks.find(l => l.dataset.section === id);
+    if (target) { lockFor(400); goTo(id, false); setActive(target, true); }
+    else if (id && document.getElementById(id)) { lockFor(400); goTo(id, false); }
     else spy();
   });
 })();
@@ -1928,11 +2151,11 @@
   window.toggleMusic = function () {
     if (playing) {
       music.pause(); playing = false;
-      btn.innerHTML = '<i class="fas fa-music"></i>';
+      btn.querySelector('.nav-ico').innerHTML = '<i class="fas fa-music" aria-hidden="true"></i>';
     } else {
       music.play().then(() => {
         playing = true;
-        btn.innerHTML = '<span class="eq"><i></i><i></i><i></i></span>';
+        btn.querySelector('.nav-ico').innerHTML = '<span class="eq"><i></i><i></i><i></i></span>';
       }).catch(() => {});
     }
   };
@@ -2107,26 +2330,78 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   /* render immediately with fallback so the strip is never empty */
   renderDual(null);
 
-  /* Events by BS year-month, then day. Add new months here. */
+  /* Events by BS year-month, then day. Each item: n = name, d = short explanation shown on hover / tap. */
   /* Only major national, cultural and widely observed occasions are shown. */
   const EVENTS = {
     '2083-9': {
-      9: 'उधौली · योमरी पुन्हि · धान्य पूर्णिमा · ज्यापु दिवस',
-      10: 'क्रिसमस डे',
-      15: 'तमु ल्होसार',
-      24: 'तोल ल्होसार',
-      27: 'पृथ्वी जयन्ती · राष्ट्रिय एकता दिवस'
+      9: [
+        { n:'उधौली', d:'A Kirat (Rai and Limbu) festival of thanksgiving for the harvest, when families come down from the hills for the winter season.' },
+        { n:'योमरी पुन्हि', d:'A Newar full-moon festival. Families make and share yomari, a steamed rice-flour dumpling filled with molasses (chaku) or sesame.' },
+        { n:'धान्य पूर्णिमा', d:'A full-moon day that honours grain and the harvest, with offerings and special dishes made from the new crop.' },
+        { n:'ज्यापु दिवस', d:'A day celebrating the Jyapu, the Newar farming community, and its agricultural heritage and culture.' }
+      ],
+      10: [ { n:'क्रिसमस डे', d:'The Christian festival marking the birth of Jesus Christ, observed on 25 December. It is a public holiday in Nepal.' } ],
+      15: [ { n:'तमु ल्होसार', d:'The Gurung (Tamu) New Year, celebrated with traditional dress, dance, music and family feasts.' } ],
+      24: [ { n:'तोल ल्होसार', d:'A Lhosar (New Year) festival marked by Himalayan communities with prayers, feasts and cultural programmes.' } ],
+      27: [
+        { n:'पृथ्वी जयन्ती', d:'The birth anniversary of King Prithvi Narayan Shah, who led the unification of modern Nepal.' },
+        { n:'राष्ट्रिय एकता दिवस', d:'National Unity Day, remembering the unification of Nepal into one nation.' }
+      ]
     }
   };
+
+  /* hover / tap detail card for events */
+  const evPop = document.createElement('div');
+  evPop.className = 'event-pop'; evPop.id = 'eventPop'; evPop.setAttribute('role', 'dialog'); evPop.setAttribute('aria-label', 'Event details');
+  document.body.appendChild(evPop);
+  let evBtn = null, evHideT;
+  const evClose = () => { clearTimeout(evHideT); evPop.classList.remove('show'); if (evBtn) { evBtn.setAttribute('aria-expanded', 'false'); evBtn._hov = false; } evBtn = null; };
+  const evSoonClose = () => { clearTimeout(evHideT); evHideT = setTimeout(evClose, 220); };
+  function evOpen(btn) {
+    clearTimeout(evHideT);
+    if (evBtn && evBtn !== btn) evBtn.setAttribute('aria-expanded', 'false');
+    evBtn = btn;
+    const info = btn._ev;
+    evPop.textContent = '';
+    const head = document.createElement('div'); head.className = 'ep-head';
+    head.textContent = info.dateText + (info.today ? ' · आज' : '');
+    evPop.appendChild(head);
+    info.items.forEach(it => {
+      const row = document.createElement('div'); row.className = 'ep-row';
+      const n = document.createElement('strong'); n.textContent = it.n;
+      const d = document.createElement('p'); d.textContent = it.d;
+      row.appendChild(n); row.appendChild(d); evPop.appendChild(row);
+    });
+    const a = document.createElement('a');
+    a.className = 'ep-link'; a.href = 'https://nepalipatro.com.np/'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = 'Nepali Patro मा हेर्नुहोस् ↗';
+    evPop.appendChild(a);
+    evPop.style.left = '0px'; evPop.style.top = '0px';
+    evPop.classList.add('show');
+    btn.setAttribute('aria-expanded', 'true');
+    const pr = evPop.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    const left = Math.min(Math.max(br.left + br.width / 2 - pr.width / 2, 12), Math.max(12, innerWidth - pr.width - 12));
+    const above = br.top - pr.height - 10 > 84;
+    evPop.style.left = left + 'px';
+    evPop.style.top = (above ? br.top - pr.height - 10 : br.bottom + 10) + 'px';
+  }
+  evPop.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') clearTimeout(evHideT); });
+  evPop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && evBtn && evBtn._hov) evSoonClose(); });
+  document.addEventListener('click', e => { if (evBtn && !evPop.contains(e.target) && !e.target.closest('.event-ticker-item')) evClose(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && evBtn) { const b = evBtn; evClose(); b.focus(); } });
+  addEventListener('scroll', () => { if (evBtn) evClose(); }, { passive: true });
+  addEventListener('resize', () => { if (evBtn) evClose(); });
+
   function renderEvents(t) {
     const ticker = $('#eventTicker');
     if (!ticker || !t || !t.y || !t.m || !t.d) return;
+    evClose();
     ticker.innerHTML = '';
     const monthEvents = EVENTS[t.y + '-' + t.m] || {};
     const entries = [];
-    if (monthEvents[t.d]) entries.push({ day:t.d, title:monthEvents[t.d], today:true });
+    if (monthEvents[t.d]) entries.push({ day:t.d, items:monthEvents[t.d], today:true });
     Object.keys(monthEvents).map(Number).filter(day => day > t.d).sort((a,b) => a-b).slice(0,3)
-      .forEach(day => entries.push({ day, title:monthEvents[day], today:false }));
+      .forEach(day => entries.push({ day, items:monthEvents[day], today:false }));
     if (!entries.length) {
       const empty = document.createElement('span');
       empty.className = 'event-ticker-empty';
@@ -2135,26 +2410,38 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
       return;
     }
     entries.forEach(event => {
-      const link = document.createElement('a');
-      link.className = 'event-ticker-item' + (event.today ? ' is-today' : '');
-      link.href = 'https://nepalipatro.com.np/';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.title = 'Nepali Patro मा कार्यक्रम हेर्नुहोस्';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'event-ticker-item' + (event.today ? ' is-today' : '');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', 'eventPop');
+      const dateText = BS_NP[t.m - 1] + ' ' + npNum(event.day);
+      btn._ev = { dateText, today: event.today, items: event.items };
       const date = document.createElement('span');
       date.className = 'event-date';
-      date.textContent = BS_NP[t.m - 1] + ' ' + npNum(event.day);
-      link.appendChild(date);
+      date.textContent = dateText;
+      btn.appendChild(date);
       if (event.today) {
         const tag = document.createElement('span');
         tag.className = 'today-tag';
         tag.textContent = 'आज';
-        link.appendChild(tag);
+        btn.appendChild(tag);
       }
       const name = document.createElement('span');
-      name.textContent = event.title;
-      link.appendChild(name);
-      ticker.appendChild(link);
+      name.className = 'event-name';
+      name.textContent = event.items.map(x => x.n).join(' · ');
+      btn.appendChild(name);
+      const ic = document.createElement('i'); ic.className = 'fas fa-circle-info ev-i'; ic.setAttribute('aria-hidden', 'true');
+      btn.appendChild(ic);
+      /* mouse: hover shows details (click pins them). touch / keyboard: tap or Enter toggles. */
+      btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { evOpen(btn); btn._hov = true; } });
+      btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && btn._hov) evSoonClose(); });
+      btn.addEventListener('click', () => {
+        if (evBtn === btn && evPop.classList.contains('show')) { if (btn._hov) btn._hov = false; else evClose(); }
+        else { evOpen(btn); btn._hov = false; }
+      });
+      ticker.appendChild(btn);
     });
   }
   renderEvents(bsFallback());
@@ -2188,8 +2475,8 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   });
   if (widget) patroObserver.observe(widget, { childList: true, subtree: true, characterData: true });
 
-  /* if the widget never parses in 6s, keep the local fallback */
-  setTimeout(() => { if (!patroDone) patroObserver.disconnect(); }, 6000);
+  /* if the widget never parses, keep the local fallback */
+  setTimeout(() => { if (!patroDone) patroObserver.disconnect(); }, 15000);
 
   /* cursor spotlight on cards */
   const SPOT = '.project-item,.product-item,.exp-item,.edu-item,.cert-item,.stat,.today-card';
@@ -2201,28 +2488,26 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
     t.style.setProperty('--my', e.clientY - r.top + 'px');
   }, { passive: true });
 
-  /* skills filter */
-  const groups = {
-    design: ['UI/UX Strategy','User Research','Prototyping','Design Systems','Interaction Design','Creative Problem Solving','Information Architecture','Visual Design','Wireframing'],
-    dev:    ['Frontend Development','Responsive Design','Accessibility (a11y)','Performance Optimization','API Integration'],
-    media:  ['Brand Marketing','Video Editing','Motion Graphics'],
-    ai:     ['AI / ML Basics','Cloud (AWS / Firebase)','Prompt Engineering']
-  };
-  const catOf = {};
-  Object.entries(groups).forEach(([k, arr]) => arr.forEach(n => catOf[n] = k));
-  const chips = $$('.competency-chip');
-  chips.forEach(c => c.dataset.cat = catOf[c.textContent.trim()] || 'design');
-  const fb = document.createElement('div');
-  fb.className = 'filter-bar';
-  fb.innerHTML = [['design','Design'],['dev','Development'],['media','Media'],['ai','AI & Cloud']]
-    .map((p, i) => '<button class="filter-pill' + (i ? '' : ' active') + '" data-f="' + p[0] + '">' + p[1] + '</button>').join('');
-  $('.competency-list').before(fb);
-  fb.addEventListener('click', e => {
-    const b = e.target.closest('.filter-pill'); if (!b) return;
-    fb.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
-    chips.forEach(c => c.classList.toggle('off', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
-  });
-  fb.querySelector('.filter-pill').click();
+  /* skills console: accessible tabs (click, tap, arrow keys) */
+  (function () {
+    const tabs = $$('.sk-tab'), panels = $$('.sk-panel');
+    if (!tabs.length) return;
+    function pick(tab, focus) {
+      tabs.forEach(t => { const on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(p => { const on = p.id === 'skp-' + tab.dataset.k; p.hidden = !on; p.classList.toggle('active', on); });
+      if (focus) tab.focus({ preventScroll: true });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => {
+        const k = e.key; let n = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
+        if (n > -1) { e.preventDefault(); pick(tabs[n], true); }
+      });
+    });
+  })();
 
   /* ═══════════ WHATSAPP ASSISTANT ═══════════ */
   const panel = $('#waPanel'), body = $('#waBody'), input = $('#waInput'),
@@ -2360,10 +2645,10 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
 
   /* Assistant view switcher */
   const assistantTabs = {
-    chat: $('#chatTab'), shayari: $('#shayariTab'), movie: $('#movieTab')
+    chat: $('#chatTab'), shayari: $('#shayariTab'), prompt: $('#promptTab')
   };
   const assistantViews = {
-    chat: $('#chatView'), shayari: $('#shayariView'), movie: $('#movieView')
+    chat: $('#chatView'), shayari: $('#shayariView'), prompt: $('#promptView')
   };
   const switchAssistantView = which => {
     Object.entries(assistantTabs).forEach(([key, tab]) => {
@@ -2376,27 +2661,180 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
   };
   Object.entries(assistantTabs).forEach(([key, tab]) => tab.addEventListener('click', () => switchAssistantView(key)));
 
-  /* Movie Finder uses live web-search result pages rather than fabricated movie data. */
-  const movieQuery = $('#movieQuery'), movieResults = $('#movieResults');
-  function searchMovies(query) {
-    const clean = String(query || '').trim();
-    if (!clean) { movieQuery.focus(); movieResults.classList.remove('show'); return; }
-    const googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent(clean + ' movies');
-    const imdbUrl = 'https://www.imdb.com/find/?q=' + encodeURIComponent(clean);
-    movieResults.innerHTML = 'Explore results for <strong></strong><br><a class="movie-google" target="_blank" rel="noopener noreferrer">Search the web</a> · <a class="movie-imdb" target="_blank" rel="noopener noreferrer">Find on IMDb</a>';
-    movieResults.querySelector('strong').textContent = clean;
-    movieResults.querySelector('.movie-google').href = googleUrl;
-    movieResults.querySelector('.movie-imdb').href = imdbUrl;
-    movieResults.classList.add('show');
-    window.open(googleUrl, '_blank', 'noopener');
+/* ═══════ PROMPT MAKER — runs fully on the device ═══════ */
+  const PM = {
+    image: { name:'Image', icon:'fa-image', ph:'e.g. A girl flying a kite above Phewa Lake at sunset',
+      ex:['Astronaut drinking tea at Everest base camp','Minimal product shot of black wireless headphones'],
+      f:[['Style',['Photorealistic','Cinematic','3D render','Anime illustration','Watercolor','Flat vector','Cyberpunk neon','Vintage film']],
+         ['Lighting',['Golden hour','Soft studio light','Dramatic low-key','Bright and airy','Neon night','Misty morning']],
+         ['Aspect ratio',['1:1','16:9','9:16','4:5','3:2']]],
+      boost:['shallow depth of field','volumetric light rays','35mm lens, f/1.8','rich micro-textures','harmonious color palette','professional retouching','8K resolution'],
+      build:(t,v,l)=>[
+        ['%t, %0 style, %1 lighting, highly detailed, sharp focus, %2 aspect ratio'],
+        ['Create a %0 image: %t.','','Subject: make it the clear focal point.\nLighting: %1.\nComposition: rule of thirds, balanced framing, natural depth.\nQuality: ultra-detailed, sharp focus, rich textures, accurate colors.\nAspect ratio: %2.','','Avoid: blurry areas, distorted anatomy or hands, extra limbs, unreadable text, watermarks, low resolution.'],
+        ['Create a %0 image: %t.','','Subject: make it the clear focal point, with a strong sense of story.\nLighting: %1, carefully shaped for depth and mood.\nComposition: rule of thirds, leading lines, layered foreground, midground and background.\nColor: cohesive palette with intentional contrast.\nQuality: ultra-detailed, sharp focus, rich textures, accurate colors.\nAspect ratio: %2.','','Negative prompt: blurry, distorted anatomy, extra fingers or limbs, garbled text, watermark, logo, oversaturated, low resolution, jpeg artifacts.']][l]
+    },
+    video: { name:'Video', icon:'fa-clapperboard', ph:'e.g. A lone trekker walking through morning mist in the Himalayas',
+      ex:['Cinematic ad for a cup of masala chai','Drone flight over rice terraces at sunrise'],
+      f:[['Style',['Cinematic','Documentary','Product ad','Vlog','Animation','Time-lapse']],
+         ['Camera',['Slow dolly-in','Drone aerial','Handheld','Tracking shot','Orbit around subject','Static tripod']],
+         ['Format',['16:9 landscape','9:16 vertical (Reels / Shorts)','1:1 square']],
+         ['Duration',['5 seconds','10 seconds','30 seconds','60 seconds']]],
+      boost:['natural film grain','smooth motion blur','warm teal-and-orange grade','ambient sound design','consistent character look','slow-motion highlight moment'],
+      build:(t,v,l)=>[
+        ['%t. %0 video, %1, %2, %3, smooth motion, high detail'],
+        ['Generate a %3 %0 video: %t.','','Scene: clear setting, subject and action, with natural continuous motion.\nCamera: %1.\nFormat: %2.\nLook: consistent lighting and a cinematic color grade.\nMotion: smooth and stable, no flicker or morphing.\nAudio: fitting ambient sound and subtle music.','','Avoid: jitter, warped faces, sudden cuts, text glitches, watermarks.'],
+        ['Generate a %3 %0 video: %t.','','Scene: clear setting, subject and action, with natural continuous motion.\nCamera: %1.\nFormat: %2.\nLook: consistent lighting and a cinematic color grade.\nMotion: smooth and stable, no flicker or morphing.\nAudio: fitting ambient sound and subtle music.','','Shot structure:\n1. Opening: wide establishing shot that sets the scene.\n2. Middle: %1 building toward the main subject.\n3. Close: detailed close-up, then a clean final frame.','','Avoid: jitter, warped faces, sudden cuts, text glitches, watermarks, inconsistent characters.']][l]
+    },
+    website: { name:'Website', icon:'fa-globe', ph:'e.g. Portfolio for a wedding photographer in Pokhara',
+      ex:['Landing page for a coffee roasting startup','Online store for handmade Nepali jewellery'],
+      f:[['Type',['Portfolio','Landing page','Business site','E-commerce store','Blog','SaaS / dashboard']],
+         ['Style',['Modern minimal','Dark premium','Colorful and playful','Glassmorphism','Bold editorial']],
+         ['Build with',['Single HTML file (HTML, CSS, JS)','React + Tailwind CSS','Next.js','WordPress']]],
+      boost:['subtle scroll animations','sticky glass navbar','bento-grid feature layout','dark and light mode toggle','animated hero background','smooth page transitions'],
+      build:(t,v,l)=>[
+        ['Build a %1 %0 for: %t. Use %2. Fully responsive, fast, clean code.'],
+        ['Act as a senior front-end developer and UI/UX designer.','','Build a %0 website for: %t.','','Design: %1, strong visual hierarchy, consistent spacing, one clear primary color, modern typography.\nTech: %2.\nSections: hero with a clear call to action, key features or services, social proof, about, contact and footer.\nRequirements: mobile-first and fully responsive, smooth micro-interactions, accessible (semantic HTML, alt text, good contrast), fast loading.','','Output: complete, clean, commented code I can run as-is.'],
+        ['Act as a senior front-end developer and UI/UX designer.','','Build a %0 website for: %t.','','Design: %1, strong visual hierarchy, consistent spacing, one clear primary color, modern typography, a refined color system defined as variables.\nTech: %2.\nSections: hero with a clear call to action, key features or services, social proof, about, contact and footer.\nContent: write realistic copy, no lorem ipsum.\nRequirements: mobile-first and fully responsive, smooth micro-interactions, accessible (semantic HTML, alt text, keyboard focus, WCAG contrast), fast loading with lazy-loaded images and minimal JavaScript.\nSEO: title, meta description and Open Graph tags.','','Output: complete, clean, commented code and a short file structure. Ask at most 3 clarifying questions, and only if essential.']][l]
+    },
+    logo: { name:'Logo', icon:'fa-pen-nib', ph:'e.g. Logo for a momo restaurant called Momo Ghar',
+      ex:['Logo for a mountain trekking company','Lettermark logo for a design studio called NS'],
+      f:[['Style',['Minimal','Lettermark','Mascot','Emblem / badge','Geometric','Hand-drawn']],
+         ['Palette',['Monochrome','Vibrant','Earthy','Pastel','Black and gold','Brand blue']],
+         ['Output',['Logo concept','Logo + brand kit']]],
+      boost:['negative-space detail','balanced optical weight','works at 16px favicon size','memorable simple silhouette'],
+      build:(t,v,l)=>[
+        ['Logo for %t: %0 style, %1 palette, flat vector, clean, centered on white background'],
+        ['Design a %0 logo for: %t.','','Colors: %1.\nShape language: simple, memorable and balanced.\nStyle: flat vector, scalable, readable at small sizes, works in one color.\nBackground: plain white, logo centered, no mockups.','','Avoid: heavy gradients, tiny details, stock-art look, misspelled text.'],
+        ['Design a %0 logo for: %t.','','Colors: %1.\nShape language: simple, memorable and balanced, with one clever idea behind it.\nStyle: flat vector, scalable, readable at small sizes, works in one color and on dark backgrounds.\nBackground: plain white, logo centered, no mockups.','Output: %2. If this is a brand kit, also provide tagline ideas, a typography pairing and HEX color codes.','','Avoid: heavy gradients, tiny details, stock-art look, misspelled text, generic clip-art symbols.']][l]
+    },
+    code: { name:'Code', icon:'fa-code', ph:'e.g. A login form with email validation and a show/hide password toggle',
+      ex:['REST API for a to-do app with user accounts','Fix: my React list does not update after delete'],
+      f:[['Task',['Build a feature','Fix a bug','Explain code','Refactor / optimize','Write tests','Review code']],
+         ['Language / stack',['JavaScript','Python','React','Node.js','Flutter','PHP / Laravel','Java','C++']],
+         ['Level',['Beginner-friendly','Intermediate','Production-grade']]],
+      boost:['add input validation','handle errors gracefully','include unit tests','explain time complexity','use clear naming and types','suggest a safer alternative'],
+      build:(t,v,l)=>[
+        ['%0 in %1: %t. %2 quality, clean code, handle edge cases.'],
+        ['Act as a senior %1 engineer.','','Task: %0.\nDetails: %t','','Requirements:\n- %2 quality, clean and readable\n- Handle edge cases and errors\n- Follow current best practices\n- Short comments only where logic is not obvious','','Output: working code first, then a brief explanation of how it works.'],
+        ['Act as a senior %1 engineer.','','Task: %0.\nDetails: %t','','Requirements:\n- %2 quality, clean and readable\n- Handle edge cases and errors\n- Follow current best practices\n- Short comments only where logic is not obvious\n- State any assumptions you make','','Output: 1) a one-line summary of the approach, 2) working code, 3) how to run or test it, 4) one improvement I could make next. If key information is missing, ask up to 3 questions first.']][l]
+    },
+    writing: { name:'Writing', icon:'fa-pen', ph:'e.g. Why every small business in Nepal needs a simple website',
+      ex:['Friendly email asking a client for feedback','Inspiring speech for a school farewell'],
+      f:[['Type',['Blog post','Email','Social caption','Essay','Short story','Ad copy','Video script','Speech']],
+         ['Tone',['Professional','Friendly','Persuasive','Funny','Emotional','Inspiring']],
+         ['Length',['Short (about 100 words)','Medium (about 300 words)','Long (about 800 words)']],
+         ['Language',['English','Nepali (नेपाली)','Hindi (हिन्दी)']]],
+      boost:['open with a strong hook','use one vivid example','end with a clear call to action','vary sentence length','keep a human, natural voice'],
+      build:(t,v,l)=>[
+        ['Write a %1 %0 about: %t. Length: %2. Language: %3.'],
+        ['Act as an expert writer.','','Write a %0.\nTopic: %t\nTone: %1\nLength: %2\nLanguage: %3','','Make it: engaging opening line, clear structure, natural flow, strong closing.\nAvoid: clichés, filler, repetition and robotic phrasing.'],
+        ['Act as an expert writer and editor.','','Write a %0.\nTopic: %t\nTone: %1\nLength: %2\nLanguage: %3\nAudience: infer from the topic; if unclear, assume general readers.','','Make it: a hook in the first line, clear structure, natural flow, a concrete example and a strong closing.\nAvoid: clichés, filler, repetition and robotic phrasing.','','After the draft, give 3 alternative titles or opening lines.']][l]
+    },
+    social: { name:'Social', icon:'fa-hashtag', ph:'e.g. A home bakery in Biratnagar selling cakes and cookies',
+      ex:['Fitness coach who trains busy office workers','Small travel agency for Himalayan treks'],
+      f:[['Platform',['Instagram','TikTok','YouTube','Facebook','LinkedIn','X (Twitter)']],
+         ['Goal',['Grow followers','Get sales','Educate','Entertain','Build brand']],
+         ['Output',['Content ideas','Caption + hashtags','7-day content plan','Viral hooks']]],
+      boost:['use a pattern-interrupt opening','add a clear call to action','suggest the best posting time','include a trending-style format idea'],
+      build:(t,v,l)=>[
+        ['%2 for %0 about: %t. Goal: %1.'],
+        ['Act as a social media strategist for %0.','','Business or topic: %t\nGoal: %1\nDeliver: %2','','Make it: scroll-stopping, specific to %0, written in a natural voice.\nAvoid: generic advice, spammy hashtags, clickbait that does not deliver.'],
+        ['Act as a social media strategist for %0.','','Business or topic: %t\nGoal: %1\nDeliver: %2','','For each item include: the hook (first 3 seconds or first line), the main content, a call to action and 5 relevant hashtags.\nMake it: scroll-stopping, specific to %0, written in a natural voice.\nAvoid: generic advice, spammy hashtags, clickbait that does not deliver.']][l]
+    },
+    music: { name:'Music', icon:'fa-music', ph:'e.g. A song about coming home to the mountains after a long time',
+      ex:['Calm lo-fi beat for late-night studying','Upbeat Nepali folk song for a wedding'],
+      f:[['Genre',['Pop','Lo-fi','Hip-hop','Cinematic','EDM','Acoustic / folk','Rock','Nepali folk (Lok)']],
+         ['Mood',['Uplifting','Calm and relaxing','Emotional','Energetic','Dark and moody','Romantic']],
+         ['Vocals',['With vocals','Instrumental only']]],
+      boost:['memorable melodic hook','warm analog texture','dynamic build into the chorus','clean modern mix'],
+      build:(t,v,l)=>{const bpm={'Pop':'100–120','Lo-fi':'70–85','Hip-hop':'85–100','Cinematic':'70–100','EDM':'124–130','Acoustic / folk':'80–100','Rock':'110–140','Nepali folk (Lok)':'90–110'}[v[0]]||'90–110';
+        return [
+        ['%0 track, %1 mood, %2, about: %t'],
+        ['Create a %0 track.','','Theme: %t\nMood: %1\nVocals: %2\nTempo: '+bpm+' BPM\nStructure: intro, verse, pre-chorus, catchy chorus, bridge, outro.','','Production: clean mix, tasteful instrumentation and a memorable hook.'],
+        ['Create a %0 track.','','Theme: %t\nMood: %1\nVocals: %2\nTempo: '+bpm+' BPM\nStructure: intro, verse, pre-chorus, catchy chorus, bridge, outro.\nInstrumentation: name 3 to 4 lead instruments that suit the genre.','','Production: clean, balanced mix, a memorable hook within the first 30 seconds, dynamics that build toward the chorus.','','Also write: a short title and a style description in under 120 characters.']][l]}
+    },
+    general: { name:'Anything', icon:'fa-lightbulb', ph:'e.g. Help me plan a 3-day trip to Pokhara on a small budget',
+      ex:['Create a 30-day plan to learn UI design','Explain blockchain like I am 12'],
+      f:[['Role',['Expert consultant','Teacher / tutor','Business strategist','Researcher','Creative director','Career coach']],
+         ['Format',['Step-by-step plan','Bullet points','Table','Short summary','Detailed guide']],
+         ['Tone',['Clear and simple','Professional','Friendly','Concise']]],
+      boost:['give one real-world example','end with the top 3 next actions','point out common mistakes','compare two good options'],
+      build:(t,v,l)=>[
+        ['As a %0: %t. Format: %1. Tone: %2.'],
+        ['You are a world-class %0.','','Goal: %t','','Instructions:\n1. Think through the problem step by step before answering.\n2. Give practical, specific advice, no generic filler.\n3. Ask me up to 3 clarifying questions only if essential.','','Format: %1.\nTone: %2.'],
+        ['You are a world-class %0.','','Goal: %t\nContext: use sensible assumptions and state them at the start.','','Instructions:\n1. Think through the problem step by step before answering.\n2. Give practical, specific advice, no generic filler.\n3. Point out risks or common mistakes.\n4. Finish with the top 3 next actions.\n5. Ask me up to 3 clarifying questions only if essential.','','Format: %1.\nTone: %2.']][l]
+    }
+  };
+  const pmCats = $('#pmCats'), pmInput = $('#pmInput'), pmFields = $('#pmFields'), pmOut = $('#pmOut'),
+        pmCopyBtn = $('#pmCopy'), pmRemixBtn = $('#pmRemix'), pmCount = $('#pmCount'), pmEx = $('#pmEx');
+  let pmKey = 'image', pmLvl = 1, pmRemix = 0, pmCurrent = '', pmTimer;
+  pmCats.innerHTML = Object.entries(PM).map(([k, c]) =>
+    '<button type="button" class="pm-cat' + (k === pmKey ? ' active' : '') + '" data-k="' + k + '" aria-pressed="' + (k === pmKey) + '"><i class="fas ' + c.icon + '"></i><span>' + c.name + '</span></button>').join('');
+
+  function pmRenderFields() {
+    const c = PM[pmKey];
+    pmInput.placeholder = c.ph;
+    pmFields.innerHTML = c.f.map((f, i) =>
+      '<label class="pm-field"><span class="shayari-label">' + f[0] + '</span><select class="shayari-select" data-i="' + i + '">' +
+      f[1].map(o => '<option>' + o + '</option>').join('') + '</select></label>').join('');
+    pmEx.innerHTML = c.ex.map(x => '<button type="button" class="pm-chip"></button>').join('');
+    [...pmEx.children].forEach((b, i) => b.textContent = c.ex[i]);
   }
-  $('#movieSearchBtn').addEventListener('click', () => searchMovies(movieQuery.value));
-  movieQuery.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); searchMovies(movieQuery.value); } });
-  $('#movieGenre').addEventListener('change', event => { movieQuery.value = event.target.value + ' movies'; });
-  document.querySelectorAll('[data-movie]').forEach(button => button.addEventListener('click', () => {
-    movieQuery.value = button.dataset.movie;
-    searchMovies(button.dataset.movie);
-  }));
+  function pmGenerate() {
+    const c = PM[pmKey], text = pmInput.value.trim();
+    if (!text) {
+      pmCurrent = ''; pmOut.classList.remove('has-text');
+      pmOut.innerHTML = '<span>Your prompt will appear here as you type…</span>';
+      pmCopyBtn.disabled = pmRemixBtn.disabled = true; pmCount.textContent = ''; return;
+    }
+    const vals = [...pmFields.querySelectorAll('select')].map(x => x.value);
+    const rep = str => str.replace(/%t|%(\d)/g, (m, d) => m === '%t' ? text : (vals[+d] != null ? vals[+d] : m));
+    const lines = c.build(text, vals, pmLvl).map(rep);
+    let out = lines.join('\n');
+    const n = c.boost.length, pick = k => c.boost[(pmRemix + k) % n];
+    if (pmLvl === 0) { if (pmRemix) out += ', ' + pick(0); }
+    else if (pmLvl === 1) { if (pmRemix) out += '\n\nExtra touch: ' + pick(0) + '.'; }
+    else out += '\n\nPro touches: ' + pick(0) + ', ' + pick(1) + ', ' + pick(2) + '.';
+    pmCurrent = out;
+    pmOut.textContent = out; pmOut.classList.add('has-text');
+    pmCopyBtn.disabled = pmRemixBtn.disabled = false;
+    pmCount.textContent = out.split(/\s+/).length + ' words';
+  }
+  const pmSoon = () => { clearTimeout(pmTimer); pmTimer = setTimeout(pmGenerate, 120); };
+  pmCats.addEventListener('click', e => {
+    const b = e.target.closest('.pm-cat'); if (!b) return;
+    pmKey = b.dataset.k; pmRemix = 0;
+    pmCats.querySelectorAll('.pm-cat').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+    pmRenderFields(); pmGenerate();
+  });
+  $('#pmLevels').addEventListener('click', e => {
+    const b = e.target.closest('.pm-lvl'); if (!b) return;
+    pmLvl = +b.dataset.l; pmRemix = 0;
+    $('#pmLevels').querySelectorAll('.pm-lvl').forEach(x => x.classList.toggle('active', x === b));
+    pmGenerate();
+  });
+  pmEx.addEventListener('click', e => { const b = e.target.closest('.pm-chip'); if (!b) return; pmInput.value = b.textContent; pmGenerate(); });
+  pmFields.addEventListener('change', pmGenerate);
+  pmInput.addEventListener('input', pmSoon);
+  pmRemixBtn.addEventListener('click', () => { pmRemix++; pmGenerate(); });
+  pmCopyBtn.addEventListener('click', async () => {
+    if (!pmCurrent) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(pmCurrent); ok = true; }
+    catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = pmCurrent; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    pmCopyBtn.innerHTML = ok ? '<i class="fas fa-check"></i> Copied!' : '<i class="far fa-hand-pointer"></i> Press and hold the text to copy';
+    pmCopyBtn.classList.toggle('done', ok);
+    setTimeout(() => { pmCopyBtn.innerHTML = '<i class="far fa-copy"></i> Copy prompt'; pmCopyBtn.classList.remove('done'); }, 1800);
+  });
+  pmRenderFields();
 
   /* Lightweight on-device creative shayari composer. It does not send prompts to a third party. */
   const shayariPools = {
@@ -2623,7 +3061,7 @@ Work|Gmail|gmail|EA4335`;
   document.getElementById('toolsCount').textContent = tools.length + '+ tools';
 
   const tile = t => '<div class="tool" tabindex="0" role="img" aria-label="' + t.n + '" data-n="' + t.n + '" data-c="' + CATS[t.c] + '" style="--c:#' + t.h + '">' +
-    '<img loading="lazy" alt="' + t.n + '" src="https://cdn.simpleicons.org/' + t.s + '/' + t.h + '"></div>';
+    '<img loading="lazy" decoding="async" alt="' + t.n + '" src="https://cdn.simpleicons.org/' + t.s + '/' + t.h + '"></div>';
 
   function render(key) {
     const list = key === 'all' ? tools : tools.filter(t => t.c === key);
@@ -2633,7 +3071,7 @@ Work|Gmail|gmail|EA4335`;
       let base = list.slice(r * size, (r + 1) * size);
       while (base.length && base.length < 10) base = base.concat(base);
       const one = base.map(tile).join('');
-      html += '<div class="marquee' + (r % 2 ? ' rev' : '') + '"><div class="track" style="--dur:' + Math.round(base.length * 2.8) + 's">' + one + one + one + one + '</div></div>';
+      html += '<div class="marquee' + (r % 2 ? ' rev' : '') + '"><div class="track" style="--dur:' + Math.round(base.length * 2.8) + 's">' + one + one + '</div></div>';
     }
     rowsEl.innerHTML = html;
   }
@@ -2646,6 +3084,9 @@ Work|Gmail|gmail|EA4335`;
     render(b.dataset.k);
   });
   render('Video');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => rowsEl.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '60px' }).observe(rowsEl);
+  }
 
   rowsEl.addEventListener('error', e => {
     if (e.target.tagName !== 'IMG') return;
@@ -2672,6 +3113,128 @@ Work|Gmail|gmail|EA4335`;
   rowsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { const t = e.target.closest('.tool'); if (t) { show(t); hideT = setTimeout(hide, 1600); } } });
   addEventListener('scroll', hide, { passive: true });
 })();
+</script>
+<style id="upgrade">
+/* Follow Me */
+.fm .fm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fm .fm-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding:18px 8px 14px;text-align:center;font:inherit;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(145deg,#303030,#292929);border:1px solid var(--outline-200);border-radius:var(--radius-lg);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s,border-color .2s}
+.fm .fm-card::before,.fm .fm-card::after,.fm .fm-go{content:none;display:none}
+.fm .fm-ic{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:21px;color:#fff;background:linear-gradient(135deg,var(--b),var(--b2))}
+.fm .fm-txt{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;text-align:center}
+.fm .fm-txt strong{font-size:13px}
+.fm .fm-txt small{font-size:11px;color:var(--text-grey200);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm .fm-card:hover,.fm .fm-card:focus-visible{transform:translateY(-3px);border-color:var(--green)}
+@media(max-width:520px){.fm .fm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Skills: portfolio greys and green */
+.sk [style*="--c"]:not(.tool),.sk .sk-tab,.sk .sk-panel{--c:var(--green)!important}
+.sk .sk-console{background:var(--bg-300);border:1px solid var(--outline-200);box-shadow:none}
+.sk .sk-console::before,.sk .sk-corner{display:none}
+.sk .sk-status{color:var(--green);background:var(--green-bg);border-color:transparent}
+.sk .sk-pulse{background:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
+.sk .sk-tab:not(.active){background:linear-gradient(145deg,#303030,#292929);border-color:var(--outline-200)}
+.sk .sk-tab.active{background:var(--green-bg);border-color:var(--green)}
+
+/* Bottom navbar on phones and tablets */
+@media (max-width:1024px),(pointer:coarse){
+  .nav-wrapper{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 16px))}
+  .nav{height:64px;padding:0 6px;gap:4px;border-radius:22px;border-color:var(--outline-200);box-shadow:0 12px 32px rgba(0,0,0,.55)}
+  .nav-links{flex:1;min-width:0;gap:0;justify-content:space-between}
+  .nav .nav-link{flex:1;min-width:0;width:auto;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;text-decoration:none}
+  .nav .nav-label{display:block;position:static;opacity:1;transform:none;font-size:9.5px;line-height:1;font-weight:600}
+  .nav .nav-link.active{color:var(--green)}
+  .nav-indicator{left:0;top:0;border-radius:16px;background:var(--green-bg);transition:transform .25s,width .25s}
+  .nav-indicator.no-anim{transition:none}
+  .nav-hover-indicator,.nav .nav-link::after{display:none}
+  .nav .nav-link svg{width:22px;height:22px}
+  .nav .nav-link i{font-size:18px}
+  .nav-right{gap:0}
+  .nav .hire-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}
+  .nav .hire-text,.nav .plus-icon{display:none}
+  .nav .hire-ico{display:block}
+  .music-pop{top:auto;bottom:calc(100% + 8px)}
+  .page-wrapper{padding-top:10px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .wa-launcher{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  .wa-panel{z-index:200}
+  body:has(input:not([type=range]):focus,textarea:focus) .nav-wrapper{display:none}
+}
+@media(max-width:380px){.nav .hire-btn{width:34px;height:34px}}
+
+/* Voice assistant */
+.va-bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg-300);border-top:1px solid var(--outline-300)}
+.va-bar select,.va-bar button{height:32px;min-width:0;border-radius:8px;border:1px solid var(--outline-200);background:var(--bg-400);color:#fff;font:600 12px Inter,sans-serif;padding:0 8px}
+.va-bar select{flex:1}
+.va-bar button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+#waForm .va-mic.on{background:#e5484d;color:#fff}
+/* Icons only on every device */
+.nav .nav-label{display:none!important}
+/* Desktop top navbar with hover names */
+@media (min-width:1025px) and (pointer:fine){
+  .nav .nav-link{width:44px;height:44px;text-decoration:none;transform:none}
+  .nav .nav-link.active{color:var(--green);opacity:1;transform:none}
+  .nav .nav-link:hover{opacity:1;transform:none}
+  .nav .nav-link svg{width:22px;height:22px}
+  .nav .nav-link i{font-size:18px}
+  .nav .nav-link::after{content:attr(data-tooltip);display:block;position:absolute;top:calc(100% + 12px);bottom:auto;left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#101010;border:1px solid var(--outline-200);color:#fff;font:600 12px/1.2 Inter,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
+  .nav .nav-link:hover::after,.nav .nav-link:focus-visible::after{opacity:1;visibility:visible}
+  .nav-indicator,.nav-hover-indicator{left:0;top:0;transition:transform .25s,width .25s,opacity .18s}
+  .nav-indicator{background:var(--green-bg)}
+  .nav-indicator.no-anim,.nav-hover-indicator.no-anim{transition:none}
+}
+/* Icon-only navbar */
+.nav .nav-label{display:none!important}
+.nav .nav-link svg,.nav .hire-ico{width:21px;height:21px;flex:none}
+@media (min-width:1025px) and (pointer:fine){
+  .nav-wrapper{width:var(--card-w,560px)}
+  .nav .nav-links{flex:1;justify-content:space-evenly;margin-right:8px}
+  .nav .nav-link{width:44px;height:44px;padding:0;justify-content:center}
+  .nav .nav-link::after{display:block;content:attr(data-tooltip);position:absolute;top:calc(100% + 12px);bottom:auto;left:50%;transform:translateX(-50%);width:auto;height:auto;padding:6px 10px;border-radius:8px;background:#101010;border:1px solid var(--outline-200);color:#fff;font:600 12px Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .nav .nav-link:hover::after,.nav .nav-link:focus-visible::after{opacity:1}
+}
+@media (min-width:1025px) and (pointer:fine){.nav .hire-ico{display:none}}
+</style>
+<script>
+(function(){
+  const form=document.getElementById('waForm'),input=document.getElementById('waInput'),body=document.getElementById('waBody');
+  if(!form||!body)return;
+  const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const bar=document.createElement('div');bar.className='va-bar';
+  bar.innerHTML='<button type="button" aria-pressed="false"><i class="fas fa-volume-high"></i> Read aloud</button><select aria-label="Speaking language"><option value="en-US">English</option><option value="ne-NP">नेपाली</option><option value="hi-IN">हिन्दी</option></select><select aria-label="Assistant voice"><option value="">Default voice</option></select>';
+  form.before(bar);
+  const [lang,voice]=bar.querySelectorAll('select'),toggle=bar.querySelector('button');
+  let on=false;
+  const setOn=v=>{on=v;toggle.setAttribute('aria-pressed',v);if(!v&&synth)synth.cancel();};
+  toggle.onclick=()=>setOn(!on);
+  if(!synth){toggle.hidden=voice.hidden=true;}
+  const fill=()=>{const code=lang.value.slice(0,2);voice.length=1;synth.getVoices().filter(v=>v.lang.startsWith(code)).forEach(v=>voice.add(new Option(v.name,v.name)));};
+  if(synth){fill();synth.addEventListener('voiceschanged',fill);lang.addEventListener('change',fill);}
+  new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(n=>{
+    if(!on||!synth||!n.classList||!n.classList.contains('bot')||n.classList.contains('typing-wrap'))return;
+    const u=new SpeechSynthesisUtterance(n.textContent.replace(/\p{Extended_Pictographic}/gu,''));
+    const v=synth.getVoices().find(x=>x.name===voice.value);
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang=/[\u0900-\u097F]/.test(u.text)?'ne-NP':'en-US';
+    synth.speak(u);
+  }))).observe(body,{childList:true});
+  document.addEventListener('click',e=>{if(e.target.closest('.wa-close'))setOn(false);});
+  if(!SR)return;
+  const mic=document.createElement('button');mic.type='button';mic.className='va-mic';mic.setAttribute('aria-label','Speak your message');mic.innerHTML='<i class="fas fa-microphone"></i>';
+  input.after(mic);
+  let rec=null;
+  mic.onclick=()=>{
+    if(rec){rec.stop();return;}
+    if(synth){synth.cancel();setOn(true);}
+    rec=new SR();rec.lang=lang.value;rec.interimResults=true;
+    mic.classList.add('on');
+    rec.onresult=e=>{input.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)form.requestSubmit();};
+    rec.onerror=e=>{input.placeholder=e.error==='not-allowed'?'Allow microphone access to talk':'Didn’t catch that, try again';};
+    rec.onend=()=>{mic.classList.remove('on');rec=null;};
+    rec.start();
+  };
+})();
+</script>
+<script>
+(function(){const c=document.querySelector('.main-card'),w=document.querySelector('.nav-wrapper');
+if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--card-w',c.offsetWidth+'px')).observe(c);})();
 </script>
 </body>
 </html>
