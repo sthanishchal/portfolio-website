@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.nishchalshrestha.com.np/sitemap.xml
