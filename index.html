@@ -1472,6 +1472,34 @@ button,a{touch-action:manipulation}
 </head>
 
 <body>
+<script>
+(function(){
+  var s=window.speechSynthesis, run=0, left=0, keep=[];
+  function duck(v){var m=document.getElementById('bgMusic'); if(!m)return; if(v){if(m.dataset.v===undefined){m.dataset.v=m.volume;m.volume=m.volume*.2}}else if(m.dataset.v!==undefined){m.volume=+m.dataset.v;delete m.dataset.v}}
+  window.nsStop=function(){run++;left=0;keep=[];if(s)s.cancel();duck(false)};
+  window.nsSay=function(text,o){
+    if(!s)return; o=o||{}; if(!o.add)nsStop();
+    var id=run, clean=text.replace(/\p{Extended_Pictographic}/gu,'');
+    var parts=clean.match(/[^.!?।\n]{1,160}(?:[.!?।]+|\s|$)/g)||[clean];
+    parts=parts.filter(function(p){return p.trim()});
+    if(!parts.length){if(o.done)o.done();return}
+    var all=s.getVoices(), f=function(c){return all.filter(function(v){return v.lang.toLowerCase().replace('_','-').indexOf(c)===0})};
+    var list=f(o.lang.slice(0,2)); if(!list.length&&o.lang==='ne-NP')list=f('hi');
+    var voice=all.find(function(v){return v.name===o.voice})||list[0], mine=parts.length;
+    left+=mine;
+    var go=function(){ if(id!==run)return; duck(true); s.resume();
+      parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p); u.lang=voice?voice.lang:o.lang; if(voice)u.voice=voice; u.rate=o.rate||1;
+        u.onend=u.onerror=function(){if(id!==run)return; if(!--left){duck(false);keep=[]} if(!--mine&&o.done)o.done()};
+        keep.push(u); s.speak(u)});
+    };
+if(!s.speaking&&!s.pending)go(); else setTimeout(go,o.add?0:90);
+  };
+  /* iPhones only allow speech after a tap has started it once */
+  addEventListener('click',function(){if(s){var u=new SpeechSynthesisUtterance(' ');u.volume=0;s.speak(u)}},{once:true,capture:true});
+  addEventListener('pagehide',nsStop);
+})();
+</script>
+
 <div id="intro" aria-hidden="true">
   <div class="in-mark">
     <svg viewBox="0 0 120 120"><circle class="in-ring-bg" cx="60" cy="60" r="56"/><circle class="in-ring" cx="60" cy="60" r="56" pathLength="100"/></svg>
@@ -2414,6 +2442,30 @@ button,a{touch-action:manipulation}
         </div>
       </div>
     </section>
+    <!-- ── PAYMENTS ── -->
+    <section class="section-card" id="pay">
+      <div class="section-card-inner">
+        <div class="section-label"><div class="role-dot"></div> Payments</div>
+        <p class="pay-lead">Scan a QR or copy the details. Check that the name reads Nishchal Kumar Shrestha before you pay.</p>
+        <div class="product-list">
+          <button type="button" class="product-item" data-pay="eSewa" data-qr="qr-esewa.png" data-num="9812311177" data-label="eSewa ID" aria-haspopup="dialog">
+            <div class="brand-logo" style="background:#60bb4622;border-color:#60bb4666;"><i class="fas fa-wallet" style="color:#60bb46;"></i></div>
+            <div class="product-info"><div class="product-name">eSewa</div><div class="product-sub">eSewa ID: 9812311177</div></div>
+            <div class="product-tag">Show QR</div>
+          </button>
+          <button type="button" class="product-item" data-pay="Khalti" data-qr="qr-khalti.png" data-num="9812311177" data-label="Khalti ID" aria-haspopup="dialog">
+            <div class="brand-logo" style="background:#9b6dd622;border-color:#9b6dd666;"><i class="fas fa-mobile-screen" style="color:#9b6dd6;"></i></div>
+            <div class="product-info"><div class="product-name">Khalti</div><div class="product-sub">Khalti ID: 9812311177</div></div>
+            <div class="product-tag">Show QR</div>
+          </button>
+          <button type="button" class="product-item" data-pay="Nepal Bank" data-qr="qr-nepalbank.png" data-num="01613007941671000001" data-label="Account" aria-haspopup="dialog">
+            <div class="brand-logo" style="background:#4a7dff22;border-color:#4a7dff66;"><i class="fas fa-building-columns" style="color:#4a7dff;"></i></div>
+            <div class="product-info"><div class="product-name">Nepal Bank</div><div class="product-sub">Account: 01613007941671000001</div></div>
+            <div class="product-tag">Show QR</div>
+          </button>
+        </div>
+      </div>
+    </section>
     <!-- ── SUPPORT ── -->
     <section class="section-card">
       <div class="section-card-inner">
@@ -2463,6 +2515,54 @@ button,a{touch-action:manipulation}
           </script>
 
 
+<dialog class="pay-dlg" id="payDlg" aria-labelledby="payTitle">
+  <button type="button" class="pay-x" id="payClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+  <h2 id="payTitle"></h2>
+  <img id="payImg" alt="" width="260" height="260">
+  <strong>Nishchal Kumar Shrestha</strong>
+  <p id="payNum"></p>
+  <div class="pay-actions">
+    <button type="button" class="btn-secondary" id="payCopy"></button>
+    <a class="btn-secondary" id="paySave">Save QR</a>
+  </div>
+  <small>On this phone? Save the QR, then upload it from your payment app's scanner.</small>
+</dialog>
+<style>
+.pay-lead{font-size:13px;line-height:155%;color:var(--text-grey200);margin:0 0 12px}
+#pay .product-sub{overflow-wrap:anywhere}
+.pay-dlg{box-sizing:border-box;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:22px;text-align:center;color:var(--text-white);background:var(--bg-300);border:1px solid var(--outline-200);border-radius:var(--radius-lg)}
+.pay-dlg[open]{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pay-dlg::backdrop{background:rgba(0,0,0,.75)}
+.pay-dlg h2{font-size:18px;margin:0}
+.pay-dlg img{width:100%;max-width:260px;height:auto;background:#fff;padding:8px;border-radius:var(--radius-md)}
+.pay-dlg p{margin:0;font-size:13px;color:var(--text-grey100);overflow-wrap:anywhere;user-select:all}
+.pay-dlg small{font-size:11px;color:var(--text-grey200)}
+.pay-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pay-actions a{text-decoration:none}
+.pay-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--outline-200);background:var(--bg-400);color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var d=document.getElementById('payDlg'), $=function(i){return document.getElementById(i)}, num='';
+  document.querySelectorAll('[data-pay]').forEach(function(b){b.addEventListener('click',function(){
+    var s=b.dataset; num=s.num;
+    $('payTitle').textContent='Pay with '+s.pay;
+    $('payImg').src=s.qr; $('payImg').alt=s.pay+' payment QR code';
+    $('payNum').textContent=s.label+': '+num;
+    $('payCopy').textContent='Copy '+(s.label==='Account'?'account number':'ID');
+    $('paySave').href=s.qr; $('paySave').download='nishchal-'+s.qr;
+    d.showModal();
+  })});
+  $('payCopy').addEventListener('click',function(){
+    var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(num):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Press and hold the number to copy'});
+  });
+  $('payClose').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  addEventListener('hashchange',function(){if(d.open)d.close()});
+})();
+</script>
+
 <!-- ── WHATSAPP ASSISTANT ── -->
 <button class="wa-launcher" id="waLauncher" aria-label="Chat on WhatsApp" aria-expanded="false"><i class="fab fa-whatsapp w"></i><i class="fas fa-xmark x"></i><span class="badge"></span></button>
 <div class="wa-teaser" id="waTeaser"><span>👋 Have a project in mind? Let's chat!</span><button id="waTeaserX" aria-label="Dismiss">×</button></div>
@@ -2476,6 +2576,7 @@ button,a{touch-action:manipulation}
     <button class="assistant-tab active" id="chatTab" type="button" role="tab" aria-selected="true"><i class="fas fa-comments"></i> Chat</button>
     <button class="assistant-tab" id="shayariTab" type="button" role="tab" aria-selected="false"><i class="fas fa-feather-pointed"></i> Shayari</button>
     <button class="assistant-tab" id="promptTab" type="button" role="tab" aria-selected="false"><i class="fas fa-wand-magic-sparkles"></i> Prompts</button>
+    <button class="assistant-tab" id="moviesTab" type="button" role="tab" aria-selected="false"><i class="fas fa-film"></i> Movies</button>
   </div>
   <div class="assistant-view active" id="chatView">
     <div class="wa-body" id="waBody" aria-live="polite"></div>
@@ -2484,7 +2585,8 @@ button,a{touch-action:manipulation}
       <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
     </form>
   </div>
-  <section class="assistant-view shayari-view" id="shayariView" aria-label="Shayari Studio">
+  <section class="assistant-view ax" id="moviesView" aria-label="Upcoming movies and series"><div class="ax-f"><button type="button" data-l="ne" aria-pressed="true">Kollywood</button><button type="button" data-l="hi" aria-pressed="false">Bollywood</button><button type="button" data-l="en" aria-pressed="false">Hollywood</button><button type="button" data-l="tv" aria-pressed="false">Series</button></div><div id="axList"></div></section>
+<section class="assistant-view shayari-view" id="shayariView" aria-label="Shayari Studio">
     <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-feather-pointed"></i></span><div><strong>Shayari Studio</strong><small>Express what words cannot.</small></div></div>
     <label class="shayari-label" for="shayariLanguage">Language</label>
     <select id="shayariLanguage" class="shayari-select"><option value="ne">नेपाली · Nepali</option><option value="hi">हिन्दी · Hindi</option><option value="en">English</option></select>
@@ -3168,10 +3270,10 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
 
   /* Assistant view switcher */
   const assistantTabs = {
-    chat: $('#chatTab'), shayari: $('#shayariTab'), prompt: $('#promptTab')
+    chat: $('#chatTab'), shayari: $('#shayariTab'), prompt: $('#promptTab'), movies: $('#moviesTab')
   };
   const assistantViews = {
-    chat: $('#chatView'), shayari: $('#shayariView'), prompt: $('#promptView')
+    chat: $('#chatView'), shayari: $('#shayariView'), prompt: $('#promptView'), movies: $('#moviesView')
   };
   const switchAssistantView = which => {
     Object.entries(assistantTabs).forEach(([key, tab]) => {
@@ -3724,26 +3826,27 @@ Work|Gmail|gmail|EA4335`;
   form.before(bar);
   const [lang,voice]=bar.querySelectorAll('select'),toggle=bar.querySelector('button');
   let on=false;
-  const setOn=v=>{on=v;toggle.setAttribute('aria-pressed',v);if(!v&&synth)synth.cancel();};
+  const setOn=v=>{on=v;toggle.setAttribute('aria-pressed',v);if(!v)nsStop();};
   toggle.onclick=()=>setOn(!on);
   if(!synth){toggle.hidden=voice.hidden=true;}
   const fill=()=>{const code=lang.value.slice(0,2);voice.length=1;synth.getVoices().filter(v=>v.lang.startsWith(code)).forEach(v=>voice.add(new Option(v.name,v.name)));};
   if(synth){fill();synth.addEventListener('voiceschanged',fill);lang.addEventListener('change',fill);}
   new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(n=>{
     if(!on||!synth||!n.classList||!n.classList.contains('bot')||n.classList.contains('typing-wrap'))return;
-    const u=new SpeechSynthesisUtterance(n.textContent.replace(/\p{Extended_Pictographic}/gu,''));
-    const v=synth.getVoices().find(x=>x.name===voice.value);
-    if(v){u.voice=v;u.lang=v.lang;}else u.lang=/[\u0900-\u097F]/.test(u.text)?'ne-NP':'en-US';
-    synth.speak(u);
+    nsSay(n.textContent,{add:true,lang:/[\u0900-\u097F]/.test(n.textContent)?(lang.value==='hi-IN'?'hi-IN':'ne-NP'):'en-US',voice:voice.value});
   }))).observe(body,{childList:true});
   document.addEventListener('click',e=>{if(e.target.closest('.wa-close'))setOn(false);});
+  const panel=document.getElementById('waPanel');
+  document.addEventListener('click',e=>{if(e.target.closest('.wa-launcher,.wa-teaser,[onclick*="openChat"]')&&!panel.classList.contains('open')&&synth)setOn(true);},true);
+  panel.querySelector('.wa-head img').addEventListener('click',()=>setOn(!on));
+  new MutationObserver(()=>{if(!panel.classList.contains('open'))setOn(false);}).observe(panel,{attributes:true,attributeFilter:['class']});
   if(!SR)return;
   const mic=document.createElement('button');mic.type='button';mic.className='va-mic';mic.setAttribute('aria-label','Speak your message');mic.innerHTML='<i class="fas fa-microphone"></i>';
   input.after(mic);
   let rec=null;
   mic.onclick=()=>{
     if(rec){rec.stop();return;}
-    if(synth){synth.cancel();setOn(true);}
+    if(synth){nsStop();setOn(true);}
     rec=new SR();rec.lang=lang.value;rec.interimResults=true;
     mic.classList.add('on');
     rec.onresult=e=>{input.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)form.requestSubmit();};
@@ -3792,18 +3895,14 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
   let text='', textLang='ne', current=null;
   const voicesFor=l=>{const all=synth?synth.getVoices():[], find=c=>all.filter(v=>v.lang.toLowerCase().startsWith(c)); const own=find(l); return own.length?own:(l==='ne'?find('hi'):[]);};
   const fill=()=>{const list=voicesFor(textLang); voice.innerHTML=''; voice.add(new Option('Default voice','')); list.forEach(v=>voice.add(new Option(v.name,v.name)));};
-  const stop=()=>{current=null; if(synth)synth.cancel(); play.textContent='▶ Listen'; result.classList.remove('speaking');};
+  const stop=()=>{current=null; nsStop(); play.textContent='▶ Listen'; result.classList.remove('speaking');};
   function speak(){
     if(!synth||!text)return;
     stop();
-    const u=new SpeechSynthesisUtterance(text.replace(/[“”—]/g,', '));
-    const list=voicesFor(textLang), v=list.find(x=>x.name===voice.value)||list[0];
-    u.lang=v?v.lang:{ne:'ne-NP',hi:'hi-IN',en:'en-US'}[textLang]; if(v)u.voice=v;
-    u.rate=+q('.sv-rate').value;
-    msg.textContent=!v&&textLang!=='en'?'Your device may not have a voice for this language. Add one in its text-to-speech settings.':'';
-    current=u; play.textContent='■ Stop'; result.classList.add('speaking');
-    u.onend=u.onerror=()=>{if(current===u){current=null;play.textContent='▶ Listen';result.classList.remove('speaking');}};
-    synth.speak(u);
+    const code={ne:'ne-NP',hi:'hi-IN',en:'en-US'}[textLang];
+    msg.textContent=!voicesFor(textLang).length&&textLang!=='en'?'No voice for this language on this device. Add one in text-to-speech settings.':'';
+    const id=current={}; play.textContent='■ Stop'; result.classList.add('speaking');
+    nsSay(text.replace(/[“”—]/g,', '),{lang:code,voice:voice.value,rate:+q('.sv-rate').value,done:()=>{if(current===id){current=null;play.textContent='▶ Listen';result.classList.remove('speaking');}}});
   }
   play.onclick=()=>current?stop():speak();
   new MutationObserver(()=>{
@@ -3817,7 +3916,7 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
     try{ if(navigator.share)await navigator.share({text}); else{await navigator.clipboard.writeText(text);msg.textContent='Copied, ready to paste.';} }catch(e){}
   };
   gen.addEventListener('click',()=>{gen.textContent='✨ Create another';});
-  ['chatTab','promptTab','waClose','waLauncher'].forEach(id=>$(id).addEventListener('click',stop));
+  ['chatTab','promptTab','moviesTab','waClose','waLauncher'].forEach(id=>$(id).addEventListener('click',stop));
   addEventListener('keydown',e=>{if(e.key==='Escape')stop();});
 
   /* ── Chat tools ── */
@@ -3982,6 +4081,73 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
   setTimeout(ready, 2600);          /* don't wait on slow third-party files */
   setTimeout(finish, 5000);         /* hard failsafe */
   addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
+})();
+</script>
+<style>
+.nav{background:rgba(33,33,33,.78)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.1)!important;border-radius:999px!important;box-shadow:0 10px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.nav .nav-link,.nav-indicator{border-radius:999px!important}
+.nav .nav-link{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nav .nav-link:active svg,.nav .nav-link:active .nav-ico{transform:scale(.86)}
+.nav .nav-link:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+img,video,iframe{max-width:100%}
+.wa-panel{max-height:calc(100dvh - 100px)}
+.assistant-view.active{min-height:0}
+.prompt-view.active,.shayari-view.active{overflow-y:auto;overscroll-behavior:contain}
+@media (pointer:coarse){.wa-panel input,.wa-panel textarea,.wa-panel select{font-size:16px!important}}
+@media (prefers-reduced-motion:reduce){.nav *{transition:none!important}}
+</style>
+<style>@media (max-width:600px){#pmCats{display:flex;overflow-x:auto;scrollbar-width:none}#pmCats .pm-cat{flex:0 0 86px}}</style>
+<script>document.getElementById('pmEx').addEventListener('click',function(e){if(e.target.closest('.pm-chip'))setTimeout(function(){document.getElementById('pmOut').scrollIntoView({block:'nearest',behavior:'smooth'})},200)});</script>
+<style>
+.assistant-tabs{overflow-x:auto;scrollbar-width:none;gap:4px}
+.assistant-tabs .assistant-tab{flex:1 0 auto;min-width:62px;white-space:nowrap}
+.ax{overflow-y:auto;padding:14px;flex-direction:column;gap:10px;min-height:0;flex:1}
+.ax p{margin:0;font-size:12px;color:var(--text-grey200)}
+.ax-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-bottom:8px;border:1px solid var(--outline-200);border-radius:var(--radius-md);background:var(--bg-300);color:#fff;text-decoration:none;flex:none}
+.ax-row small{display:block;margin-top:3px;font-size:11px;color:var(--text-grey200)}
+.ax-row>i{color:var(--green);font-size:12px}
+.ax-f{display:flex;gap:6px;flex:none}
+.ax-f button{flex:1;padding:9px;border-radius:999px;border:1px solid var(--outline-200);background:none;color:var(--text-grey100);font:600 12px inherit;cursor:pointer}
+.ax-f button[aria-pressed=true]{background:var(--green-bg);color:var(--green);border-color:transparent}
+.nav{box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.nav .nav-link{min-width:44px;min-height:44px;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s,color .2s}
+.nav .nav-link:active{transform:scale(.9)}
+.nav .nav-link.active,.nav .nav-link[aria-current=page]{background:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.nav .nav-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.section-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:reduce){.nav .nav-link{transition:none}}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* dates checked 22 Dec 2026; past ones hide themselves */
+var M={ne:[['Maya Bhanekai Yestai Hola','2027-01-29'],['Yanimaya','2027-02-19'],['Shubha Bibaha','2027-03-05'],['A Mero Hajur 5','2027-04-14']],
+hi:[['King','2026-12-24'],['Golmaal 5','2027-01-08'],['Love & War','2027-01-21']],
+en:[['The Legend of Zelda','2027-04-30'],['Star Wars: Starfighter','2027-05-28'],['Spider-Man: Beyond the Spider-Verse','2027-06-18'],['Shrek 5','2027-06-30'],['Man of Tomorrow','2027-07-09'],['A Minecraft Movie 2','2027-07-23'],['Frozen III','2027-11-24'],['Avengers: Secret Wars','2027-12-17']]};
+M.tv=[['Harry Potter and the Philosopher’s Stone','2026-12-25']];
+var more={tv:'https://www.imdb.com/chart/tvmeter/',ne:'https://showghar.com/',hi:'https://www.imdb.com/calendar/?region=IN',en:'https://www.imdb.com/calendar/?region=US'};
+function row(n,s,u){return '<a class="ax-row" target="_blank" rel="noopener noreferrer" href="'+u+'"><span><b>'+n+'</b><small>'+s+'</small></span><i class="fas fa-arrow-up-right-from-square"></i></a>'}
+function show(l){
+ var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kathmandu'});
+ $('axList').innerHTML=M[l].filter(function(m){return m[1]>=today}).map(function(m){
+  return row(m[0].replace('&','&amp;'),new Date(m[1]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'https://www.youtube.com/results?search_query='+encodeURIComponent(m[0]+' official trailer'))}).join('')+row('See all releases','Latest dates',more[l])+(l==='tv'?row('New on Netflix India','Series coming in 2027','https://www.whats-on-netflix.com/coming-soon/new-indian-netflix-original-movies-and-series-coming-to-netflix-in-2027/'):'');
+ document.querySelectorAll('.ax-f button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+}
+document.querySelectorAll('.ax-f button').forEach(function(b){b.onclick=function(){show(b.dataset.l)}});
+show('ne');
+/* voice on when the assistant opens or its photo is tapped */
+var panel=$('waPanel'),was=false;
+function voiceOn(){
+ var t=document.querySelector('.va-bar button'); if(!t||!window.speechSynthesis)return;
+ if(t.getAttribute('aria-pressed')!=='true')t.click();
+ nsSay("Hi, I am Nishchal's assistant. How can I help?",{lang:'en-US'});
+}
+addEventListener('click',function(){was=panel.classList.contains('open')},true);
+addEventListener('click',function(e){
+ var open=panel.classList.contains('open');
+ if(open&&(!was||e.target.closest('.wa-head img')))voiceOn();
+ if(!open&&was&&window.nsStop)nsStop();
+});
 })();
 </script>
 </body>
