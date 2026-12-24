@@ -1,21 +1,30 @@
 # Nishchal Shrestha — Portfolio
 
-Personal portfolio: https://www.nishchalshrestha.com.np/
+Personal portfolio of a UI/UX designer and web developer from Dharan, Nepal.
+**Live:** https://www.nishchalshrestha.com.np/
 
-Single-page site (hash routes: `#/projects`, `#/experience`, `#/about`, `#/skills`, `#/contact`). No build step.
+## Features
+- Hash-routed single page: projects, experience, about, skills and contact
+- Assistant with chat tools, voice, shayari and a prompt maker
+- Nepali calendar with festivals, arcade games, music player and snow effect
+- Responsive layout for phone, tablet and desktop
 
-## Files
-- `index.html` — the whole site (HTML, CSS, JS)
-- `profile.png` — social-share image
-- `profile-avatar.webp`, `profile-about.webp` — hero and About photos
-- `qr-esewa.png`, `qr-khalti.png`, `qr-nepalbank.png` — payment QR codes
-- `music.mp3` — background music
-- `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` — icons / install
-- `robots.txt`, `sitemap.xml` — search engines
-- `CNAME` — custom domain for GitHub Pages
+## Tech
+HTML, CSS and vanilla JavaScript. No framework and no build step.
+
+## Structure
+```
+index.html   page markup
+css/         styles
+js/          one file per feature
+*.png *.webp *.mp3   images and audio
+```
+
+## Run locally
+```
+python3 -m http.server 8000
+```
+Then open http://localhost:8000.
 
 ## Deploy
-Upload everything in this folder to the root of the GitHub Pages repo.
-
-## Extras
-Snow (❄ in the Arcade header), arcade games, and a quick menu on Ctrl+K / Cmd+K.
+Push the folder contents to the root of the GitHub Pages repository.
