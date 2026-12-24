@@ -2576,7 +2576,6 @@ if(!s.speaking&&!s.pending)go(); else setTimeout(go,o.add?0:90);
     <button class="assistant-tab active" id="chatTab" type="button" role="tab" aria-selected="true"><i class="fas fa-comments"></i> Chat</button>
     <button class="assistant-tab" id="shayariTab" type="button" role="tab" aria-selected="false"><i class="fas fa-feather-pointed"></i> Shayari</button>
     <button class="assistant-tab" id="promptTab" type="button" role="tab" aria-selected="false"><i class="fas fa-wand-magic-sparkles"></i> Prompts</button>
-    <button class="assistant-tab" id="moviesTab" type="button" role="tab" aria-selected="false"><i class="fas fa-film"></i> Movies</button>
   </div>
   <div class="assistant-view active" id="chatView">
     <div class="wa-body" id="waBody" aria-live="polite"></div>
@@ -2585,13 +2584,12 @@ if(!s.speaking&&!s.pending)go(); else setTimeout(go,o.add?0:90);
       <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
     </form>
   </div>
-  <section class="assistant-view ax" id="moviesView" aria-label="Upcoming movies and series"><div class="ax-f"><button type="button" data-l="ne" aria-pressed="true">Kollywood</button><button type="button" data-l="hi" aria-pressed="false">Bollywood</button><button type="button" data-l="en" aria-pressed="false">Hollywood</button><button type="button" data-l="tv" aria-pressed="false">Series</button></div><div id="axList"></div></section>
 <section class="assistant-view shayari-view" id="shayariView" aria-label="Shayari Studio">
     <div class="shayari-intro"><span class="shayari-mark"><i class="fas fa-feather-pointed"></i></span><div><strong>Shayari Studio</strong><small>Express what words cannot.</small></div></div>
     <label class="shayari-label" for="shayariLanguage">Language</label>
     <select id="shayariLanguage" class="shayari-select"><option value="ne">नेपाली · Nepali</option><option value="hi">हिन्दी · Hindi</option><option value="en">English</option></select>
     <label class="shayari-label" for="shayariMood">Mood / Style</label>
-    <select id="shayariMood" class="shayari-select"><option value="love">Love &amp; Romance</option><option value="sad">Sad &amp; Heart-touching</option><option value="life">Life &amp; Motivation</option><option value="friendship">Friendship</option><option value="attitude">Attitude</option><option value="hope">Hope &amp; Dreams</option></select>
+    <select id="shayariMood" class="shayari-select"><option value="love">Love &amp; Romance</option><option value="sad">Sad &amp; Heart-touching</option><option value="life">Life &amp; Motivation</option><option value="friendship">Friendship</option><option value="attitude">Attitude</option><option value="hope">Hope &amp; Dreams</option><option value="mother">Mother (आमा)</option><option value="birthday">Birthday wishes</option><option value="morning">Good morning</option></select>
     <label class="shayari-label" for="shayariPrompt">What should it be about?</label>
     <textarea id="shayariPrompt" class="shayari-prompt" rows="3" maxlength="240" placeholder="E.g. अधुरो प्रेम, आमाको माया, long-distance love…"></textarea>
     <button type="button" class="shayari-generate" id="shayariGenerate"><i class="fas fa-wand-magic-sparkles"></i> Create Shayari</button>
@@ -3270,10 +3268,10 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
 
   /* Assistant view switcher */
   const assistantTabs = {
-    chat: $('#chatTab'), shayari: $('#shayariTab'), prompt: $('#promptTab'), movies: $('#moviesTab')
+    chat: $('#chatTab'), shayari: $('#shayariTab'), prompt: $('#promptTab')
   };
   const assistantViews = {
-    chat: $('#chatView'), shayari: $('#shayariView'), prompt: $('#promptView'), movies: $('#moviesView')
+    chat: $('#chatView'), shayari: $('#shayariView'), prompt: $('#promptView')
   };
   const switchAssistantView = which => {
     Object.entries(assistantTabs).forEach(([key, tab]) => {
@@ -3288,6 +3286,15 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
 
 /* ═══════ PROMPT MAKER — runs fully on the device ═══════ */
   const PM = {
+study:{name:"Study",icon:"fa-graduation-cap",ph:"e.g. Photosynthesis for my exam",ex:["Explain Newton\u2019s laws", "Fractions for a 10 year old"],f:[["Level", ["School", "+2", "Bachelor", "Beginner adult"]], ["Answer in", ["English", "Nepali", "Hindi"]]],
+boost:['include a real-life example','end with a short checklist','point out common mistakes','give a simpler alternative'],
+build:(t,v,l)=>['Act as a patient teacher. Help me with: %t','Level: %0. Answer in: %1.'].concat(l>0?["Explain step by step with everyday examples."]:[],l>1?["Then quiz me with 5 questions, one at a time, and correct my answers."]:[])},
+career:{name:"Job & CV",icon:"fa-briefcase",ph:"e.g. Cover letter for a junior developer job",ex:["CV summary for a fresher", "Prepare me for a bank interview"],f:[["Tone", ["Professional", "Confident", "Friendly"]], ["Experience", ["Fresher", "1-3 years", "4+ years"]]],
+boost:['include a real-life example','end with a short checklist','point out common mistakes','give a simpler alternative'],
+build:(t,v,l)=>['Act as an experienced recruiter. Help me with: %t','Tone: %0. Experience: %1.'].concat(l>0?["Ask me for any missing details before writing. Do not invent experience."]:[],l>1?["Give two versions and explain which is stronger and why."]:[])},
+business:{name:"Business",icon:"fa-store",ph:"e.g. Momo shop near a college",ex:["Marketing plan for a clothing store", "Home bakery pricing"],f:[["Budget", ["Very small", "Medium", "Large"]], ["Goal", ["Get customers", "Raise profit", "Launch"]]],
+boost:['include a real-life example','end with a short checklist','point out common mistakes','give a simpler alternative'],
+build:(t,v,l)=>['Act as a practical small-business advisor in Nepal. Help me with: %t','Budget: %0. Goal: %1.'].concat(l>0?["Give a 30-day action plan with estimated costs in NPR."]:[],l>1?["List your assumptions, the main risks and how to test the idea cheaply."]:[])},
     image: { name:'Image', icon:'fa-image', ph:'e.g. A girl flying a kite above Phewa Lake at sunset',
       ex:['Astronaut drinking tea at Everest base camp','Minimal product shot of black wireless headphones'],
       f:[['Style',['Photorealistic','Cinematic','3D render','Anime illustration','Watercolor','Flat vector','Cyberpunk neon','Vintage film']],
@@ -3488,12 +3495,17 @@ const WHATSAPP_DISPLAY = '+977 984-2147350';
       hope:['Even the longest night makes room for dawn; keep a little faith and carry on.','A dream is a light you can hold before the world can see it.']
     }
   };
+  const moreShayari={"ne": [["आमाको काखजस्तो शीतल ठाउँ, संसार घुमेँ तर कतै भेटिनँ।", "आफू भोकै बसेर हामीलाई खुवाउने, आमाको माया कसले पो तिर्न सक्ला र।"], ["जन्मदिनको शुभकामना, हाँसो तिम्रो कहिल्यै नहराओस्, हरेक सपना यसै वर्ष पूरा होस्।", "उमेर बढोस् खुसीसँगै, हरेक बिहान नयाँ आशा बोकेर आओस्।"], ["बिहानीको घामले नयाँ सन्देश ल्याओस्, आजको दिन तपाईंको मुस्कानले उज्यालो होस्।", "हिजोको थकान हिजै छोडौँ, आजको बिहान नयाँ सुरुवात हो। शुभ प्रभात।"]], "hi": [["माँ की गोद सा सुकून कहीं और न मिला, घूम लिया जहाँ, उस जैसा कोई न मिला।", "खुद भूखी रहकर हमें खिलाती है, माँ हर दर्द हँसकर छुपाती है।"], ["जन्मदिन मुबारक, हँसी तुम्हारी सलामत रहे, हर ख़्वाब इस साल हक़ीक़त बने।", "उम्र बढ़े तो खुशियाँ भी बढ़ें, हर सुबह नई उम्मीद लेकर आए।"], ["सुबह की धूप नया पैग़ाम लाए, आपका हर पल मुस्कान से भर जाए।", "कल की थकान कल पर छोड़ दो, आज एक नई शुरुआत है। सुप्रभात।"]], "en": [["I searched the world for shelter and found it where I began: in my mother’s arms.", "She gave the warm half of everything and called her own half enough."], ["Happy birthday; may this year answer the wishes you were too shy to say.", "Another year, another lantern: may yours light every road you choose."], ["Good morning; yesterday is folded away and today is still unwritten.", "Let the first light remind you that beginning again is always allowed."]]};
+  Object.entries(moreShayari).forEach(([l,a])=>['mother','birthday','morning'].forEach((m,i)=>shayariPools[l][m]=a[i]));
+  const bags={};
   const shayariGenerate = $('#shayariGenerate'), shayariResult = $('#shayariResult'), shayariCopy = $('#shayariCopy');
   let latestShayari = '';
   shayariGenerate.addEventListener('click', () => {
     const lang = $('#shayariLanguage').value, mood = $('#shayariMood').value, topic = $('#shayariPrompt').value.trim();
     const pool = shayariPools[lang][mood];
-    const line = pool[Math.floor(Math.random() * pool.length)];
+    const key = lang + mood;
+    if (!bags[key] || !bags[key].length) bags[key] = [...pool].sort(() => Math.random() - .5);
+    const line = bags[key].pop();
     const topicLead = topic ? (lang === 'ne' ? '“' + topic + '” — ' : lang === 'hi' ? '“' + topic + '” — ' : '“' + topic + '” — ') : '';
     latestShayari = topicLead + line;
     shayariResult.textContent = latestShayari; shayariResult.classList.add('has-text'); shayariCopy.disabled = false;
@@ -3916,7 +3928,7 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
     try{ if(navigator.share)await navigator.share({text}); else{await navigator.clipboard.writeText(text);msg.textContent='Copied, ready to paste.';} }catch(e){}
   };
   gen.addEventListener('click',()=>{gen.textContent='✨ Create another';});
-  ['chatTab','promptTab','moviesTab','waClose','waLauncher'].forEach(id=>$(id).addEventListener('click',stop));
+  ['chatTab','promptTab','waClose','waLauncher'].forEach(id=>$(id).addEventListener('click',stop));
   addEventListener('keydown',e=>{if(e.key==='Escape')stop();});
 
   /* ── Chat tools ── */
@@ -3928,7 +3940,7 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
     email:()=>{const e='nshresthaofficial@gmail.com';const d=add('Email Nishchal: ','bot');const a=document.createElement('a');a.href='mailto:'+e;a.textContent=e;d.appendChild(a);},
     socials:()=>{const d=add('Follow Nishchal:','bot');document.querySelectorAll('#follow a.fm-card').forEach(c=>{const a=document.createElement('a');a.href=c.href;a.target='_blank';a.rel='noopener';a.textContent=c.querySelector('strong').textContent;d.append('\n',a);});},
     skills:()=>add('Skills:\n'+[...document.querySelectorAll('.sk-panel')].map(p=>'• '+p.querySelector('.sk-title').textContent+': '+[...p.querySelectorAll('.sk-node-t')].slice(0,3).map(n=>n.textContent).join(', ')).join('\n'),'bot'),
-    help:()=>add('Try typing:\n• time\n• email\n• socials\n• skills\n• a sum, like 1500*3+200\n• shayari','bot'),
+    help:()=>add('Try typing:\n• time\n• email\n• socials\n• skills\n• a sum, like 1500*3+200\n• 15% of 2400\n• 10 km to miles\n• age 2000-05-14\n• password 16\n• flip coin / roll dice\n• count: your text\n• shayari','bot'),
     shayari:()=>$('shayariTab').click(),
     save:()=>{const t=[...body.querySelectorAll('.msg')].map(m=>(m.classList.contains('me')?'You: ':'Assistant: ')+m.innerText).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='chat.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},
     clear:()=>{body.querySelectorAll('.msg').forEach(m=>m.remove());add('Chat cleared. Type help to see what I can do.','bot');}
@@ -3942,7 +3954,18 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
   $('chatView').addEventListener('submit',e=>{
     const v=input.value.trim(), k=v.toLowerCase();
     const sum=/^[\d\s.()+\-*\/]{3,40}$/.test(v)&&/\d\s*[+\-*\/]\s*[\d(]/.test(v)&&!/^\+?[\d\s-]{7,}$/.test(v)&&!/\*\*|\/\//.test(v);
-    const cmd=['time','email','socials','skills','help','shayari'].includes(k);
+    const say=t=>{e.preventDefault();e.stopPropagation();input.value='';add(v,'me');add(t,'bot');};
+  let m;
+  if((m=k.match(/^(\d*\.?\d+)\s*% of (\d*\.?\d+)$/)))return say(m[1]+'% of '+m[2]+' = '+(+(m[1]*m[2]/100).toFixed(4)));
+  if((m=k.match(/^(\d*\.?\d+)\s*(km|miles|kg|lb|cm|inch|c|f) (?:to|in) (km|miles|kg|lb|cm|inch|c|f)$/))){
+    const conv={'km>miles':n=>n*.621371,'miles>km':n=>n*1.609344,'kg>lb':n=>n*2.204623,'lb>kg':n=>n*.453592,'cm>inch':n=>n/2.54,'inch>cm':n=>n*2.54,'c>f':n=>n*9/5+32,'f>c':n=>(n-32)*5/9}[m[2]+'>'+m[3]];
+    if(conv)return say(m[1]+' '+m[2]+' = '+(+conv(+m[1]).toFixed(2))+' '+m[3]);}
+  if((m=k.match(/^age (\d{4})-(\d\d)-(\d\d)$/))){const n=new Date(),a=n.getFullYear()-m[1]-((n.getMonth()+1)*100+n.getDate()<+(m[2]+m[3])?1:0);if(a>=0)return say('Age: '+a+' years (AD date of birth)');}
+  if((m=k.match(/^password(?: (\d\d?))?$/))){const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*',r=crypto.getRandomValues(new Uint32Array(Math.min(64,Math.max(8,+m[1]||16))));return say([...r].map(x=>c[x%c.length]).join(''));}
+  if(k==='flip coin')return say(Math.random()<.5?'Heads':'Tails');
+  if(k==='roll dice')return say('You rolled '+(1+(Math.random()*6|0)));
+  if((m=v.match(/^count:\s*([\s\S]+)/i)))return say(m[1].trim().split(/\s+/).length+' words, '+m[1].length+' characters');
+  const cmd=['time','email','socials','skills','help','shayari'].includes(k);
     if(!cmd&&!sum)return;
     let answer;
     if(sum){try{answer=calc(v);}catch(err){return;} if(!Number.isFinite(answer))return;}
@@ -3990,6 +4013,54 @@ if(c&&w&&window.ResizeObserver)new ResizeObserver(()=>w.style.setProperty('--car
   }
   function end(msg){running=false;clearInterval(timer);go.textContent='Play again';rect(0,120,300,60,'rgba(0,0,0,.8)');label(msg,150,150,20);}
   const games={
+    mines:{name:'Mines',help:'Tap to open. Numbers count nearby mines.',
+      init(){S={m:null,o:new Set()};},
+      near(i){const r=i/8|0,c=i%8,a=[];for(let y=r-1;y<=r+1;y++)for(let z=c-1;z<=c+1;z++)if(y>=0&&y<8&&z>=0&&z<8&&y*8+z!==i)a.push(y*8+z);return a;},
+      tap(a,b){const i=Math.min(7,b/37.5|0)*8+Math.min(7,a/37.5|0);if(S.o.has(i))return;
+        if(!S.m){S.m=new Set();while(S.m.size<10){const n=Math.random()*64|0;if(n!==i)S.m.add(n);}}
+        if(S.m.has(i)){S.m.forEach(n=>S.o.add(n));this.draw();return end('Boom! Game over');}
+        const q=[i];while(q.length){const n=q.pop();if(S.o.has(n))continue;S.o.add(n);if(!this.near(n).some(j=>S.m.has(j)))q.push(...this.near(n));}
+        score=S.o.size;show();this.draw();if(S.o.size===54)end('You win!');},
+      draw(){rect(0,0,300,300,'#101211');for(let i=0;i<64;i++){const a=i%8*37.5,b=(i/8|0)*37.5,up=S.o.has(i);rect(a+2,b+2,34,34,up?'#2b2b2b':'#1f4d37');
+        if(up){const n=S.m.has(i)?'💣':this.near(i).filter(j=>S.m.has(j)).length;if(n)label(n,a+19,b+20,18);}}}},
+    pong:{name:'Pong',help:'Drag or use arrows to move your paddle.',ms:20,
+      init(){S={p:120,c:120,x:150,y:150,a:2,b:3};},
+      key(k){if(k==='l')S.p=Math.max(0,S.p-30);if(k==='r')S.p=Math.min(240,S.p+30);},
+      point(a){S.p=Math.min(240,Math.max(0,a-30));},
+      step(){S.x+=S.a;S.y+=S.b;if(S.x<6||S.x>294)S.a*=-1;S.c+=Math.max(-2.2,Math.min(2.2,S.x-30-S.c));
+        if(S.b>0&&S.y>278&&S.y<290&&S.x>S.p-6&&S.x<S.p+66){S.b=-Math.min(7,S.b*1.06);S.a=(S.x-S.p-30)/8;score++;show();}
+        if(S.b<0&&S.y<22&&S.x>S.c-6&&S.x<S.c+66)S.b*=-1;
+        if(S.y>300)return end('Game over');if(S.y<0){score+=5;show();S.x=S.y=150;S.b=3;}this.draw();},
+      draw(){rect(0,0,300,300,'#101211');rect(S.p,284,60,8,G);rect(S.c,8,60,8,'#f87171');rect(S.x-6,S.y-6,12,12,'#fff');}},
+    simon:{name:'Simon',help:'Watch the colours, then repeat them.',
+      init(){S={q:[],i:0,lock:true,on:-1};setTimeout(((cur)=>()=>{if(S===cur&&game==='simon'&&running)this.next();})(S),400);},
+      next(){const cur=S;S.q.push(Math.random()*4|0);S.i=0;S.lock=true;
+        S.q.forEach((n,j)=>{setTimeout(()=>this.flash(cur,n),j*600+300);setTimeout(()=>this.flash(cur,-1),j*600+700);});
+        setTimeout(()=>{if(S===cur)S.lock=false;},S.q.length*600+300);},
+      flash(cur,n){if(S===cur&&game==='simon'){S.on=n;this.draw();}},
+      tap(a,b){if(S.lock)return;const n=(b>150?2:0)+(a>150?1:0),cur=S;this.flash(cur,n);setTimeout(()=>this.flash(cur,-1),200);
+        if(n!==S.q[S.i])return end('Game over');
+        if(++S.i===S.q.length){score++;show();S.lock=true;setTimeout(()=>{if(S===cur&&game==='simon')this.next();},600);}},
+      draw(){rect(0,0,300,300,'#101211');['#22c55e','#ef4444','#eab308','#3b82f6'].forEach((col,i)=>{rect(i%2*150+4,(i>>1)*150+4,142,142,col);if(S.on!==i)rect(i%2*150+4,(i>>1)*150+4,142,142,'rgba(0,0,0,.6)');});}},
+    g2048:{name:'2048',help:'Swipe or use arrows to merge tiles.',
+      init(){S={c:Array(16).fill(0)};this.add();this.add();},
+      add(){const f=S.c.map((v,i)=>v?-1:i).filter(i=>i>=0);S.c[f[Math.random()*f.length|0]]=Math.random()<.9?2:4;},
+      key(k){const old=S.c.join(),rows=[0,1,2,3].map(n=>[0,1,2,3].map(j=>k==='l'?n*4+j:k==='r'?n*4+3-j:k==='u'?j*4+n:(3-j)*4+n));
+        rows.forEach(r=>{const a=r.map(i=>S.c[i]).filter(Boolean),o=[];for(let i=0;i<a.length;i++){if(a[i]===a[i+1]){o.push(a[i]*2);score+=a[i]*2;i++;}else o.push(a[i]);}r.forEach((i,j)=>S.c[i]=o[j]||0);});
+        if(S.c.join()===old)return;this.add();show();this.draw();
+        if(S.c.every((v,i)=>v&&(i%4===3||v!==S.c[i+1])&&v!==S.c[i+4]))end('Game over');},
+      draw(){rect(0,0,300,300,'#101211');S.c.forEach((v,i)=>{const a=i%4*75,b=(i/4|0)*75;rect(a+3,b+3,69,69,v?'hsl('+(150-Math.log2(v)*13)+',55%,32%)':'#2b2b2b');if(v)label(v,a+37,b+39,v>999?22:28);});}},
+    mole:{name:'Mole',help:'Tap the mole before it moves. 30 seconds.',ms:100,
+      init(){S={m:4,t:300};},
+      tap(a,b){if((b/100|0)*3+(a/100|0)===S.m){score++;show();S.m=(S.m+1+(Math.random()*8|0))%9;this.draw();}},
+      step(){if(--S.t<=0)return end('Time up');if(S.t%8===0)S.m=Math.random()*9|0;this.draw();},
+      draw(){rect(0,0,300,300,'#101211');for(let i=0;i<9;i++){const a=i%3*100,b=(i/3|0)*100;rect(a+6,b+6,88,88,'#2b2b2b');if(i===S.m)label('🐹',a+50,b+52,48);}}},
+    flap:{name:'Flappy',help:'Tap the board to flap.',ms:30,
+      init(){S={y:150,v:0,x:300,g:100};},
+      tap(){S.v=-5;},
+      step(){S.v+=.3;S.y+=S.v;S.x-=2.5;if(S.x<-40){S.x=300;S.g=40+Math.random()*120;score++;show();}
+        if(S.y<0||S.y>290||(S.x<70&&S.x>10&&(S.y<S.g+6||S.y>S.g+94)))return end('Game over');this.draw();},
+      draw(){rect(0,0,300,300,'#101211');rect(S.x,0,40,S.g,G);rect(S.x,S.g+100,40,200-S.g,G);rect(40,S.y-10,20,20,'#facc15');}},
     snake:{name:'Snake',help:'Arrows, buttons or swipe to steer.',ms:130,
       init(){S={s:[[7,7]],d:[1,0],n:[1,0]};this.food();},
       food(){do S.f=[Math.random()*15|0,Math.random()*15|0];while(S.s.some(p=>p+''===S.f+''));},
@@ -4101,14 +4172,6 @@ img,video,iframe{max-width:100%}
 <style>
 .assistant-tabs{overflow-x:auto;scrollbar-width:none;gap:4px}
 .assistant-tabs .assistant-tab{flex:1 0 auto;min-width:62px;white-space:nowrap}
-.ax{overflow-y:auto;padding:14px;flex-direction:column;gap:10px;min-height:0;flex:1}
-.ax p{margin:0;font-size:12px;color:var(--text-grey200)}
-.ax-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-bottom:8px;border:1px solid var(--outline-200);border-radius:var(--radius-md);background:var(--bg-300);color:#fff;text-decoration:none;flex:none}
-.ax-row small{display:block;margin-top:3px;font-size:11px;color:var(--text-grey200)}
-.ax-row>i{color:var(--green);font-size:12px}
-.ax-f{display:flex;gap:6px;flex:none}
-.ax-f button{flex:1;padding:9px;border-radius:999px;border:1px solid var(--outline-200);background:none;color:var(--text-grey100);font:600 12px inherit;cursor:pointer}
-.ax-f button[aria-pressed=true]{background:var(--green-bg);color:var(--green);border-color:transparent}
 .nav{box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)!important}
 .nav .nav-link{min-width:44px;min-height:44px;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s,color .2s}
 .nav .nav-link:active{transform:scale(.9)}
@@ -4120,21 +4183,6 @@ img,video,iframe{max-width:100%}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-/* dates checked 22 Dec 2026; past ones hide themselves */
-var M={ne:[['Maya Bhanekai Yestai Hola','2027-01-29'],['Yanimaya','2027-02-19'],['Shubha Bibaha','2027-03-05'],['A Mero Hajur 5','2027-04-14']],
-hi:[['King','2026-12-24'],['Golmaal 5','2027-01-08'],['Love & War','2027-01-21']],
-en:[['The Legend of Zelda','2027-04-30'],['Star Wars: Starfighter','2027-05-28'],['Spider-Man: Beyond the Spider-Verse','2027-06-18'],['Shrek 5','2027-06-30'],['Man of Tomorrow','2027-07-09'],['A Minecraft Movie 2','2027-07-23'],['Frozen III','2027-11-24'],['Avengers: Secret Wars','2027-12-17']]};
-M.tv=[['Harry Potter and the Philosopher’s Stone','2026-12-25']];
-var more={tv:'https://www.imdb.com/chart/tvmeter/',ne:'https://showghar.com/',hi:'https://www.imdb.com/calendar/?region=IN',en:'https://www.imdb.com/calendar/?region=US'};
-function row(n,s,u){return '<a class="ax-row" target="_blank" rel="noopener noreferrer" href="'+u+'"><span><b>'+n+'</b><small>'+s+'</small></span><i class="fas fa-arrow-up-right-from-square"></i></a>'}
-function show(l){
- var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kathmandu'});
- $('axList').innerHTML=M[l].filter(function(m){return m[1]>=today}).map(function(m){
-  return row(m[0].replace('&','&amp;'),new Date(m[1]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'https://www.youtube.com/results?search_query='+encodeURIComponent(m[0]+' official trailer'))}).join('')+row('See all releases','Latest dates',more[l])+(l==='tv'?row('New on Netflix India','Series coming in 2027','https://www.whats-on-netflix.com/coming-soon/new-indian-netflix-original-movies-and-series-coming-to-netflix-in-2027/'):'');
- document.querySelectorAll('.ax-f button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-}
-document.querySelectorAll('.ax-f button').forEach(function(b){b.onclick=function(){show(b.dataset.l)}});
-show('ne');
 /* voice on when the assistant opens or its photo is tapped */
 var panel=$('waPanel'),was=false;
 function voiceOn(){
@@ -4148,6 +4196,80 @@ addEventListener('click',function(e){
  if(open&&(!was||e.target.closest('.wa-head img')))voiceOn();
  if(!open&&was&&window.nsStop)nsStop();
 });
+})();
+</script>
+<style>
+html,body{overflow-x:hidden}img,video{max-width:100%}
+.ar{overflow-y:auto}.ar nav{display:flex;flex-wrap:wrap;gap:6px}.ar nav button.b{flex:1 0 30%}.ar>*{flex-shrink:0}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+@media(max-width:480px){#waPanel{left:8px!important;right:8px!important;width:auto!important;max-height:calc(100dvh - 100px)!important}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[],raf=0,on=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+try{const q=localStorage.getItem('snow');if(q)on=q==='1';}catch(e){}
+const CW=6,piles=new Map(),ground={h:[],max:42};let ledges=[],seen=0;
+const find=()=>{ledges=[...document.querySelectorAll('.nav,.main-card,.sk-panel,.fm-card,.ar,#waPanel')];};
+const shown=el=>el.checkVisibility?el.checkVisibility({opacityProperty:true,visibilityProperty:true}):el.offsetParent!==null;
+const spots=()=>{const out=[{P:ground,l:0,y:H,w:W}];
+for(const el of ledges){const r=el.getBoundingClientRect();if(r.width<60||r.top<8||r.top>H-50||!shown(el))continue;
+let P=piles.get(el);if(!P){P={h:[],max:14};piles.set(el,P);}out.push({P,l:r.left,y:r.top,w:r.width});}return out;};
+const land=(f,old,list)=>{for(let k=list.length-1;k>=0;k--){const q=list[k],i=(f.x-q.l)/CW|0,n=Math.ceil(q.w/CW);if(f.x<q.l||f.x>q.l+q.w)continue;
+const top=q.y-(q.P.h[i]||0);if(old<=top+1&&f.y>=top){const cap=q.P.max*Math.min(1,.25+Math.min(i,n-1-i)/6);
+for(let j=-2;j<=2;j++){const m=i+j;if(m>=0&&m<n)q.P.h[m]=Math.min(cap,(q.P.h[m]||0)+(3-Math.abs(j))*.45);}return true;}}return false;};
+const heap=q=>{const n=Math.ceil(q.w/CW),h=q.P.h;x.beginPath();x.moveTo(q.l,q.y+1);
+for(let i=0;i<n;i++)x.lineTo(q.l+Math.min(q.w,i*CW+CW/2),q.y-(((h[i-1]||0)+(h[i]||0)*2+(h[i+1]||0))/4));
+x.lineTo(q.l+q.w,q.y+1);x.closePath();x.fill();};
+const sweep=e=>{if(!on)return;for(const q of spots()){if(e.clientY<q.y-q.P.max-10||e.clientY>q.y+10)continue;
+for(let i=0;i<q.P.h.length;i++)if(Math.abs(q.l+i*CW-e.clientX)<30)q.P.h[i]*=.6;}};
+addEventListener('pointermove',sweep,{passive:true});addEventListener('pointerdown',sweep,{passive:true});
+const size=()=>{if(innerWidth!==W){ground.h=[];piles.clear();}const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+F=Array.from({length:Math.min(180,Math.max(70,W/7|0))},(_,i)=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,star:i%9===0,p:Math.random()*6};});};
+const draw=t=>{const d=Math.min(3,(t-last)/16||1);last=t;x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle='#fff';
+if(t-seen>1000){seen=t;find();}const list=spots();
+for(const f of F){const old=f.y;f.y+=(.25+f.z*.7)*d;f.x+=Math.sin(t/1800+f.p)*.35*d;if(land(f,old,list)||f.y>H+8){f.y=-8;f.x=Math.random()*W;}
+x.globalAlpha=.3+f.z*.55;x.beginPath();
+if(f.star){const R=4+f.z*3,q=t/2500+f.p;for(let k=0;k<3;k++){const u=q+k*Math.PI/3,dx=Math.cos(u)*R,dy=Math.sin(u)*R;x.moveTo(f.x-dx,f.y-dy);x.lineTo(f.x+dx,f.y+dy);}x.lineWidth=1;x.stroke();}
+else{x.arc(f.x,f.y,.8+f.z*2,0,7);x.fill();}}
+x.globalAlpha=.92;list.forEach(heap);
+x.globalAlpha=1;raf=requestAnimationFrame(draw);};
+const set=()=>{cancelAnimationFrame(raf);ground.h=[];piles.clear();x.clearRect(0,0,W,H);if(on)raf=requestAnimationFrame(draw);};
+const b=document.createElement('button');b.className='b';b.textContent='❄';b.title='Snow on/off';b.setAttribute('aria-label','Toggle snow');
+b.onclick=()=>{on=!on;try{localStorage.setItem('snow',on?'1':'0');}catch(e){}set();};
+const h=document.querySelector('.ar header');if(h)h.insertBefore(b,h.querySelector('.ar-x'));
+addEventListener('resize',size);size();set();
+})();
+</script>
+<style>
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--green,#28c780);transform:scaleX(0);transform-origin:0 50%;z-index:10000;pointer-events:none}
+@media(hover:hover){.glow{background-image:radial-gradient(220px circle at var(--mx) var(--my),rgba(40,199,128,.13),transparent 70%)!important}}
+#cmd{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-start;padding:12vh 14px}
+#cmd[hidden]{display:none}
+#cmd>div{width:min(420px,100%);background:var(--bg-400,#222);border:1px solid var(--outline-200,#444);border-radius:14px;padding:10px;color:#fff;font:14px Inter,sans-serif}
+#cmd input,#cmd button{width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+#cmd input{border:1px solid var(--outline-200,#444);margin-bottom:6px}
+#cmd button:hover,#cmd button:focus{background:rgba(40,199,128,.16)}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<div id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick menu"><div><input placeholder="Search pages and tools" aria-label="Search pages and tools"><nav></nav></div></div>
+<script>
+(function(){
+const bar=document.getElementById('prog');
+addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;if(t.clientHeight<innerHeight*.6)return;const m=t.scrollHeight-t.clientHeight;bar.style.transform='scaleX('+(m>0?t.scrollTop/m:0)+')';},{capture:true,passive:true});
+addEventListener('hashchange',()=>bar.style.transform='scaleX(0)');
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.sk-panel,.fm-card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('glow');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');},{passive:true});
+const box=document.getElementById('cmd'),q=box.querySelector('input'),list=box.querySelector('nav');
+const go=h=>()=>{location.hash=h;};
+const tab=id=>()=>{openChat();document.getElementById(id).click();};
+const items=[['Home',go('#/')],['Projects',go('#/projects')],['Experience',go('#/experience')],['About',go('#/about')],['Skills',go('#/skills')],['Contact',go('#/contact')],['Assistant chat',tab('chatTab')],['Shayari',tab('shayariTab')],['Prompt maker',tab('promptTab')],['Games',()=>{const a=document.querySelector('.ar');a.classList.add('open');a.focus();}]];
+const close=()=>{box.hidden=true;};
+const draw=()=>{list.textContent='';items.filter(i=>i[0].toLowerCase().includes(q.value.toLowerCase())).forEach(([n,f])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=e=>{e.stopPropagation();close();f();};list.appendChild(b);});};
+q.oninput=draw;
+q.onkeydown=e=>{if(e.key==='Enter'&&list.firstChild)list.firstChild.click();};
+box.onclick=e=>{if(e.target===box)close();};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box.hidden=!box.hidden;if(!box.hidden){q.value='';draw();q.focus();}}else if(e.key==='Escape')close();});
 })();
 </script>
 </body>

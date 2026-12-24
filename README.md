@@ -16,3 +16,6 @@ Single-page site (hash routes: `#/projects`, `#/experience`, `#/about`, `#/skill
 
 ## Deploy
 Upload everything in this folder to the root of the GitHub Pages repo.
+
+## Extras
+Snow (❄ in the Arcade header), arcade games, and a quick menu on Ctrl+K / Cmd+K.
